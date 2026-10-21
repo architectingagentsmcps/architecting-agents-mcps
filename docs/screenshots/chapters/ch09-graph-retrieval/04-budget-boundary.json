@@ -1,0 +1,26 @@
+{
+  "status": "failed",
+  "result": null,
+  "evidence_refs": [],
+  "actions": [],
+  "reason_code": "BUDGET_EXHAUSTED",
+  "trace_id": "24a20393996d4d657d1d7423126b9a44",
+  "version_manifest": {
+    "contract": "1.0.0",
+    "model": "offline-extractive-v1",
+    "embedding": "sha256-token-hash-64-v1",
+    "policy": "tenant-acl-v1",
+    "dataset": "synthetic-enterprise-v1",
+    "runtime": "bounded-langgraph-v1",
+    "langchain_core": "0.3.60",
+    "langgraph": "0.4.5",
+    "temporalio": "1.11.1",
+    "mcp": "1.9.0",
+    "model_mode": "deterministic",
+    "chat_deployment": "none",
+    "role_models": "deterministic"
+  },
+  "run_id": "b5b550ce545a4190a4fe139a26382cf7",
+  "chapter_id": 9,
+  "steps": 0
+}

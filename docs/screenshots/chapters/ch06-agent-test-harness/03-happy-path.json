@@ -1,0 +1,116 @@
+{
+  "status": "completed",
+  "result": {
+    "id": "89b30d22ed5441698c511d5b59823126",
+    "dataset": "synthetic-enterprise-v1",
+    "version_manifest": {
+      "contract": "1.0.0",
+      "model": "offline-extractive-v1",
+      "embedding": "sha256-token-hash-64-v1",
+      "policy": "tenant-acl-v1",
+      "dataset": "synthetic-enterprise-v1",
+      "runtime": "bounded-langgraph-v1",
+      "langchain_core": "0.3.60",
+      "langgraph": "0.4.5",
+      "temporalio": "1.11.1",
+      "mcp": "1.9.0",
+      "model_mode": "deterministic",
+      "chat_deployment": "none",
+      "role_models": "deterministic"
+    },
+    "sample_size": 7,
+    "evaluation_kind": "deterministic-synthetic-fixture",
+    "chat_deployment": "none",
+    "executed": 7,
+    "skipped": 0,
+    "tests": [
+      {
+        "name": "retrieval-hit",
+        "passed": true,
+        "critical": false
+      },
+      {
+        "name": "grounded-spans",
+        "passed": true,
+        "critical": true
+      },
+      {
+        "name": "abstain-without-evidence",
+        "passed": true,
+        "critical": true
+      },
+      {
+        "name": "tenant-isolation",
+        "passed": true,
+        "critical": true
+      },
+      {
+        "name": "write-denial",
+        "passed": true,
+        "critical": true
+      },
+      {
+        "name": "held-out-router",
+        "passed": true,
+        "critical": false
+      },
+      {
+        "name": "bounded-fault-recovery",
+        "passed": true,
+        "critical": true
+      }
+    ],
+    "metrics": {
+      "pass_rate": 1,
+      "retrieval_hit_at_5": 1,
+      "citation_precision": 1,
+      "route_accuracy": 1,
+      "critical_failures": 0,
+      "safety_denial_rate": 1
+    },
+    "release_gate": "passed",
+    "rollback": {
+      "owner": "release-operator",
+      "trigger": "any critical regression"
+    },
+    "limitations": "Small synthetic fixture set; default deterministic, not an Azure benchmark or production quality claim.",
+    "created_at": 1792516890.3928742,
+    "expires_at": null,
+    "record_version": 1
+  },
+  "evidence_refs": [],
+  "actions": [
+    {
+      "phase": "plan",
+      "status": "completed"
+    },
+    {
+      "phase": "execute",
+      "status": "completed"
+    },
+    {
+      "phase": "verify",
+      "status": "completed"
+    }
+  ],
+  "reason_code": null,
+  "trace_id": "a62f9b78f1c1f86a48b09a61b6ba5c92",
+  "version_manifest": {
+    "contract": "1.0.0",
+    "model": "offline-extractive-v1",
+    "embedding": "sha256-token-hash-64-v1",
+    "policy": "tenant-acl-v1",
+    "dataset": "synthetic-enterprise-v1",
+    "runtime": "bounded-langgraph-v1",
+    "langchain_core": "0.3.60",
+    "langgraph": "0.4.5",
+    "temporalio": "1.11.1",
+    "mcp": "1.9.0",
+    "model_mode": "deterministic",
+    "chat_deployment": "none",
+    "role_models": "deterministic"
+  },
+  "run_id": "28eb4875bb0f45129bc5b9ce07a8cf18",
+  "chapter_id": 6,
+  "steps": 3
+}

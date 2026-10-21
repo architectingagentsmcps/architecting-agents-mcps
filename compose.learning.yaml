@@ -1,0 +1,53 @@
+name: enterprise-intelligence-learning
+
+services:
+  postgres:
+    image: pgvector/pgvector:0.8.0-pg16
+    environment:
+      POSTGRES_USER: workbench
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-local-lab-only}
+      POSTGRES_DB: workbench
+    volumes:
+      - learning-data:/var/lib/postgresql/data
+      - ./deployment/init.sql:/docker-entrypoint-initdb.d/10-vector.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U workbench -d workbench"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    restart: unless-stopped
+
+  backend:
+    build: ./backend
+    environment:
+      DATABASE_URL: postgresql+psycopg://workbench:${POSTGRES_PASSWORD:-local-lab-only}@postgres:5432/workbench
+      MODEL_MODE: deterministic
+      DEMO_READER_TOKEN: ${DEMO_READER_TOKEN:-demo-reader}
+      DEMO_ADMIN_TOKEN: ${DEMO_ADMIN_TOKEN:-demo-admin}
+    depends_on:
+      postgres:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health', timeout=3)"]
+      interval: 10s
+      timeout: 5s
+      retries: 15
+    restart: unless-stopped
+
+  frontend:
+    build: ./frontend
+    ports:
+      - "127.0.0.1:${LEARNING_UI_PORT:-8180}:80"
+    depends_on:
+      backend:
+        condition: service_healthy
+    restart: unless-stopped
+
+volumes:
+  learning-data:
+
+networks:
+  default:
+    ipam:
+      config:
+        - subnet: ${LEARNING_SUBNET:-10.220.57.0/24}

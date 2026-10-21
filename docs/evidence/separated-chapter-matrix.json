@@ -1,0 +1,294 @@
+{
+  "suite": "separated-chapter-matrix-v1",
+  "transport": "http-agents+sse-mcp",
+  "results": [
+    {
+      "chapter": 1,
+      "scenario": "happy",
+      "status": "completed",
+      "reason_code": null
+    },
+    {
+      "chapter": 1,
+      "scenario": "budget",
+      "status": "failed",
+      "reason_code": "BUDGET_EXHAUSTED"
+    },
+    {
+      "chapter": 2,
+      "scenario": "happy",
+      "status": "completed",
+      "reason_code": null
+    },
+    {
+      "chapter": 2,
+      "scenario": "budget",
+      "status": "failed",
+      "reason_code": "BUDGET_EXHAUSTED"
+    },
+    {
+      "chapter": 3,
+      "scenario": "happy",
+      "status": "completed",
+      "reason_code": null
+    },
+    {
+      "chapter": 3,
+      "scenario": "budget",
+      "status": "failed",
+      "reason_code": "BUDGET_EXHAUSTED"
+    },
+    {
+      "chapter": 4,
+      "scenario": "happy",
+      "status": "completed",
+      "reason_code": null
+    },
+    {
+      "chapter": 4,
+      "scenario": "budget",
+      "status": "failed",
+      "reason_code": "BUDGET_EXHAUSTED"
+    },
+    {
+      "chapter": 5,
+      "scenario": "happy",
+      "status": "completed",
+      "reason_code": null
+    },
+    {
+      "chapter": 5,
+      "scenario": "budget",
+      "status": "failed",
+      "reason_code": "BUDGET_EXHAUSTED"
+    },
+    {
+      "chapter": 6,
+      "scenario": "happy",
+      "status": "completed",
+      "reason_code": null
+    },
+    {
+      "chapter": 6,
+      "scenario": "budget",
+      "status": "failed",
+      "reason_code": "BUDGET_EXHAUSTED"
+    },
+    {
+      "chapter": 7,
+      "scenario": "happy",
+      "status": "completed",
+      "reason_code": null
+    },
+    {
+      "chapter": 7,
+      "scenario": "budget",
+      "status": "failed",
+      "reason_code": "BUDGET_EXHAUSTED"
+    },
+    {
+      "chapter": 8,
+      "scenario": "happy",
+      "status": "completed",
+      "reason_code": null
+    },
+    {
+      "chapter": 8,
+      "scenario": "budget",
+      "status": "failed",
+      "reason_code": "BUDGET_EXHAUSTED"
+    },
+    {
+      "chapter": 9,
+      "scenario": "happy",
+      "status": "completed",
+      "reason_code": null
+    },
+    {
+      "chapter": 9,
+      "scenario": "budget",
+      "status": "failed",
+      "reason_code": "BUDGET_EXHAUSTED"
+    },
+    {
+      "chapter": 10,
+      "scenario": "happy",
+      "status": "completed",
+      "reason_code": null
+    },
+    {
+      "chapter": 10,
+      "scenario": "budget",
+      "status": "failed",
+      "reason_code": "BUDGET_EXHAUSTED"
+    },
+    {
+      "chapter": 11,
+      "scenario": "happy",
+      "status": "completed",
+      "reason_code": null
+    },
+    {
+      "chapter": 11,
+      "scenario": "budget",
+      "status": "failed",
+      "reason_code": "BUDGET_EXHAUSTED"
+    },
+    {
+      "chapter": 12,
+      "scenario": "happy",
+      "status": "completed",
+      "reason_code": null
+    },
+    {
+      "chapter": 12,
+      "scenario": "budget",
+      "status": "failed",
+      "reason_code": "BUDGET_EXHAUSTED"
+    },
+    {
+      "chapter": 13,
+      "scenario": "happy",
+      "status": "completed",
+      "reason_code": null
+    },
+    {
+      "chapter": 13,
+      "scenario": "budget",
+      "status": "failed",
+      "reason_code": "BUDGET_EXHAUSTED"
+    },
+    {
+      "chapter": 14,
+      "scenario": "happy",
+      "status": "completed",
+      "reason_code": null
+    },
+    {
+      "chapter": 14,
+      "scenario": "budget",
+      "status": "failed",
+      "reason_code": "BUDGET_EXHAUSTED"
+    },
+    {
+      "chapter": 15,
+      "scenario": "happy",
+      "status": "completed",
+      "reason_code": null
+    },
+    {
+      "chapter": 15,
+      "scenario": "budget",
+      "status": "failed",
+      "reason_code": "BUDGET_EXHAUSTED"
+    },
+    {
+      "chapter": 16,
+      "scenario": "happy",
+      "status": "completed",
+      "reason_code": null
+    },
+    {
+      "chapter": 16,
+      "scenario": "budget",
+      "status": "failed",
+      "reason_code": "BUDGET_EXHAUSTED"
+    },
+    {
+      "chapter": 17,
+      "scenario": "happy",
+      "status": "completed",
+      "reason_code": null
+    },
+    {
+      "chapter": 17,
+      "scenario": "budget",
+      "status": "failed",
+      "reason_code": "BUDGET_EXHAUSTED"
+    },
+    {
+      "chapter": 18,
+      "scenario": "happy",
+      "status": "completed",
+      "reason_code": null
+    },
+    {
+      "chapter": 18,
+      "scenario": "budget",
+      "status": "failed",
+      "reason_code": "BUDGET_EXHAUSTED"
+    },
+    {
+      "chapter": 19,
+      "scenario": "happy",
+      "status": "completed",
+      "reason_code": null
+    },
+    {
+      "chapter": 19,
+      "scenario": "budget",
+      "status": "failed",
+      "reason_code": "BUDGET_EXHAUSTED"
+    },
+    {
+      "chapter": 20,
+      "scenario": "happy",
+      "status": "completed",
+      "reason_code": null
+    },
+    {
+      "chapter": 20,
+      "scenario": "budget",
+      "status": "failed",
+      "reason_code": "BUDGET_EXHAUSTED"
+    },
+    {
+      "chapter": 21,
+      "scenario": "happy",
+      "status": "completed",
+      "reason_code": null
+    },
+    {
+      "chapter": 21,
+      "scenario": "budget",
+      "status": "failed",
+      "reason_code": "BUDGET_EXHAUSTED"
+    },
+    {
+      "chapter": 22,
+      "scenario": "happy",
+      "status": "completed",
+      "reason_code": null
+    },
+    {
+      "chapter": 22,
+      "scenario": "budget",
+      "status": "failed",
+      "reason_code": "BUDGET_EXHAUSTED"
+    },
+    {
+      "chapter": 23,
+      "scenario": "happy",
+      "status": "completed",
+      "reason_code": null
+    },
+    {
+      "chapter": 23,
+      "scenario": "budget",
+      "status": "failed",
+      "reason_code": "BUDGET_EXHAUSTED"
+    },
+    {
+      "chapter": 24,
+      "scenario": "happy",
+      "status": "completed",
+      "reason_code": null
+    },
+    {
+      "chapter": 24,
+      "scenario": "budget",
+      "status": "failed",
+      "reason_code": "BUDGET_EXHAUSTED"
+    }
+  ]
+}

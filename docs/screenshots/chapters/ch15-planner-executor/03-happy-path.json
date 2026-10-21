@@ -1,0 +1,130 @@
+{
+  "status": "completed",
+  "result": {
+    "plan": [
+      {
+        "id": 1,
+        "goal": "expense policy",
+        "depends_on": [],
+        "tool": "safe_search"
+      },
+      {
+        "id": 2,
+        "goal": "Resolve each citation against visible persisted source",
+        "depends_on": [
+          1
+        ],
+        "operator": "source_span_verifier"
+      }
+    ],
+    "iterations": 1,
+    "execution": {
+      "status": "completed",
+      "answer": "Enterprise Atlas availability target=99.9. Engineering owns Atlas. Atlas depends on Ledger. Finance budget=120. Ledger depends on Database. The expense policy requires receipts. Finance approves expense reimbursements.",
+      "citations": [
+        {
+          "chunk_id": "14fa7add58324863adbf4e0b228999da",
+          "document_id": "ce1173798dcb469f9c3357dd764d0e6f",
+          "source_id": "lab-b34c8582e01341c09d5bbb80326a6b13",
+          "version": 1,
+          "start": 0,
+          "end": 218,
+          "text": "Enterprise Atlas availability target=99.9. Engineering owns Atlas. Atlas depends on Ledger. Finance budget=120. Ledger depends on Database. The expense policy requires receipts. Finance approves expense reimbursements.",
+          "score": 0.888352,
+          "stale": false,
+          "content_digest": "be1b447efc104e22fefce7ce6c9753a138d8c76a4659e2703ba0c3dafa09ec30",
+          "trust": "untrusted-evidence"
+        }
+      ],
+      "candidates": [
+        {
+          "chunk_id": "14fa7add58324863adbf4e0b228999da",
+          "document_id": "ce1173798dcb469f9c3357dd764d0e6f",
+          "source_id": "lab-b34c8582e01341c09d5bbb80326a6b13",
+          "version": 1,
+          "start": 0,
+          "end": 218,
+          "text": "Enterprise Atlas availability target=99.9. Engineering owns Atlas. Atlas depends on Ledger. Finance budget=120. Ledger depends on Database. The expense policy requires receipts. Finance approves expense reimbursements.",
+          "score": 0.888352,
+          "stale": false,
+          "content_digest": "be1b447efc104e22fefce7ce6c9753a138d8c76a4659e2703ba0c3dafa09ec30",
+          "trust": "untrusted-evidence"
+        }
+      ],
+      "reason_code": null,
+      "model": "offline-extractive-v1",
+      "conflicts": []
+    },
+    "evidence": [
+      {
+        "chunk_id": "14fa7add58324863adbf4e0b228999da",
+        "document_id": "ce1173798dcb469f9c3357dd764d0e6f",
+        "source_id": "lab-b34c8582e01341c09d5bbb80326a6b13",
+        "version": 1,
+        "start": 0,
+        "end": 218,
+        "text": "Enterprise Atlas availability target=99.9. Engineering owns Atlas. Atlas depends on Ledger. Finance budget=120. Ledger depends on Database. The expense policy requires receipts. Finance approves expense reimbursements.",
+        "score": 0.888352,
+        "stale": false,
+        "content_digest": "be1b447efc104e22fefce7ce6c9753a138d8c76a4659e2703ba0c3dafa09ec30",
+        "trust": "untrusted-evidence"
+      }
+    ],
+    "verifier": {
+      "passed": true,
+      "checks_executed": 1,
+      "rule": "nonempty citations; exact visible source spans and content digest match"
+    },
+    "status": "completed",
+    "reason_code": null
+  },
+  "evidence_refs": [
+    {
+      "chunk_id": "14fa7add58324863adbf4e0b228999da",
+      "document_id": "ce1173798dcb469f9c3357dd764d0e6f",
+      "source_id": "lab-b34c8582e01341c09d5bbb80326a6b13",
+      "version": 1,
+      "start": 0,
+      "end": 218,
+      "text": "Enterprise Atlas availability target=99.9. Engineering owns Atlas. Atlas depends on Ledger. Finance budget=120. Ledger depends on Database. The expense policy requires receipts. Finance approves expense reimbursements.",
+      "score": 0.888352,
+      "stale": false,
+      "content_digest": "be1b447efc104e22fefce7ce6c9753a138d8c76a4659e2703ba0c3dafa09ec30",
+      "trust": "untrusted-evidence"
+    }
+  ],
+  "actions": [
+    {
+      "phase": "plan",
+      "status": "completed"
+    },
+    {
+      "phase": "execute",
+      "status": "completed"
+    },
+    {
+      "phase": "verify",
+      "status": "completed"
+    }
+  ],
+  "reason_code": null,
+  "trace_id": "25e1031f58eb6918c222aa6fadbfe039",
+  "version_manifest": {
+    "contract": "1.0.0",
+    "model": "offline-extractive-v1",
+    "embedding": "sha256-token-hash-64-v1",
+    "policy": "tenant-acl-v1",
+    "dataset": "synthetic-enterprise-v1",
+    "runtime": "bounded-langgraph-v1",
+    "langchain_core": "0.3.60",
+    "langgraph": "0.4.5",
+    "temporalio": "1.11.1",
+    "mcp": "1.9.0",
+    "model_mode": "deterministic",
+    "chat_deployment": "none",
+    "role_models": "deterministic"
+  },
+  "run_id": "b34c8582e01341c09d5bbb80326a6b13",
+  "chapter_id": 15,
+  "steps": 3
+}

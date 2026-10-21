@@ -1,0 +1,65 @@
+{
+  "status": "completed",
+  "result": {
+    "events": [
+      {
+        "id": "2f644f1944c34cfbbf7456b7794f97d8",
+        "event": "lab.observability",
+        "trace_id": "5ae3608493548d30d89dac44b5307d7a",
+        "status": "completed",
+        "chapter_id": 23,
+        "retention": "operational-7-days",
+        "created_at": 1792516909.5890527,
+        "expires_at": 1793121709.5890434,
+        "record_version": 1
+      }
+    ],
+    "trace_id": "5ae3608493548d30d89dac44b5307d7a",
+    "cost": {
+      "amount": 0,
+      "currency": "USD",
+      "method": "local deterministic adapter; infrastructure excluded",
+      "uncertain": true
+    },
+    "retention": {
+      "operational_days": 7,
+      "audit": "separate release records retained until explicit deletion"
+    },
+    "redaction": "allowlist, no raw prompts, tokens or document content"
+  },
+  "evidence_refs": [],
+  "actions": [
+    {
+      "phase": "plan",
+      "status": "completed"
+    },
+    {
+      "phase": "execute",
+      "status": "completed"
+    },
+    {
+      "phase": "verify",
+      "status": "completed"
+    }
+  ],
+  "reason_code": null,
+  "trace_id": "5ae3608493548d30d89dac44b5307d7a",
+  "version_manifest": {
+    "contract": "1.0.0",
+    "model": "offline-extractive-v1",
+    "embedding": "sha256-token-hash-64-v1",
+    "policy": "tenant-acl-v1",
+    "dataset": "synthetic-enterprise-v1",
+    "runtime": "bounded-langgraph-v1",
+    "langchain_core": "0.3.60",
+    "langgraph": "0.4.5",
+    "temporalio": "1.11.1",
+    "mcp": "1.9.0",
+    "model_mode": "deterministic",
+    "chat_deployment": "none",
+    "role_models": "deterministic"
+  },
+  "run_id": "8c75a6785f904e758226e5a1f2041a48",
+  "chapter_id": 23,
+  "steps": 3
+}

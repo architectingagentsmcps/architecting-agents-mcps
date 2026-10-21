@@ -1,0 +1,77 @@
+{
+  "suite": "book-doctor-v1",
+  "compose_file": "compose.yaml",
+  "checks": [
+    {
+      "check": "Docker CLI installed",
+      "passed": true,
+      "detail": "Required; install Docker Desktop or Docker Engine with Compose v2"
+    },
+    {
+      "check": "Docker Engine responsive",
+      "passed": true,
+      "detail": "Command succeeded"
+    },
+    {
+      "check": "Compose v2 available",
+      "passed": true,
+      "detail": "Command succeeded"
+    },
+    {
+      "check": "Compose definition valid",
+      "passed": true,
+      "detail": "Command succeeded"
+    },
+    {
+      "check": "Backend dependency lock",
+      "passed": true,
+      "detail": "backend/requirements.lock"
+    },
+    {
+      "check": "Frontend dependency lock",
+      "passed": true,
+      "detail": "frontend/package-lock.json"
+    },
+    {
+      "check": "Chapter learning contracts",
+      "passed": true,
+      "detail": "frontend/src/data/bookGuide.json"
+    },
+    {
+      "check": "Book release metadata",
+      "passed": true,
+      "detail": "frontend/src/data/bookRelease.json"
+    },
+    {
+      "check": "/health",
+      "passed": true,
+      "detail": "HTTP 200; same-origin=True"
+    },
+    {
+      "check": "/ready",
+      "passed": true,
+      "detail": "HTTP 200; same-origin=True"
+    },
+    {
+      "check": "/api/models",
+      "passed": true,
+      "detail": "HTTP 200; same-origin=True; mode=deterministic"
+    },
+    {
+      "check": "/api/deployment",
+      "passed": true,
+      "detail": "HTTP 200; same-origin=True; configured transports=http,sse; inventory is not a health report"
+    },
+    {
+      "check": "/openapi.json",
+      "passed": true,
+      "detail": "HTTP 200; same-origin=True"
+    },
+    {
+      "check": "/docs/",
+      "passed": true,
+      "detail": "HTTP 200; same-origin=True"
+    }
+  ],
+  "limitations": "No writes, provider calls, Temporal workflow execution, port reservation, restore, load, or clean-machine certification"
+}

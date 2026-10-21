@@ -1,0 +1,63 @@
+{
+  "status": "completed",
+  "result": {
+    "nodes": [
+      "Atlas",
+      "Database",
+      "Ledger"
+    ],
+    "edges": [
+      {
+        "source": "Atlas",
+        "target": "Ledger",
+        "document_id": "6f9feb33c0b4485fa277a948deea1132",
+        "inferred": false,
+        "relation": "depends_on"
+      },
+      {
+        "source": "Ledger",
+        "target": "Database",
+        "document_id": "6f9feb33c0b4485fa277a948deea1132",
+        "inferred": false,
+        "relation": "depends_on"
+      }
+    ],
+    "max_hops": 2,
+    "max_nodes": 12
+  },
+  "evidence_refs": [],
+  "actions": [
+    {
+      "phase": "plan",
+      "status": "completed"
+    },
+    {
+      "phase": "execute",
+      "status": "completed"
+    },
+    {
+      "phase": "verify",
+      "status": "completed"
+    }
+  ],
+  "reason_code": null,
+  "trace_id": "cd9610a2c00126bcf6a1edf534c2f9e1",
+  "version_manifest": {
+    "contract": "1.0.0",
+    "model": "offline-extractive-v1",
+    "embedding": "sha256-token-hash-64-v1",
+    "policy": "tenant-acl-v1",
+    "dataset": "synthetic-enterprise-v1",
+    "runtime": "bounded-langgraph-v1",
+    "langchain_core": "0.3.60",
+    "langgraph": "0.4.5",
+    "temporalio": "1.11.1",
+    "mcp": "1.9.0",
+    "model_mode": "deterministic",
+    "chat_deployment": "none",
+    "role_models": "deterministic"
+  },
+  "run_id": "60f81f01b89c4a378bc087f3ffbbf29e",
+  "chapter_id": 9,
+  "steps": 3
+}

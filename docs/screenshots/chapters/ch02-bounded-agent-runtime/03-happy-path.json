@@ -1,0 +1,56 @@
+{
+  "status": "completed",
+  "result": {
+    "proposal": {
+      "operation": "multiply",
+      "a": 3,
+      "b": 2
+    },
+    "execution": {
+      "status": "completed",
+      "result": {
+        "value": 6
+      },
+      "trace_id": "e71742d87a62e14b75375f98ec93626c",
+      "trust": "untrusted-tool-output"
+    },
+    "runtime": "actual-langgraph",
+    "authority": "server-policy",
+    "termination": "verified-output"
+  },
+  "evidence_refs": [],
+  "actions": [
+    {
+      "phase": "plan",
+      "status": "completed"
+    },
+    {
+      "phase": "execute",
+      "status": "completed"
+    },
+    {
+      "phase": "verify",
+      "status": "completed"
+    }
+  ],
+  "reason_code": null,
+  "trace_id": "e71742d87a62e14b75375f98ec93626c",
+  "version_manifest": {
+    "contract": "1.0.0",
+    "model": "offline-extractive-v1",
+    "embedding": "sha256-token-hash-64-v1",
+    "policy": "tenant-acl-v1",
+    "dataset": "synthetic-enterprise-v1",
+    "runtime": "bounded-langgraph-v1",
+    "langchain_core": "0.3.60",
+    "langgraph": "0.4.5",
+    "temporalio": "1.11.1",
+    "mcp": "1.9.0",
+    "model_mode": "deterministic",
+    "chat_deployment": "none",
+    "role_models": "deterministic"
+  },
+  "run_id": "8e483f6eb5974eb5b9b7af9707751ffd",
+  "chapter_id": 2,
+  "steps": 3
+}

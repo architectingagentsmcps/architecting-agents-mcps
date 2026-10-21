@@ -1,0 +1,30 @@
+{
+  "name": "enterprise-intelligence-workbench-ui",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "React + TypeScript learning dashboard and operator console for the Enterprise Intelligence Workbench.",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -p tsconfig.json && vite build",
+    "typecheck": "tsc -p tsconfig.json --pretty",
+    "preview": "vite preview",
+    "extract-specs": "node scripts/extract-specs.mjs",
+    "screenshots:book": "node scripts/capture-book.mjs",
+    "book:build": "node scripts/build-book.mjs",
+    "book:check": "node scripts/build-book.mjs --check"
+  },
+  "dependencies": {
+    "lucide-react": "0.460.0",
+    "react": "18.3.1",
+    "react-dom": "18.3.1"
+  },
+  "devDependencies": {
+    "@types/react": "18.3.31",
+    "@types/react-dom": "18.3.7",
+    "@vitejs/plugin-react": "4.7.0",
+    "typescript": "5.6.3",
+    "vite": "5.4.21",
+    "playwright": "1.58.2"
+  }
+}

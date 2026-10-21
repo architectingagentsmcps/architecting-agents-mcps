@@ -1,0 +1,125 @@
+{
+  "suite": "deployment-smoke-v1",
+  "checks": [
+    {
+      "check": "HTTP health endpoint responds",
+      "passed": true
+    },
+    {
+      "check": "OpenAPI publishes API operations",
+      "passed": true
+    },
+    {
+      "check": "Anonymous corpus access rejected",
+      "passed": true
+    },
+    {
+      "check": "24 distinct chapter contracts",
+      "passed": true
+    },
+    {
+      "check": "Corpus listing returns a list",
+      "passed": true
+    },
+    {
+      "check": "Chapter 01: canonical result contract",
+      "passed": true
+    },
+    {
+      "check": "Chapter 02: canonical result contract",
+      "passed": true
+    },
+    {
+      "check": "Chapter 03: canonical result contract",
+      "passed": true
+    },
+    {
+      "check": "Chapter 04: canonical result contract",
+      "passed": true
+    },
+    {
+      "check": "Chapter 05: canonical result contract",
+      "passed": true
+    },
+    {
+      "check": "Chapter 06: canonical result contract",
+      "passed": true
+    },
+    {
+      "check": "Chapter 07: canonical result contract",
+      "passed": true
+    },
+    {
+      "check": "Chapter 08: canonical result contract",
+      "passed": true
+    },
+    {
+      "check": "Chapter 09: canonical result contract",
+      "passed": true
+    },
+    {
+      "check": "Chapter 10: canonical result contract",
+      "passed": true
+    },
+    {
+      "check": "Chapter 11: canonical result contract",
+      "passed": true
+    },
+    {
+      "check": "Chapter 12: canonical result contract",
+      "passed": true
+    },
+    {
+      "check": "Chapter 13: canonical result contract",
+      "passed": true
+    },
+    {
+      "check": "Chapter 14: canonical result contract",
+      "passed": true
+    },
+    {
+      "check": "Chapter 15: canonical result contract",
+      "passed": true
+    },
+    {
+      "check": "Chapter 16: canonical result contract",
+      "passed": true
+    },
+    {
+      "check": "Chapter 17: canonical result contract",
+      "passed": true
+    },
+    {
+      "check": "Chapter 18: canonical result contract",
+      "passed": true
+    },
+    {
+      "check": "Chapter 19: canonical result contract",
+      "passed": true
+    },
+    {
+      "check": "Chapter 20: canonical result contract",
+      "passed": true
+    },
+    {
+      "check": "Chapter 21: canonical result contract",
+      "passed": true
+    },
+    {
+      "check": "Chapter 22: canonical result contract",
+      "passed": true
+    },
+    {
+      "check": "Chapter 23: canonical result contract",
+      "passed": true
+    },
+    {
+      "check": "Chapter 24: canonical result contract",
+      "passed": true
+    },
+    {
+      "check": "Unsupported retrieval does not claim completion",
+      "passed": true
+    }
+  ]
+}

@@ -1,0 +1,230 @@
+{
+  "status": "completed",
+  "result": {
+    "tools": [
+      {
+        "name": "calculate",
+        "version": "1.0.0",
+        "owner": "workbench",
+        "risk": "read",
+        "requires_approval": false,
+        "schema": {
+          "additionalProperties": false,
+          "properties": {
+            "operation": {
+              "pattern": "^(add|subtract|multiply|divide)$",
+              "title": "Operation",
+              "type": "string"
+            },
+            "a": {
+              "maximum": 1000000000,
+              "minimum": -1000000000,
+              "title": "A",
+              "type": "number"
+            },
+            "b": {
+              "maximum": 1000000000,
+              "minimum": -1000000000,
+              "title": "B",
+              "type": "number"
+            }
+          },
+          "required": [
+            "operation",
+            "a",
+            "b"
+          ],
+          "title": "CalculateArgs",
+          "type": "object"
+        },
+        "deprecation": null,
+        "compatibility": "major-version-exact",
+        "transport": "local"
+      },
+      {
+        "name": "safe_search",
+        "version": "1.0.0",
+        "owner": "workbench",
+        "risk": "read",
+        "requires_approval": false,
+        "schema": {
+          "additionalProperties": false,
+          "properties": {
+            "query": {
+              "maxLength": 2000,
+              "minLength": 1,
+              "title": "Query",
+              "type": "string"
+            },
+            "top_k": {
+              "default": 5,
+              "maximum": 20,
+              "minimum": 1,
+              "title": "Top K",
+              "type": "integer"
+            }
+          },
+          "required": [
+            "query"
+          ],
+          "title": "SearchArgs",
+          "type": "object"
+        },
+        "deprecation": null,
+        "compatibility": "major-version-exact",
+        "transport": "local"
+      },
+      {
+        "name": "publish_report",
+        "version": "1.0.0",
+        "owner": "workbench",
+        "risk": "write",
+        "requires_approval": true,
+        "schema": {
+          "additionalProperties": false,
+          "properties": {
+            "title": {
+              "maxLength": 120,
+              "minLength": 1,
+              "title": "Title",
+              "type": "string"
+            },
+            "content": {
+              "maxLength": 5000,
+              "minLength": 1,
+              "title": "Content",
+              "type": "string"
+            },
+            "idempotency_key": {
+              "maxLength": 120,
+              "minLength": 8,
+              "title": "Idempotency Key",
+              "type": "string"
+            },
+            "approval_id": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Approval Id"
+            }
+          },
+          "required": [
+            "title",
+            "content",
+            "idempotency_key"
+          ],
+          "title": "PublishArgs",
+          "type": "object"
+        },
+        "deprecation": null,
+        "compatibility": "major-version-exact",
+        "transport": "local"
+      },
+      {
+        "name": "add",
+        "version": "1.0.0",
+        "owner": "workbench-local-safe-tools",
+        "risk": "read",
+        "requires_approval": false,
+        "schema": {
+          "additionalProperties": false,
+          "properties": {
+            "a": {
+              "maximum": 1000000000,
+              "minimum": -1000000000,
+              "title": "A",
+              "type": "number"
+            },
+            "b": {
+              "maximum": 1000000000,
+              "minimum": -1000000000,
+              "title": "B",
+              "type": "number"
+            }
+          },
+          "required": [
+            "a",
+            "b"
+          ],
+          "title": "MCPAddArgs",
+          "type": "object"
+        },
+        "deprecation": null,
+        "compatibility": "pinned-sdk-1.9.0",
+        "transport": "mcp-sse"
+      },
+      {
+        "name": "word_count",
+        "version": "1.0.0",
+        "owner": "workbench-local-safe-tools",
+        "risk": "read",
+        "requires_approval": false,
+        "schema": {
+          "additionalProperties": false,
+          "properties": {
+            "text": {
+              "maxLength": 4000,
+              "title": "Text",
+              "type": "string"
+            }
+          },
+          "required": [
+            "text"
+          ],
+          "title": "MCPWordCountArgs",
+          "type": "object"
+        },
+        "deprecation": null,
+        "compatibility": "pinned-sdk-1.9.0",
+        "transport": "mcp-sse"
+      }
+    ],
+    "resolution": {
+      "name": "calculate",
+      "requested_version": "1.0.0",
+      "resolved": "1.0.0"
+    },
+    "unknown_version": "SCHEMA_INCOMPATIBLE"
+  },
+  "evidence_refs": [],
+  "actions": [
+    {
+      "phase": "plan",
+      "status": "completed"
+    },
+    {
+      "phase": "execute",
+      "status": "completed"
+    },
+    {
+      "phase": "verify",
+      "status": "completed"
+    }
+  ],
+  "reason_code": null,
+  "trace_id": "a78d719e2ed5a50ce1696b15fe723261",
+  "version_manifest": {
+    "contract": "1.0.0",
+    "model": "offline-extractive-v1",
+    "embedding": "sha256-token-hash-64-v1",
+    "policy": "tenant-acl-v1",
+    "dataset": "synthetic-enterprise-v1",
+    "runtime": "bounded-langgraph-v1",
+    "langchain_core": "0.3.60",
+    "langgraph": "0.4.5",
+    "temporalio": "1.11.1",
+    "mcp": "1.9.0",
+    "model_mode": "deterministic",
+    "chat_deployment": "none",
+    "role_models": "deterministic"
+  },
+  "run_id": "5f8979d795f84be4b06d4a2d06846453",
+  "chapter_id": 10,
+  "steps": 3
+}

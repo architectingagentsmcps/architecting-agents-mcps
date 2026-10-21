@@ -1,0 +1,157 @@
+{
+  "suite": "separated-services-v1",
+  "checks": [
+    {
+      "check": "Topology exposes seven agents and one MCP server",
+      "passed": true
+    },
+    {
+      "check": "Each component has its own implementation file",
+      "passed": true
+    },
+    {
+      "check": "Each component has its own container",
+      "passed": true
+    },
+    {
+      "check": "agent-planner runs its own module",
+      "passed": true
+    },
+    {
+      "check": "agent-planner has no database credential",
+      "passed": true
+    },
+    {
+      "check": "agent-planner uses remote transport",
+      "passed": true
+    },
+    {
+      "check": "agent-executor runs its own module",
+      "passed": true
+    },
+    {
+      "check": "agent-executor has no database credential",
+      "passed": true
+    },
+    {
+      "check": "agent-executor uses remote transport",
+      "passed": true
+    },
+    {
+      "check": "agent-verifier runs its own module",
+      "passed": true
+    },
+    {
+      "check": "agent-verifier has no database credential",
+      "passed": true
+    },
+    {
+      "check": "agent-verifier uses remote transport",
+      "passed": true
+    },
+    {
+      "check": "agent-router runs its own module",
+      "passed": true
+    },
+    {
+      "check": "agent-router has no database credential",
+      "passed": true
+    },
+    {
+      "check": "agent-router uses remote transport",
+      "passed": true
+    },
+    {
+      "check": "agent-supervisor runs its own module",
+      "passed": true
+    },
+    {
+      "check": "agent-supervisor has no database credential",
+      "passed": true
+    },
+    {
+      "check": "agent-supervisor uses remote transport",
+      "passed": true
+    },
+    {
+      "check": "agent-finance runs its own module",
+      "passed": true
+    },
+    {
+      "check": "agent-finance has no database credential",
+      "passed": true
+    },
+    {
+      "check": "agent-finance uses remote transport",
+      "passed": true
+    },
+    {
+      "check": "agent-engineering runs its own module",
+      "passed": true
+    },
+    {
+      "check": "agent-engineering has no database credential",
+      "passed": true
+    },
+    {
+      "check": "agent-engineering uses remote transport",
+      "passed": true
+    },
+    {
+      "check": "mcp-safe-tools runs its own module",
+      "passed": true
+    },
+    {
+      "check": "mcp-safe-tools has no database credential",
+      "passed": true
+    },
+    {
+      "check": "mcp-safe-tools uses remote transport",
+      "passed": true
+    },
+    {
+      "check": "Chapter 15 executes separated roles: expense policy",
+      "passed": true
+    },
+    {
+      "check": "Chapter 13 executes separated roles: finance budget",
+      "passed": true
+    },
+    {
+      "check": "Chapter 13 executes separated roles: engineering availability",
+      "passed": true
+    },
+    {
+      "check": "Chapter 16 executes separated roles: Atlas",
+      "passed": true
+    },
+    {
+      "check": "All seven agents participate in correlated real runs",
+      "passed": true
+    },
+    {
+      "check": "Separate MCP server discovers its tools over SSE",
+      "passed": true
+    },
+    {
+      "check": "Separate MCP server actually computes 2 + 3",
+      "passed": true
+    },
+    {
+      "check": "Stopped planner produces explicit failure, not local fallback",
+      "passed": true
+    },
+    {
+      "check": "Stopped MCP produces explicit unavailable response",
+      "passed": true
+    },
+    {
+      "check": "Planner recovers after restart",
+      "passed": true
+    },
+    {
+      "check": "MCP recovers after restart",
+      "passed": true
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "version": "1.1.0-book-preview.1",
+  "status": "editorial preview; not a production release",
+  "dataset": "book-grounding-v1",
+  "gates": [
+    {"name": "Chapter learning contracts", "evidence": "24 authored guides; validated by npm run book:check", "status": "automated-check"},
+    {"name": "Software regression and integration", "evidence": "Run backend tests, HTTP acceptance, and book preflight for the current environment", "status": "requires-current-evidence"},
+    {"name": "Live Azure quality, latency, and cost", "evidence": "Run repeated opted-in Azure experiments; mocked tests do not qualify", "status": "not-verified"},
+    {"name": "Fresh-machine reproduction", "evidence": "An independent reader must follow the quickstart on a clean machine", "status": "not-verified"},
+    {"name": "Local synthetic recovery and HTTP rehearsal", "evidence": "Recorded PostgreSQL fingerprints, restored-behavior probes, bounded HTTP samples, cleanup, and source hashes; rerun after source changes", "status": "recorded-synthetic-evidence"},
+    {"name": "Security and production operations", "evidence": "Real identity, representative recovery, versioned migrations, representative load, SLOs, and operational ownership; synthetic local drills do not qualify", "status": "not-verified"},
+    {"name": "Publication figures and accessibility", "evidence": "Human review at final print size, captions/callouts, and text alternatives", "status": "needs-editorial-review"}
+  ]
+}

@@ -1,0 +1,67 @@
+{
+  "status": "completed",
+  "result": {
+    "initial": {
+      "id": "e3332ff480926e748b6ad08b5c60650a",
+      "key": "lab-6eefa528d1ca44ba8fcd7738999e1082",
+      "value": {
+        "phase": "planned"
+      },
+      "writer": "reader",
+      "created_at": 1792516902.799858,
+      "expires_at": null,
+      "record_version": 1,
+      "version": 1
+    },
+    "updated": {
+      "id": "e3332ff480926e748b6ad08b5c60650a",
+      "key": "lab-6eefa528d1ca44ba8fcd7738999e1082",
+      "value": {
+        "phase": "executed"
+      },
+      "writer": "reader",
+      "created_at": 1792516902.799858,
+      "expires_at": null,
+      "record_version": 2,
+      "version": 2
+    },
+    "lost_update_rejected": true,
+    "status": "completed",
+    "reason_code": null
+  },
+  "evidence_refs": [],
+  "actions": [
+    {
+      "phase": "plan",
+      "status": "completed"
+    },
+    {
+      "phase": "execute",
+      "status": "completed"
+    },
+    {
+      "phase": "verify",
+      "status": "completed"
+    }
+  ],
+  "reason_code": null,
+  "trace_id": "bfa676365db566387082d8846cdefc25",
+  "version_manifest": {
+    "contract": "1.0.0",
+    "model": "offline-extractive-v1",
+    "embedding": "sha256-token-hash-64-v1",
+    "policy": "tenant-acl-v1",
+    "dataset": "synthetic-enterprise-v1",
+    "runtime": "bounded-langgraph-v1",
+    "langchain_core": "0.3.60",
+    "langgraph": "0.4.5",
+    "temporalio": "1.11.1",
+    "mcp": "1.9.0",
+    "model_mode": "deterministic",
+    "chat_deployment": "none",
+    "role_models": "deterministic"
+  },
+  "run_id": "6eefa528d1ca44ba8fcd7738999e1082",
+  "chapter_id": 17,
+  "steps": 3
+}

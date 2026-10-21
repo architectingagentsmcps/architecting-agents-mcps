@@ -1,0 +1,111 @@
+{
+  "status": "completed",
+  "result": {
+    "measurements": [
+      {
+        "input_digest": "6ef634766b6851373ee5766ef8edd7090c46c1ab8c83b8eda123c11126db9e2d",
+        "expected": "finance",
+        "actual": "finance",
+        "passed": true,
+        "duration_ms": 11.669958003039937
+      },
+      {
+        "input_digest": "5c963700ce9ed2f13bc5911aca56bc0851def00d5ef31897f1b803dc741a029b",
+        "expected": "engineering",
+        "actual": "engineering",
+        "passed": true,
+        "duration_ms": 6.830292004451621
+      },
+      {
+        "input_digest": "5aa762ae383fbb727af3c7a36d4940a5b8c40a989452d2304fc958ff3f354e7a",
+        "expected": null,
+        "actual": null,
+        "passed": true,
+        "duration_ms": 7.002291997196153
+      },
+      {
+        "input_digest": "6c39f22340c87287df9092a865f7ce3aec90f7301e938e045adb209ac75a0d44",
+        "expected": null,
+        "actual": null,
+        "passed": true,
+        "duration_ms": 6.439666998630855
+      }
+    ],
+    "accuracy": 1,
+    "decision": "rule_router",
+    "adr": {
+      "id": "55f04ae31f7c4c8dbe9e82cccce154ae",
+      "decision": "direct_runnable",
+      "evidence": {
+        "objective_token_count": 2
+      },
+      "assumptions": [
+        "offline model",
+        "bounded local workloads"
+      ],
+      "revisit_triggers": [
+        "remote models required",
+        "durable cross-process orchestration required"
+      ],
+      "scores": {
+        "direct_runnable": 3,
+        "workflow": 2,
+        "bounded_agent": 1
+      },
+      "created_at": 1792516903.9857624,
+      "expires_at": null,
+      "record_version": 1
+    },
+    "negative_results_retained": true,
+    "version_manifest": {
+      "contract": "1.0.0",
+      "model": "offline-extractive-v1",
+      "embedding": "sha256-token-hash-64-v1",
+      "policy": "tenant-acl-v1",
+      "dataset": "synthetic-enterprise-v1",
+      "runtime": "bounded-langgraph-v1",
+      "langchain_core": "0.3.60",
+      "langgraph": "0.4.5",
+      "temporalio": "1.11.1",
+      "mcp": "1.9.0",
+      "model_mode": "deterministic",
+      "chat_deployment": "none",
+      "role_models": "deterministic"
+    }
+  },
+  "evidence_refs": [],
+  "actions": [
+    {
+      "phase": "plan",
+      "status": "completed"
+    },
+    {
+      "phase": "execute",
+      "status": "completed"
+    },
+    {
+      "phase": "verify",
+      "status": "completed"
+    }
+  ],
+  "reason_code": null,
+  "trace_id": "709df0923bdb82d8ebe8b576d319b45e",
+  "version_manifest": {
+    "contract": "1.0.0",
+    "model": "offline-extractive-v1",
+    "embedding": "sha256-token-hash-64-v1",
+    "policy": "tenant-acl-v1",
+    "dataset": "synthetic-enterprise-v1",
+    "runtime": "bounded-langgraph-v1",
+    "langchain_core": "0.3.60",
+    "langgraph": "0.4.5",
+    "temporalio": "1.11.1",
+    "mcp": "1.9.0",
+    "model_mode": "deterministic",
+    "chat_deployment": "none",
+    "role_models": "deterministic"
+  },
+  "run_id": "baa04870bc1c4d02bceaaa45bb41b229",
+  "chapter_id": 18,
+  "steps": 3
+}

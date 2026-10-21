@@ -1,0 +1,111 @@
+{
+  "captured_at": "2026-10-20T17:22:01.511Z",
+  "command": "docker compose ps --format json",
+  "services": [
+    {
+      "service": "agent-engineering",
+      "state": "running",
+      "health": "healthy",
+      "image": "enterprise-intelligence-workbench-agent-engineering",
+      "ports": "8000/tcp, 8100/tcp"
+    },
+    {
+      "service": "agent-executor",
+      "state": "running",
+      "health": "healthy",
+      "image": "enterprise-intelligence-workbench-agent-executor",
+      "ports": "8000/tcp, 8100/tcp"
+    },
+    {
+      "service": "agent-finance",
+      "state": "running",
+      "health": "healthy",
+      "image": "enterprise-intelligence-workbench-agent-finance",
+      "ports": "8000/tcp, 8100/tcp"
+    },
+    {
+      "service": "agent-planner",
+      "state": "running",
+      "health": "healthy",
+      "image": "enterprise-intelligence-workbench-agent-planner",
+      "ports": "8000/tcp, 8100/tcp"
+    },
+    {
+      "service": "agent-router",
+      "state": "running",
+      "health": "healthy",
+      "image": "enterprise-intelligence-workbench-agent-router",
+      "ports": "8000/tcp, 8100/tcp"
+    },
+    {
+      "service": "agent-supervisor",
+      "state": "running",
+      "health": "healthy",
+      "image": "enterprise-intelligence-workbench-agent-supervisor",
+      "ports": "8000/tcp, 8100/tcp"
+    },
+    {
+      "service": "agent-verifier",
+      "state": "running",
+      "health": "healthy",
+      "image": "enterprise-intelligence-workbench-agent-verifier",
+      "ports": "8000/tcp, 8100/tcp"
+    },
+    {
+      "service": "backend",
+      "state": "running",
+      "health": "healthy",
+      "image": "enterprise-intelligence-workbench-backend",
+      "ports": "127.0.0.1:8000->8000/tcp"
+    },
+    {
+      "service": "frontend",
+      "state": "running",
+      "health": "healthy",
+      "image": "enterprise-intelligence-workbench-frontend",
+      "ports": "127.0.0.1:8080->80/tcp"
+    },
+    {
+      "service": "mcp-safe-tools",
+      "state": "running",
+      "health": "healthy",
+      "image": "enterprise-intelligence-workbench-mcp-safe-tools",
+      "ports": "8000/tcp, 8101/tcp"
+    },
+    {
+      "service": "otel-collector",
+      "state": "running",
+      "health": "not configured",
+      "image": "otel/opentelemetry-collector:0.123.0",
+      "ports": "4317-4318/tcp, 55678-55679/tcp"
+    },
+    {
+      "service": "postgres",
+      "state": "running",
+      "health": "healthy",
+      "image": "pgvector/pgvector:0.8.0-pg16",
+      "ports": "127.0.0.1:55432->5432/tcp"
+    },
+    {
+      "service": "temporal",
+      "state": "running",
+      "health": "healthy",
+      "image": "temporalio/auto-setup:1.26.2",
+      "ports": "127.0.0.1:7233->7233/tcp"
+    },
+    {
+      "service": "temporal-ui",
+      "state": "running",
+      "health": "not configured",
+      "image": "temporalio/ui:2.34.0",
+      "ports": "127.0.0.1:8088->8080/tcp"
+    },
+    {
+      "service": "worker",
+      "state": "running",
+      "health": "not configured",
+      "image": "enterprise-intelligence-workbench-worker",
+      "ports": "8000/tcp"
+    }
+  ]
+}

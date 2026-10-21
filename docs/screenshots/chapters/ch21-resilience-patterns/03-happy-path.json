@@ -1,0 +1,67 @@
+{
+  "status": "completed",
+  "result": {
+    "status": "completed",
+    "result": {
+      "dependency_result": "verified-local-read",
+      "read_only": true
+    },
+    "attempts": 3,
+    "history": [
+      {
+        "attempt": 1,
+        "outcome": "timeout",
+        "backoff_ms": 67,
+        "jitter_seed": 1,
+        "scheduler": "virtual-clock-fault-lab"
+      },
+      {
+        "attempt": 2,
+        "outcome": "timeout",
+        "backoff_ms": 111,
+        "jitter_seed": 2,
+        "scheduler": "virtual-clock-fault-lab"
+      },
+      {
+        "attempt": 3,
+        "outcome": "completed"
+      }
+    ],
+    "circuit": "closed"
+  },
+  "evidence_refs": [],
+  "actions": [
+    {
+      "phase": "plan",
+      "status": "completed"
+    },
+    {
+      "phase": "execute",
+      "status": "completed"
+    },
+    {
+      "phase": "verify",
+      "status": "completed"
+    }
+  ],
+  "reason_code": null,
+  "trace_id": "bf87483e4fcaeaae45b874fd18b0a45d",
+  "version_manifest": {
+    "contract": "1.0.0",
+    "model": "offline-extractive-v1",
+    "embedding": "sha256-token-hash-64-v1",
+    "policy": "tenant-acl-v1",
+    "dataset": "synthetic-enterprise-v1",
+    "runtime": "bounded-langgraph-v1",
+    "langchain_core": "0.3.60",
+    "langgraph": "0.4.5",
+    "temporalio": "1.11.1",
+    "mcp": "1.9.0",
+    "model_mode": "deterministic",
+    "chat_deployment": "none",
+    "role_models": "deterministic"
+  },
+  "run_id": "ffeef86eaf7249a18d30cce8e0943146",
+  "chapter_id": 21,
+  "steps": 3
+}

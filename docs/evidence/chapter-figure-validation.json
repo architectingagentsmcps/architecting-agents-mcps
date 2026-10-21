@@ -1,0 +1,453 @@
+{
+  "suite": "chapter-figure-integration-v1",
+  "verified_at": "2026-10-20T17:25:24.596507+00:00",
+  "captured_at": "2026-10-20T17:21:21.456Z",
+  "companion_chapters": 24,
+  "original_writing_guides": 24,
+  "embedded_figure_placements": 336,
+  "unique_chapter_pngs": 168,
+  "figures_per_document": 7,
+  "current_capture_pngs": 198,
+  "current_png_crcs_and_hashes_valid": true,
+  "captured_lab_envelopes_verified": 48,
+  "original_author_guides_unchanged_outside_append": 24,
+  "local_links_checked": 1251,
+  "historical_pngs_not_in_current_capture": [
+    "shared/book-readiness.png",
+    "shared/operational-rehearsal.png"
+  ],
+  "files": [
+    {
+      "file": "prds/repositories/docs/book/ch01-agent-vs-workflow.md",
+      "chapter": 1,
+      "embedded_figures": 7,
+      "captions": 7,
+      "execution_links": 2,
+      "original_author_bytes_preserved": null
+    },
+    {
+      "file": "prds/repositories/docs/book/ch02-agent-runtime.md",
+      "chapter": 2,
+      "embedded_figures": 7,
+      "captions": 7,
+      "execution_links": 2,
+      "original_author_bytes_preserved": null
+    },
+    {
+      "file": "prds/repositories/docs/book/ch03-tool-boundary.md",
+      "chapter": 3,
+      "embedded_figures": 7,
+      "captions": 7,
+      "execution_links": 2,
+      "original_author_bytes_preserved": null
+    },
+    {
+      "file": "prds/repositories/docs/book/ch04-agent-state.md",
+      "chapter": 4,
+      "embedded_figures": 7,
+      "captions": 7,
+      "execution_links": 2,
+      "original_author_bytes_preserved": null
+    },
+    {
+      "file": "prds/repositories/docs/book/ch05-architecture-selection.md",
+      "chapter": 5,
+      "embedded_figures": 7,
+      "captions": 7,
+      "execution_links": 2,
+      "original_author_bytes_preserved": null
+    },
+    {
+      "file": "prds/repositories/docs/book/ch06-agent-test-harness.md",
+      "chapter": 6,
+      "embedded_figures": 7,
+      "captions": 7,
+      "execution_links": 2,
+      "original_author_bytes_preserved": null
+    },
+    {
+      "file": "prds/repositories/docs/book/ch07-memory-patterns.md",
+      "chapter": 7,
+      "embedded_figures": 7,
+      "captions": 7,
+      "execution_links": 2,
+      "original_author_bytes_preserved": null
+    },
+    {
+      "file": "prds/repositories/docs/book/ch08-rag-capability.md",
+      "chapter": 8,
+      "embedded_figures": 7,
+      "captions": 7,
+      "execution_links": 2,
+      "original_author_bytes_preserved": null
+    },
+    {
+      "file": "prds/repositories/docs/book/ch09-graph-retrieval.md",
+      "chapter": 9,
+      "embedded_figures": 7,
+      "captions": 7,
+      "execution_links": 2,
+      "original_author_bytes_preserved": null
+    },
+    {
+      "file": "prds/repositories/docs/book/ch10-tool-registry.md",
+      "chapter": 10,
+      "embedded_figures": 7,
+      "captions": 7,
+      "execution_links": 2,
+      "original_author_bytes_preserved": null
+    },
+    {
+      "file": "prds/repositories/docs/book/ch11-mcp-integration.md",
+      "chapter": 11,
+      "embedded_figures": 7,
+      "captions": 7,
+      "execution_links": 2,
+      "original_author_bytes_preserved": null
+    },
+    {
+      "file": "prds/repositories/docs/book/ch12-context-engineering.md",
+      "chapter": 12,
+      "embedded_figures": 7,
+      "captions": 7,
+      "execution_links": 2,
+      "original_author_bytes_preserved": null
+    },
+    {
+      "file": "prds/repositories/docs/book/ch13-routing-patterns.md",
+      "chapter": 13,
+      "embedded_figures": 7,
+      "captions": 7,
+      "execution_links": 2,
+      "original_author_bytes_preserved": null
+    },
+    {
+      "file": "prds/repositories/docs/book/ch14-workflow-patterns.md",
+      "chapter": 14,
+      "embedded_figures": 7,
+      "captions": 7,
+      "execution_links": 2,
+      "original_author_bytes_preserved": null
+    },
+    {
+      "file": "prds/repositories/docs/book/ch15-planner-executor.md",
+      "chapter": 15,
+      "embedded_figures": 7,
+      "captions": 7,
+      "execution_links": 2,
+      "original_author_bytes_preserved": null
+    },
+    {
+      "file": "prds/repositories/docs/book/ch16-supervisor-pattern.md",
+      "chapter": 16,
+      "embedded_figures": 7,
+      "captions": 7,
+      "execution_links": 2,
+      "original_author_bytes_preserved": null
+    },
+    {
+      "file": "prds/repositories/docs/book/ch17-shared-state.md",
+      "chapter": 17,
+      "embedded_figures": 7,
+      "captions": 7,
+      "execution_links": 2,
+      "original_author_bytes_preserved": null
+    },
+    {
+      "file": "prds/repositories/docs/book/ch18-pattern-selection.md",
+      "chapter": 18,
+      "embedded_figures": 7,
+      "captions": 7,
+      "execution_links": 2,
+      "original_author_bytes_preserved": null
+    },
+    {
+      "file": "prds/repositories/docs/book/ch19-agent-authorization.md",
+      "chapter": 19,
+      "embedded_figures": 7,
+      "captions": 7,
+      "execution_links": 2,
+      "original_author_bytes_preserved": null
+    },
+    {
+      "file": "prds/repositories/docs/book/ch20-agent-threat-model.md",
+      "chapter": 20,
+      "embedded_figures": 7,
+      "captions": 7,
+      "execution_links": 2,
+      "original_author_bytes_preserved": null
+    },
+    {
+      "file": "prds/repositories/docs/book/ch21-resilience-patterns.md",
+      "chapter": 21,
+      "embedded_figures": 7,
+      "captions": 7,
+      "execution_links": 2,
+      "original_author_bytes_preserved": null
+    },
+    {
+      "file": "prds/repositories/docs/book/ch22-evaluation-llmops.md",
+      "chapter": 22,
+      "embedded_figures": 7,
+      "captions": 7,
+      "execution_links": 2,
+      "original_author_bytes_preserved": null
+    },
+    {
+      "file": "prds/repositories/docs/book/ch23-observability-operations.md",
+      "chapter": 23,
+      "embedded_figures": 7,
+      "captions": 7,
+      "execution_links": 2,
+      "original_author_bytes_preserved": null
+    },
+    {
+      "file": "prds/repositories/docs/book/ch24-enterprise-capstone.md",
+      "chapter": 24,
+      "embedded_figures": 7,
+      "captions": 7,
+      "execution_links": 2,
+      "original_author_bytes_preserved": null
+    },
+    {
+      "file": "chapter-guides/CH01-agent-vs-workflow-writing-guide.md",
+      "chapter": 1,
+      "embedded_figures": 7,
+      "captions": 7,
+      "execution_links": 2,
+      "original_author_bytes_preserved": true,
+      "original_author_bytes": 2364,
+      "original_author_sha256": "06b208feb6cbb7059b696e417a03040185bc5c727dff1546ab986044df8e9a1b"
+    },
+    {
+      "file": "chapter-guides/CH02-agent-runtime-writing-guide.md",
+      "chapter": 2,
+      "embedded_figures": 7,
+      "captions": 7,
+      "execution_links": 2,
+      "original_author_bytes_preserved": true,
+      "original_author_bytes": 2129,
+      "original_author_sha256": "5e0a0c5b377813903933a9ea115b29b80e6d275c916dd0b93e279b529b045f8d"
+    },
+    {
+      "file": "chapter-guides/CH03-tool-boundary-writing-guide.md",
+      "chapter": 3,
+      "embedded_figures": 7,
+      "captions": 7,
+      "execution_links": 2,
+      "original_author_bytes_preserved": true,
+      "original_author_bytes": 2108,
+      "original_author_sha256": "5f9fb0a061d69ca1942a14fe1c9b86080e535834c7a97a9f3ae317af61f72db9"
+    },
+    {
+      "file": "chapter-guides/CH04-agent-state-writing-guide.md",
+      "chapter": 4,
+      "embedded_figures": 7,
+      "captions": 7,
+      "execution_links": 2,
+      "original_author_bytes_preserved": true,
+      "original_author_bytes": 2069,
+      "original_author_sha256": "05807f5b0a92b0944f264acb317f21239310512bb5707e0af09f49db7cf936af"
+    },
+    {
+      "file": "chapter-guides/CH05-architecture-selection-writing-guide.md",
+      "chapter": 5,
+      "embedded_figures": 7,
+      "captions": 7,
+      "execution_links": 2,
+      "original_author_bytes_preserved": true,
+      "original_author_bytes": 2131,
+      "original_author_sha256": "7781d7a6541799c049b64d4a95bfd0a139701917d9b095d7dd016a29f23e4f7a"
+    },
+    {
+      "file": "chapter-guides/CH06-agent-test-harness-writing-guide.md",
+      "chapter": 6,
+      "embedded_figures": 7,
+      "captions": 7,
+      "execution_links": 2,
+      "original_author_bytes_preserved": true,
+      "original_author_bytes": 2004,
+      "original_author_sha256": "9db4e09f1b9a73196efff0190bba45ad7610356fdbac7e5b2445664f8066887d"
+    },
+    {
+      "file": "chapter-guides/CH07-memory-patterns-writing-guide.md",
+      "chapter": 7,
+      "embedded_figures": 7,
+      "captions": 7,
+      "execution_links": 2,
+      "original_author_bytes_preserved": true,
+      "original_author_bytes": 2029,
+      "original_author_sha256": "b7c98be18bc029e0c2a8880039474ea187c85e846e75028b5b3d38d04d3d52b6"
+    },
+    {
+      "file": "chapter-guides/CH08-rag-capability-writing-guide.md",
+      "chapter": 8,
+      "embedded_figures": 7,
+      "captions": 7,
+      "execution_links": 2,
+      "original_author_bytes_preserved": true,
+      "original_author_bytes": 2105,
+      "original_author_sha256": "779abc8558e8b7a317767414376a9ecf98a711d3988657a4a0d8a1d7a2733e33"
+    },
+    {
+      "file": "chapter-guides/CH09-graph-retrieval-writing-guide.md",
+      "chapter": 9,
+      "embedded_figures": 7,
+      "captions": 7,
+      "execution_links": 2,
+      "original_author_bytes_preserved": true,
+      "original_author_bytes": 2114,
+      "original_author_sha256": "b95ff4b8cde4a86e4ed913452b82edb98971da6579ae7785f04e06a78d0056aa"
+    },
+    {
+      "file": "chapter-guides/CH10-tool-registry-writing-guide.md",
+      "chapter": 10,
+      "embedded_figures": 7,
+      "captions": 7,
+      "execution_links": 2,
+      "original_author_bytes_preserved": true,
+      "original_author_bytes": 2016,
+      "original_author_sha256": "0a0a01a59819b9d7157040d8688731c1695d770412499519b70d7d154555db68"
+    },
+    {
+      "file": "chapter-guides/CH11-mcp-integration-writing-guide.md",
+      "chapter": 11,
+      "embedded_figures": 7,
+      "captions": 7,
+      "execution_links": 2,
+      "original_author_bytes_preserved": true,
+      "original_author_bytes": 2256,
+      "original_author_sha256": "e4400ac1e1e931a3781c3d6c2dc97b8d68f2b6c350e905d596d00636b0a11112"
+    },
+    {
+      "file": "chapter-guides/CH12-context-engineering-writing-guide.md",
+      "chapter": 12,
+      "embedded_figures": 7,
+      "captions": 7,
+      "execution_links": 2,
+      "original_author_bytes_preserved": true,
+      "original_author_bytes": 2103,
+      "original_author_sha256": "ea313e47add89f97a500c39a730a87169fba6eb744935561c6d3b5cb943d4eca"
+    },
+    {
+      "file": "chapter-guides/CH13-routing-patterns-writing-guide.md",
+      "chapter": 13,
+      "embedded_figures": 7,
+      "captions": 7,
+      "execution_links": 2,
+      "original_author_bytes_preserved": true,
+      "original_author_bytes": 2097,
+      "original_author_sha256": "32fd10dac6acd7f5076d42d44e4f8c93ad52bf503dbc4c9b43334a78b12e2338"
+    },
+    {
+      "file": "chapter-guides/CH14-workflow-patterns-writing-guide.md",
+      "chapter": 14,
+      "embedded_figures": 7,
+      "captions": 7,
+      "execution_links": 2,
+      "original_author_bytes_preserved": true,
+      "original_author_bytes": 2170,
+      "original_author_sha256": "097d466448bc3a28fe883a288db0dea0b639f2873743ee3a5d65232f6cf45f6e"
+    },
+    {
+      "file": "chapter-guides/CH15-planner-executor-writing-guide.md",
+      "chapter": 15,
+      "embedded_figures": 7,
+      "captions": 7,
+      "execution_links": 2,
+      "original_author_bytes_preserved": true,
+      "original_author_bytes": 2013,
+      "original_author_sha256": "bc7b3dc258da7441ae426cd50d6c17d70d7cf2bf203fe4c8e43d710daa666f4e"
+    },
+    {
+      "file": "chapter-guides/CH16-supervisor-pattern-writing-guide.md",
+      "chapter": 16,
+      "embedded_figures": 7,
+      "captions": 7,
+      "execution_links": 2,
+      "original_author_bytes_preserved": true,
+      "original_author_bytes": 2182,
+      "original_author_sha256": "ae973d150f5d1411bb10d7fb325b9eec0b62b6bd03a2d65d100f8c3a48d09cf8"
+    },
+    {
+      "file": "chapter-guides/CH17-shared-state-writing-guide.md",
+      "chapter": 17,
+      "embedded_figures": 7,
+      "captions": 7,
+      "execution_links": 2,
+      "original_author_bytes_preserved": true,
+      "original_author_bytes": 2128,
+      "original_author_sha256": "48da4ef815caf2252c6b232ba3ffa5efde49c9541b6630af34540efc05403d14"
+    },
+    {
+      "file": "chapter-guides/CH18-pattern-selection-writing-guide.md",
+      "chapter": 18,
+      "embedded_figures": 7,
+      "captions": 7,
+      "execution_links": 2,
+      "original_author_bytes_preserved": true,
+      "original_author_bytes": 2242,
+      "original_author_sha256": "97b02809fc839cdc0f321a765454ce4a77d429fe0aa39fe5da773a39d11dbed8"
+    },
+    {
+      "file": "chapter-guides/CH19-agent-authorization-writing-guide.md",
+      "chapter": 19,
+      "embedded_figures": 7,
+      "captions": 7,
+      "execution_links": 2,
+      "original_author_bytes_preserved": true,
+      "original_author_bytes": 2239,
+      "original_author_sha256": "03405a257fc4b571182346ed99ecdba4fd81834de2ce86adb8da8130af2888d2"
+    },
+    {
+      "file": "chapter-guides/CH20-agent-threat-model-writing-guide.md",
+      "chapter": 20,
+      "embedded_figures": 7,
+      "captions": 7,
+      "execution_links": 2,
+      "original_author_bytes_preserved": true,
+      "original_author_bytes": 2234,
+      "original_author_sha256": "e3da2fe4a32bc67e96eeec91844ba7b987283339f6c0b587ec53944a2d6a08bd"
+    },
+    {
+      "file": "chapter-guides/CH21-resilience-patterns-writing-guide.md",
+      "chapter": 21,
+      "embedded_figures": 7,
+      "captions": 7,
+      "execution_links": 2,
+      "original_author_bytes_preserved": true,
+      "original_author_bytes": 2112,
+      "original_author_sha256": "4efcf017d4fd74603ebd795ab6432e646ec747a7ff6c985ca05dbf1729bfd637"
+    },
+    {
+      "file": "chapter-guides/CH22-evaluation-llmops-writing-guide.md",
+      "chapter": 22,
+      "embedded_figures": 7,
+      "captions": 7,
+      "execution_links": 2,
+      "original_author_bytes_preserved": true,
+      "original_author_bytes": 2174,
+      "original_author_sha256": "632da192592ebc459065be54410a4cd300be4178ba154d916bae83539b7d7f48"
+    },
+    {
+      "file": "chapter-guides/CH23-observability-operations-writing-guide.md",
+      "chapter": 23,
+      "embedded_figures": 7,
+      "captions": 7,
+      "execution_links": 2,
+      "original_author_bytes_preserved": true,
+      "original_author_bytes": 2238,
+      "original_author_sha256": "147a105f22b26a9b9ed6f80a2384b0c2039fdd1a65596f8fc1b9b658174148ca"
+    },
+    {
+      "file": "chapter-guides/CH24-enterprise-capstone-writing-guide.md",
+      "chapter": 24,
+      "embedded_figures": 7,
+      "captions": 7,
+      "execution_links": 2,
+      "original_author_bytes_preserved": true,
+      "original_author_bytes": 2885,
+      "original_author_sha256": "5a617da55c689947ec0ebbdd4e6fc38b08c99c50ab4d4678c4e0c4e7351e679e"
+    }
+  ]
+}

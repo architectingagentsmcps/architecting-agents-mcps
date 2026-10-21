@@ -1,0 +1,47 @@
+{
+  "recorded_at": "2026-10-20T16:37:09.093Z",
+  "operations_run_id": "88dbfaf67c07429996e1a02f3bf00c7e",
+  "browser_errors": [],
+  "checks": [
+    {
+      "route": "#/kb/book-readiness",
+      "width": 1440,
+      "page_width": 1440,
+      "h1": 1,
+      "bars": [
+        "p50 latency relative to sample maximum",
+        "p95 latency relative to sample maximum",
+        "Maximum latency relative to sample maximum"
+      ],
+      "chapter_links": 24
+    },
+    {
+      "route": "#/kb/book-readiness",
+      "width": 390,
+      "page_width": 390,
+      "h1": 1,
+      "bars": [
+        "p50 latency relative to sample maximum",
+        "p95 latency relative to sample maximum",
+        "Maximum latency relative to sample maximum"
+      ],
+      "chapter_links": 24
+    },
+    {
+      "route": "#/chapters/24",
+      "width": 1440,
+      "page_width": 1440,
+      "h1": 1,
+      "bars": [],
+      "chapter_links": 0
+    },
+    {
+      "route": "#/chapters/24",
+      "width": 390,
+      "page_width": 390,
+      "h1": 1,
+      "bars": [],
+      "chapter_links": 0
+    }
+  ]
+}

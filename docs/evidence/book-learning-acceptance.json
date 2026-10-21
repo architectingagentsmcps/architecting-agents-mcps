@@ -1,0 +1,209 @@
+{
+  "suite": "book-learning-v1",
+  "checks": [
+    {
+      "check": "Learning chapter 1/happy",
+      "passed": true
+    },
+    {
+      "check": "Learning chapter 1/budget",
+      "passed": true
+    },
+    {
+      "check": "Learning chapter 2/happy",
+      "passed": true
+    },
+    {
+      "check": "Learning chapter 2/budget",
+      "passed": true
+    },
+    {
+      "check": "Learning chapter 3/happy",
+      "passed": true
+    },
+    {
+      "check": "Learning chapter 3/budget",
+      "passed": true
+    },
+    {
+      "check": "Learning chapter 4/happy",
+      "passed": true
+    },
+    {
+      "check": "Learning chapter 4/budget",
+      "passed": true
+    },
+    {
+      "check": "Learning chapter 5/happy",
+      "passed": true
+    },
+    {
+      "check": "Learning chapter 5/budget",
+      "passed": true
+    },
+    {
+      "check": "Learning chapter 6/happy",
+      "passed": true
+    },
+    {
+      "check": "Learning chapter 6/budget",
+      "passed": true
+    },
+    {
+      "check": "Learning chapter 7/happy",
+      "passed": true
+    },
+    {
+      "check": "Learning chapter 7/budget",
+      "passed": true
+    },
+    {
+      "check": "Learning chapter 8/happy",
+      "passed": true
+    },
+    {
+      "check": "Learning chapter 8/budget",
+      "passed": true
+    },
+    {
+      "check": "Learning chapter 9/happy",
+      "passed": true
+    },
+    {
+      "check": "Learning chapter 9/budget",
+      "passed": true
+    },
+    {
+      "check": "Learning chapter 10/happy",
+      "passed": true
+    },
+    {
+      "check": "Learning chapter 10/budget",
+      "passed": true
+    },
+    {
+      "check": "Learning chapter 11/happy",
+      "passed": true
+    },
+    {
+      "check": "Learning chapter 11/budget",
+      "passed": true
+    },
+    {
+      "check": "Learning chapter 12/happy",
+      "passed": true
+    },
+    {
+      "check": "Learning chapter 12/budget",
+      "passed": true
+    },
+    {
+      "check": "Learning chapter 13/happy",
+      "passed": true
+    },
+    {
+      "check": "Learning chapter 13/budget",
+      "passed": true
+    },
+    {
+      "check": "Learning chapter 14/happy",
+      "passed": true
+    },
+    {
+      "check": "Learning chapter 14/budget",
+      "passed": true
+    },
+    {
+      "check": "Learning chapter 15/happy",
+      "passed": true
+    },
+    {
+      "check": "Learning chapter 15/budget",
+      "passed": true
+    },
+    {
+      "check": "Learning chapter 16/happy",
+      "passed": true
+    },
+    {
+      "check": "Learning chapter 16/budget",
+      "passed": true
+    },
+    {
+      "check": "Learning chapter 17/happy",
+      "passed": true
+    },
+    {
+      "check": "Learning chapter 17/budget",
+      "passed": true
+    },
+    {
+      "check": "Learning chapter 18/happy",
+      "passed": true
+    },
+    {
+      "check": "Learning chapter 18/budget",
+      "passed": true
+    },
+    {
+      "check": "Learning chapter 19/happy",
+      "passed": true
+    },
+    {
+      "check": "Learning chapter 19/budget",
+      "passed": true
+    },
+    {
+      "check": "Learning chapter 20/happy",
+      "passed": true
+    },
+    {
+      "check": "Learning chapter 20/budget",
+      "passed": true
+    },
+    {
+      "check": "Learning chapter 21/happy",
+      "passed": true
+    },
+    {
+      "check": "Learning chapter 21/budget",
+      "passed": true
+    },
+    {
+      "check": "Learning chapter 22/happy",
+      "passed": true
+    },
+    {
+      "check": "Learning chapter 22/budget",
+      "passed": true
+    },
+    {
+      "check": "Learning chapter 23/happy",
+      "passed": true
+    },
+    {
+      "check": "Learning chapter 23/budget",
+      "passed": true
+    },
+    {
+      "check": "Learning chapter 24/happy",
+      "passed": true
+    },
+    {
+      "check": "Learning chapter 24/budget",
+      "passed": true
+    },
+    {
+      "check": "Actual MCP stdio discovery",
+      "passed": true
+    },
+    {
+      "check": "Actual MCP stdio invocation",
+      "passed": true
+    },
+    {
+      "check": "Absent Temporal is explicit, not simulated",
+      "passed": true
+    }
+  ]
+}

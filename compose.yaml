@@ -1,0 +1,192 @@
+name: enterprise-intelligence-workbench
+
+x-agent-service: &agent-service
+  build: ./backend
+  environment:
+    INTERNAL_SERVICE_KEY: ${INTERNAL_SERVICE_KEY:-local-services-only-change-before-sharing}
+  expose: ["8100"]
+  healthcheck:
+    test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8100/health', timeout=3)"]
+    interval: 10s
+    timeout: 5s
+    retries: 15
+  restart: unless-stopped
+
+services:
+  agent-planner:
+    <<: *agent-service
+    command: ["uvicorn", "app.agents.planner:app", "--host", "0.0.0.0", "--port", "8100"]
+
+  agent-executor:
+    <<: *agent-service
+    command: ["uvicorn", "app.agents.executor:app", "--host", "0.0.0.0", "--port", "8100"]
+
+  agent-verifier:
+    <<: *agent-service
+    command: ["uvicorn", "app.agents.verifier:app", "--host", "0.0.0.0", "--port", "8100"]
+
+  agent-router:
+    <<: *agent-service
+    command: ["uvicorn", "app.agents.router:app", "--host", "0.0.0.0", "--port", "8100"]
+
+  agent-supervisor:
+    <<: *agent-service
+    command: ["uvicorn", "app.agents.supervisor:app", "--host", "0.0.0.0", "--port", "8100"]
+
+  agent-finance:
+    <<: *agent-service
+    command: ["uvicorn", "app.agents.finance:app", "--host", "0.0.0.0", "--port", "8100"]
+
+  agent-engineering:
+    <<: *agent-service
+    command: ["uvicorn", "app.agents.engineering:app", "--host", "0.0.0.0", "--port", "8100"]
+
+  mcp-safe-tools:
+    build: ./backend
+    command: ["uvicorn", "app.mcps.safe_tools:app", "--host", "0.0.0.0", "--port", "8101"]
+    environment:
+      INTERNAL_SERVICE_KEY: ${INTERNAL_SERVICE_KEY:-local-services-only-change-before-sharing}
+    expose: ["8101"]
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8101/health', timeout=3)"]
+      interval: 10s
+      timeout: 5s
+      retries: 15
+    restart: unless-stopped
+
+  postgres:
+    image: pgvector/pgvector:0.8.0-pg16
+    environment:
+      POSTGRES_USER: workbench
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-local-lab-only}
+      POSTGRES_DB: workbench
+    ports:
+      - "127.0.0.1:${POSTGRES_PORT:-55432}:5432"
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+      - ./deployment/init.sql:/docker-entrypoint-initdb.d/10-vector.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U workbench -d workbench"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    restart: unless-stopped
+
+  temporal:
+    image: temporalio/auto-setup:1.26.2
+    environment:
+      DB: postgres12
+      DB_PORT: 5432
+      POSTGRES_USER: workbench
+      POSTGRES_PWD: ${POSTGRES_PASSWORD:-local-lab-only}
+      POSTGRES_SEEDS: postgres
+    ports:
+      - "127.0.0.1:${TEMPORAL_PORT:-7233}:7233"
+    depends_on:
+      postgres:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "tctl", "--address", "temporal:7233", "cluster", "health"]
+      interval: 10s
+      timeout: 5s
+      retries: 30
+      start_period: 30s
+    restart: unless-stopped
+
+  temporal-ui:
+    image: temporalio/ui:2.34.0
+    environment:
+      TEMPORAL_ADDRESS: temporal:7233
+      TEMPORAL_CORS_ORIGINS: http://localhost:8080
+    ports:
+      - "127.0.0.1:${TEMPORAL_UI_PORT:-8088}:8080"
+    depends_on:
+      temporal:
+        condition: service_healthy
+    restart: unless-stopped
+
+  otel-collector:
+    image: otel/opentelemetry-collector:0.123.0
+    command: ["--config=/etc/otelcol/config.yaml"]
+    volumes:
+      - ./deployment/otel-collector.yaml:/etc/otelcol/config.yaml:ro
+    restart: unless-stopped
+
+  backend:
+    build: ./backend
+    environment: &backend-environment
+      DATABASE_URL: postgresql+psycopg://workbench:${POSTGRES_PASSWORD:-local-lab-only}@postgres:5432/workbench
+      TEMPORAL_ADDRESS: temporal:7233
+      TEMPORAL_NAMESPACE: default
+      TEMPORAL_TASK_QUEUE: intelligence-workbench
+      DEMO_READER_TOKEN: ${DEMO_READER_TOKEN:-demo-reader}
+      DEMO_ADMIN_TOKEN: ${DEMO_ADMIN_TOKEN:-demo-admin}
+      OTEL_SERVICE_NAME: enterprise-intelligence-workbench
+      OTEL_EXPORTER_OTLP_ENDPOINT: http://otel-collector:4317
+      OTEL_EXPORTER_OTLP_INSECURE: "true"
+      AGENT_URL_TEMPLATE: http://agent-{role}:8100
+      MCP_SERVER_URL: http://mcp-safe-tools:8101/sse
+      INTERNAL_SERVICE_KEY: ${INTERNAL_SERVICE_KEY:-local-services-only-change-before-sharing}
+      MODEL_MODE: ${MODEL_MODE:-deterministic}
+      AZURE_OPENAI_ENDPOINT: ${AZURE_OPENAI_ENDPOINT:-}
+      AZURE_OPENAI_API_KEY: ${AZURE_OPENAI_API_KEY:-}
+      AZURE_OPENAI_API_VERSION: ${AZURE_OPENAI_API_VERSION:-2024-10-21}
+      AZURE_OPENAI_CHAT_DEPLOYMENT: ${AZURE_OPENAI_CHAT_DEPLOYMENT:-}
+    ports:
+      - "127.0.0.1:${API_PORT:-8000}:8000"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      temporal:
+        condition: service_healthy
+      otel-collector:
+        condition: service_started
+      agent-planner:
+        condition: service_healthy
+      agent-executor:
+        condition: service_healthy
+      agent-verifier:
+        condition: service_healthy
+      agent-router:
+        condition: service_healthy
+      agent-supervisor:
+        condition: service_healthy
+      agent-finance:
+        condition: service_healthy
+      agent-engineering:
+        condition: service_healthy
+      mcp-safe-tools:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health', timeout=3)"]
+      interval: 10s
+      timeout: 5s
+      retries: 15
+    restart: unless-stopped
+
+  worker:
+    build: ./backend
+    command: ["python", "-m", "app.worker"]
+    environment: *backend-environment
+    depends_on:
+      backend:
+        condition: service_healthy
+    restart: unless-stopped
+
+  frontend:
+    build: ./frontend
+    ports:
+      - "127.0.0.1:${UI_PORT:-8080}:80"
+    depends_on:
+      backend:
+        condition: service_healthy
+    restart: unless-stopped
+
+volumes:
+  postgres-data:
+
+networks:
+  default:
+    ipam:
+      config:
+        - subnet: ${WORKBENCH_SUBNET:-10.220.56.0/24}

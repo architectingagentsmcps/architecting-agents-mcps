@@ -1,0 +1,15 @@
+.env
+.env.*
+!.env.example
+.book-recovery.lock
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+*.db
+*.sqlite*
+node_modules/
+dist/
+coverage/
+.DS_Store

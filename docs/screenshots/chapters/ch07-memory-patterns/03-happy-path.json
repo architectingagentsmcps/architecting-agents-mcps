@@ -1,0 +1,52 @@
+{
+  "status": "completed",
+  "result": {
+    "active": {
+      "id": "2e5688b6585843808ce2196b8a754718",
+      "key": "lab-b939773575b74a13bf3f780b959fb8a4",
+      "value": "Atlas owner Engineering",
+      "scope": "principal",
+      "created_at": 1792516891.6057549,
+      "expires_at": 1792516951.6057506,
+      "record_version": 1
+    },
+    "expired_excluded": true,
+    "scope": "tenant-and-principal",
+    "permissions_granted": []
+  },
+  "evidence_refs": [],
+  "actions": [
+    {
+      "phase": "plan",
+      "status": "completed"
+    },
+    {
+      "phase": "execute",
+      "status": "completed"
+    },
+    {
+      "phase": "verify",
+      "status": "completed"
+    }
+  ],
+  "reason_code": null,
+  "trace_id": "e06e2ef661bbb29a97a448e24054d447",
+  "version_manifest": {
+    "contract": "1.0.0",
+    "model": "offline-extractive-v1",
+    "embedding": "sha256-token-hash-64-v1",
+    "policy": "tenant-acl-v1",
+    "dataset": "synthetic-enterprise-v1",
+    "runtime": "bounded-langgraph-v1",
+    "langchain_core": "0.3.60",
+    "langgraph": "0.4.5",
+    "temporalio": "1.11.1",
+    "mcp": "1.9.0",
+    "model_mode": "deterministic",
+    "chat_deployment": "none",
+    "role_models": "deterministic"
+  },
+  "run_id": "b939773575b74a13bf3f780b959fb8a4",
+  "chapter_id": 7,
+  "steps": 3
+}

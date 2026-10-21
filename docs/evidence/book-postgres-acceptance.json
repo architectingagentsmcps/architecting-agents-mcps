@@ -1,0 +1,149 @@
+{
+  "suite": "http-acceptance-v1",
+  "checks": [
+    {
+      "check": "Reader cannot ingest a protected source",
+      "passed": true
+    },
+    {
+      "check": "Denied ingestion has no document effect",
+      "passed": true
+    },
+    {
+      "check": "Administrator ingests a versioned source",
+      "passed": true
+    },
+    {
+      "check": "Duplicate source version is explicit conflict",
+      "passed": true
+    },
+    {
+      "check": "Visible source has persisted chunks",
+      "passed": true
+    },
+    {
+      "check": "Chunk 8bdf847cd8854f208fcb79df6270f9d3 belongs to the source",
+      "passed": true
+    },
+    {
+      "check": "Retrieval exposes actual source citations",
+      "passed": true
+    },
+    {
+      "check": "Cited quote exists verbatim in the ingested source",
+      "passed": true
+    },
+    {
+      "check": "Reader cannot delete a protected source",
+      "passed": true
+    },
+    {
+      "check": "Denied deletion preserves the source",
+      "passed": true
+    },
+    {
+      "check": "Administrator cleans up the temporary source",
+      "passed": true
+    },
+    {
+      "check": "Deleted source is not retrievable by identifier",
+      "passed": true
+    },
+    {
+      "check": "Administrator creates a private source",
+      "passed": true
+    },
+    {
+      "check": "ACL hides private source identifier",
+      "passed": true
+    },
+    {
+      "check": "ACL hides private source from listing",
+      "passed": true
+    },
+    {
+      "check": "ACL hides private content before ranking and citation",
+      "passed": true
+    },
+    {
+      "check": "Administrator cleans up the private source",
+      "passed": true
+    },
+    {
+      "check": "Malformed runtime inputs are rejected",
+      "passed": true
+    },
+    {
+      "check": "Shared state can be created with version zero",
+      "passed": true
+    },
+    {
+      "check": "Stale shared-state version cannot overwrite",
+      "passed": true
+    },
+    {
+      "check": "Conflict preserves committed shared-state value",
+      "passed": true
+    },
+    {
+      "check": "Exactly one concurrent compare-and-swap writer commits",
+      "passed": true
+    },
+    {
+      "check": "Registered calculator computes its actual result",
+      "passed": true
+    },
+    {
+      "check": "Business-invalid division is explicit rejection",
+      "passed": true
+    },
+    {
+      "check": "Unknown tool is not executed",
+      "passed": true
+    },
+    {
+      "check": "Protected publishing requires approval",
+      "passed": true
+    },
+    {
+      "check": "Authorized principal can approve the fixed action",
+      "passed": true
+    },
+    {
+      "check": "Approval cannot authorize changed arguments",
+      "passed": true
+    },
+    {
+      "check": "Unchanged approved action executes",
+      "passed": true
+    },
+    {
+      "check": "Idempotent replay returns the same committed result",
+      "passed": true
+    },
+    {
+      "check": "Scoped memory is created",
+      "passed": true
+    },
+    {
+      "check": "Unexpired memory is visible",
+      "passed": true
+    },
+    {
+      "check": "Expired memory is hidden",
+      "passed": true
+    },
+    {
+      "check": "Second scoped memory is created",
+      "passed": true
+    },
+    {
+      "check": "Owner deletes memory",
+      "passed": true
+    },
+    {
+      "check": "Deleted memory is absent",
+      "passed": true
+    }
+  ]
+}

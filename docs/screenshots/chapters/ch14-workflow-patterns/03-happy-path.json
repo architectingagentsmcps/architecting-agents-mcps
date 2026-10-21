@@ -1,0 +1,57 @@
+{
+  "status": "completed",
+  "result": {
+    "sequential": {
+      "subtotals": [
+        30,
+        30
+      ],
+      "total": 60
+    },
+    "parallel": {
+      "subtotals": [
+        30,
+        30
+      ],
+      "total": 60,
+      "fanout": 2
+    },
+    "merge": "ordered-sum",
+    "consistent": true
+  },
+  "evidence_refs": [],
+  "actions": [
+    {
+      "phase": "plan",
+      "status": "completed"
+    },
+    {
+      "phase": "execute",
+      "status": "completed"
+    },
+    {
+      "phase": "verify",
+      "status": "completed"
+    }
+  ],
+  "reason_code": null,
+  "trace_id": "188210999e288af4fecb28a2a84be7f8",
+  "version_manifest": {
+    "contract": "1.0.0",
+    "model": "offline-extractive-v1",
+    "embedding": "sha256-token-hash-64-v1",
+    "policy": "tenant-acl-v1",
+    "dataset": "synthetic-enterprise-v1",
+    "runtime": "bounded-langgraph-v1",
+    "langchain_core": "0.3.60",
+    "langgraph": "0.4.5",
+    "temporalio": "1.11.1",
+    "mcp": "1.9.0",
+    "model_mode": "deterministic",
+    "chat_deployment": "none",
+    "role_models": "deterministic"
+  },
+  "run_id": "d83bcf3cd07e468ab3b6164b26b2536f",
+  "chapter_id": 14,
+  "steps": 3
+}

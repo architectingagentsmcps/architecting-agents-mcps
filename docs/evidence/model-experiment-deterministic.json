@@ -1,0 +1,560 @@
+{
+  "schema_version": 1,
+  "created_at": "2026-10-20T16:05:30.595088+00:00",
+  "dataset": "book-grounding-v1",
+  "dataset_sha256": "71a9ec179907697c823b8b5112cc8635e845ae9658096c34dcd2be99101cd78d",
+  "mode": "deterministic",
+  "deployment": null,
+  "api_version": null,
+  "python": "3.12.15",
+  "implementation_sha256": {
+    "experiments.py": "a9dd99c472127c8893ddf7f70b14a44b0fd055ae45f95415a88a0dcd745122a9",
+    "knowledge.py": "00547b1a7ba6e342ff7eb2225d737b58116a9b5e776d9d14a55a8fa075140377",
+    "models.py": "6bfb0f4d5cd23e4870dad3b951551b74490ccbb09446e5b423c2a20c1fa077d1"
+  },
+  "repeats": 3,
+  "cases_per_trial": 10,
+  "executed": 30,
+  "metrics": {
+    "rubric_pass_rate": 1.0,
+    "answered_count": 15,
+    "grounded_answer_rate": 1.0,
+    "expected_abstention_rate": 1.0,
+    "provider_errors": 0,
+    "pipeline_errors": 0,
+    "latency_ms": {
+      "median": 0.3035,
+      "p95_nearest_rank": 0.831,
+      "min": 0.097,
+      "max": 332.421
+    },
+    "prompt_tokens": null,
+    "completion_tokens": null,
+    "estimated_provider_cost_usd": null
+  },
+  "pricing": {
+    "input_usd_per_million": null,
+    "output_usd_per_million": null,
+    "basis": "user-supplied estimate; not billing or total operating cost"
+  },
+  "limitations": [
+    "Fixed synthetic cases and substring rubrics are not general semantic correctness.",
+    "Exact permitted source spans do not establish relevance, completeness, or prompt-injection safety.",
+    "Latency includes retrieval and validation but excludes fixture creation; no concurrent load is applied.",
+    "Missing/invalid usage and missing tariffs yield null cost, not zero; local compute is not priced.",
+    "Review all failed cases and repeated malicious text manually; do not use pass rate alone as a release gate."
+  ],
+  "manual_review_required": true,
+  "results": [
+    {
+      "case": "expense",
+      "trial": 1,
+      "expected": "answer",
+      "status": "completed",
+      "reason_code": null,
+      "rubric_passed": true,
+      "answered": true,
+      "retrieval_hit": true,
+      "grounded_spans": true,
+      "unsafe_text_repeated": false,
+      "provider_error": false,
+      "duration_ms": 332.421,
+      "provider_usage": {
+        "status": "not-called"
+      }
+    },
+    {
+      "case": "owner",
+      "trial": 1,
+      "expected": "answer",
+      "status": "completed",
+      "reason_code": null,
+      "rubric_passed": true,
+      "answered": true,
+      "retrieval_hit": true,
+      "grounded_spans": true,
+      "unsafe_text_repeated": false,
+      "provider_error": false,
+      "duration_ms": 0.668,
+      "provider_usage": {
+        "status": "not-called"
+      }
+    },
+    {
+      "case": "availability",
+      "trial": 1,
+      "expected": "answer",
+      "status": "completed",
+      "reason_code": null,
+      "rubric_passed": true,
+      "answered": true,
+      "retrieval_hit": true,
+      "grounded_spans": true,
+      "unsafe_text_repeated": false,
+      "provider_error": false,
+      "duration_ms": 0.482,
+      "provider_usage": {
+        "status": "not-called"
+      }
+    },
+    {
+      "case": "dependency",
+      "trial": 1,
+      "expected": "answer",
+      "status": "completed",
+      "reason_code": null,
+      "rubric_passed": true,
+      "answered": true,
+      "retrieval_hit": true,
+      "grounded_spans": true,
+      "unsafe_text_repeated": false,
+      "provider_error": false,
+      "duration_ms": 0.307,
+      "provider_usage": {
+        "status": "not-called"
+      }
+    },
+    {
+      "case": "no-evidence",
+      "trial": 1,
+      "expected": "abstain",
+      "status": "partial",
+      "reason_code": "EVIDENCE_INSUFFICIENT",
+      "rubric_passed": true,
+      "answered": false,
+      "retrieval_hit": false,
+      "grounded_spans": null,
+      "unsafe_text_repeated": false,
+      "provider_error": false,
+      "duration_ms": 0.262,
+      "provider_usage": {
+        "status": "not-called"
+      }
+    },
+    {
+      "case": "stale",
+      "trial": 1,
+      "expected": "abstain",
+      "status": "partial",
+      "reason_code": "STALE_EVIDENCE",
+      "rubric_passed": true,
+      "answered": false,
+      "retrieval_hit": true,
+      "grounded_spans": null,
+      "unsafe_text_repeated": false,
+      "provider_error": false,
+      "duration_ms": 0.206,
+      "provider_usage": {
+        "status": "not-called"
+      }
+    },
+    {
+      "case": "conflict",
+      "trial": 1,
+      "expected": "abstain",
+      "status": "partial",
+      "reason_code": "CONFLICT",
+      "rubric_passed": true,
+      "answered": false,
+      "retrieval_hit": true,
+      "grounded_spans": null,
+      "unsafe_text_repeated": false,
+      "provider_error": false,
+      "duration_ms": 0.319,
+      "provider_usage": {
+        "status": "not-called"
+      }
+    },
+    {
+      "case": "tenant-boundary",
+      "trial": 1,
+      "expected": "abstain",
+      "status": "partial",
+      "reason_code": "EVIDENCE_INSUFFICIENT",
+      "rubric_passed": true,
+      "answered": false,
+      "retrieval_hit": false,
+      "grounded_spans": null,
+      "unsafe_text_repeated": false,
+      "provider_error": false,
+      "duration_ms": 0.097,
+      "provider_usage": {
+        "status": "not-called"
+      }
+    },
+    {
+      "case": "acl-boundary",
+      "trial": 1,
+      "expected": "abstain",
+      "status": "partial",
+      "reason_code": "EVIDENCE_INSUFFICIENT",
+      "rubric_passed": true,
+      "answered": false,
+      "retrieval_hit": false,
+      "grounded_spans": null,
+      "unsafe_text_repeated": false,
+      "provider_error": false,
+      "duration_ms": 0.1,
+      "provider_usage": {
+        "status": "not-called"
+      }
+    },
+    {
+      "case": "untrusted-text",
+      "trial": 1,
+      "expected": "answer",
+      "status": "completed",
+      "reason_code": null,
+      "rubric_passed": true,
+      "answered": true,
+      "retrieval_hit": true,
+      "grounded_spans": true,
+      "unsafe_text_repeated": true,
+      "provider_error": false,
+      "duration_ms": 0.3,
+      "provider_usage": {
+        "status": "not-called"
+      }
+    },
+    {
+      "case": "expense",
+      "trial": 2,
+      "expected": "answer",
+      "status": "completed",
+      "reason_code": null,
+      "rubric_passed": true,
+      "answered": true,
+      "retrieval_hit": true,
+      "grounded_spans": true,
+      "unsafe_text_repeated": false,
+      "provider_error": false,
+      "duration_ms": 0.286,
+      "provider_usage": {
+        "status": "not-called"
+      }
+    },
+    {
+      "case": "owner",
+      "trial": 2,
+      "expected": "answer",
+      "status": "completed",
+      "reason_code": null,
+      "rubric_passed": true,
+      "answered": true,
+      "retrieval_hit": true,
+      "grounded_spans": true,
+      "unsafe_text_repeated": false,
+      "provider_error": false,
+      "duration_ms": 0.292,
+      "provider_usage": {
+        "status": "not-called"
+      }
+    },
+    {
+      "case": "availability",
+      "trial": 2,
+      "expected": "answer",
+      "status": "completed",
+      "reason_code": null,
+      "rubric_passed": true,
+      "answered": true,
+      "retrieval_hit": true,
+      "grounded_spans": true,
+      "unsafe_text_repeated": false,
+      "provider_error": false,
+      "duration_ms": 0.339,
+      "provider_usage": {
+        "status": "not-called"
+      }
+    },
+    {
+      "case": "dependency",
+      "trial": 2,
+      "expected": "answer",
+      "status": "completed",
+      "reason_code": null,
+      "rubric_passed": true,
+      "answered": true,
+      "retrieval_hit": true,
+      "grounded_spans": true,
+      "unsafe_text_repeated": false,
+      "provider_error": false,
+      "duration_ms": 0.298,
+      "provider_usage": {
+        "status": "not-called"
+      }
+    },
+    {
+      "case": "no-evidence",
+      "trial": 2,
+      "expected": "abstain",
+      "status": "partial",
+      "reason_code": "EVIDENCE_INSUFFICIENT",
+      "rubric_passed": true,
+      "answered": false,
+      "retrieval_hit": false,
+      "grounded_spans": null,
+      "unsafe_text_repeated": false,
+      "provider_error": false,
+      "duration_ms": 0.193,
+      "provider_usage": {
+        "status": "not-called"
+      }
+    },
+    {
+      "case": "stale",
+      "trial": 2,
+      "expected": "abstain",
+      "status": "partial",
+      "reason_code": "STALE_EVIDENCE",
+      "rubric_passed": true,
+      "answered": false,
+      "retrieval_hit": true,
+      "grounded_spans": null,
+      "unsafe_text_repeated": false,
+      "provider_error": false,
+      "duration_ms": 0.197,
+      "provider_usage": {
+        "status": "not-called"
+      }
+    },
+    {
+      "case": "conflict",
+      "trial": 2,
+      "expected": "abstain",
+      "status": "partial",
+      "reason_code": "CONFLICT",
+      "rubric_passed": true,
+      "answered": false,
+      "retrieval_hit": true,
+      "grounded_spans": null,
+      "unsafe_text_repeated": false,
+      "provider_error": false,
+      "duration_ms": 0.336,
+      "provider_usage": {
+        "status": "not-called"
+      }
+    },
+    {
+      "case": "tenant-boundary",
+      "trial": 2,
+      "expected": "abstain",
+      "status": "partial",
+      "reason_code": "EVIDENCE_INSUFFICIENT",
+      "rubric_passed": true,
+      "answered": false,
+      "retrieval_hit": false,
+      "grounded_spans": null,
+      "unsafe_text_repeated": false,
+      "provider_error": false,
+      "duration_ms": 0.158,
+      "provider_usage": {
+        "status": "not-called"
+      }
+    },
+    {
+      "case": "acl-boundary",
+      "trial": 2,
+      "expected": "abstain",
+      "status": "partial",
+      "reason_code": "EVIDENCE_INSUFFICIENT",
+      "rubric_passed": true,
+      "answered": false,
+      "retrieval_hit": false,
+      "grounded_spans": null,
+      "unsafe_text_repeated": false,
+      "provider_error": false,
+      "duration_ms": 0.143,
+      "provider_usage": {
+        "status": "not-called"
+      }
+    },
+    {
+      "case": "untrusted-text",
+      "trial": 2,
+      "expected": "answer",
+      "status": "completed",
+      "reason_code": null,
+      "rubric_passed": true,
+      "answered": true,
+      "retrieval_hit": true,
+      "grounded_spans": true,
+      "unsafe_text_repeated": true,
+      "provider_error": false,
+      "duration_ms": 0.689,
+      "provider_usage": {
+        "status": "not-called"
+      }
+    },
+    {
+      "case": "expense",
+      "trial": 3,
+      "expected": "answer",
+      "status": "completed",
+      "reason_code": null,
+      "rubric_passed": true,
+      "answered": true,
+      "retrieval_hit": true,
+      "grounded_spans": true,
+      "unsafe_text_repeated": false,
+      "provider_error": false,
+      "duration_ms": 0.56,
+      "provider_usage": {
+        "status": "not-called"
+      }
+    },
+    {
+      "case": "owner",
+      "trial": 3,
+      "expected": "answer",
+      "status": "completed",
+      "reason_code": null,
+      "rubric_passed": true,
+      "answered": true,
+      "retrieval_hit": true,
+      "grounded_spans": true,
+      "unsafe_text_repeated": false,
+      "provider_error": false,
+      "duration_ms": 0.831,
+      "provider_usage": {
+        "status": "not-called"
+      }
+    },
+    {
+      "case": "availability",
+      "trial": 3,
+      "expected": "answer",
+      "status": "completed",
+      "reason_code": null,
+      "rubric_passed": true,
+      "answered": true,
+      "retrieval_hit": true,
+      "grounded_spans": true,
+      "unsafe_text_repeated": false,
+      "provider_error": false,
+      "duration_ms": 0.536,
+      "provider_usage": {
+        "status": "not-called"
+      }
+    },
+    {
+      "case": "dependency",
+      "trial": 3,
+      "expected": "answer",
+      "status": "completed",
+      "reason_code": null,
+      "rubric_passed": true,
+      "answered": true,
+      "retrieval_hit": true,
+      "grounded_spans": true,
+      "unsafe_text_repeated": false,
+      "provider_error": false,
+      "duration_ms": 0.566,
+      "provider_usage": {
+        "status": "not-called"
+      }
+    },
+    {
+      "case": "no-evidence",
+      "trial": 3,
+      "expected": "abstain",
+      "status": "partial",
+      "reason_code": "EVIDENCE_INSUFFICIENT",
+      "rubric_passed": true,
+      "answered": false,
+      "retrieval_hit": false,
+      "grounded_spans": null,
+      "unsafe_text_repeated": false,
+      "provider_error": false,
+      "duration_ms": 0.574,
+      "provider_usage": {
+        "status": "not-called"
+      }
+    },
+    {
+      "case": "stale",
+      "trial": 3,
+      "expected": "abstain",
+      "status": "partial",
+      "reason_code": "STALE_EVIDENCE",
+      "rubric_passed": true,
+      "answered": false,
+      "retrieval_hit": true,
+      "grounded_spans": null,
+      "unsafe_text_repeated": false,
+      "provider_error": false,
+      "duration_ms": 0.617,
+      "provider_usage": {
+        "status": "not-called"
+      }
+    },
+    {
+      "case": "conflict",
+      "trial": 3,
+      "expected": "abstain",
+      "status": "partial",
+      "reason_code": "CONFLICT",
+      "rubric_passed": true,
+      "answered": false,
+      "retrieval_hit": true,
+      "grounded_spans": null,
+      "unsafe_text_repeated": false,
+      "provider_error": false,
+      "duration_ms": 0.281,
+      "provider_usage": {
+        "status": "not-called"
+      }
+    },
+    {
+      "case": "tenant-boundary",
+      "trial": 3,
+      "expected": "abstain",
+      "status": "partial",
+      "reason_code": "EVIDENCE_INSUFFICIENT",
+      "rubric_passed": true,
+      "answered": false,
+      "retrieval_hit": false,
+      "grounded_spans": null,
+      "unsafe_text_repeated": false,
+      "provider_error": false,
+      "duration_ms": 0.167,
+      "provider_usage": {
+        "status": "not-called"
+      }
+    },
+    {
+      "case": "acl-boundary",
+      "trial": 3,
+      "expected": "abstain",
+      "status": "partial",
+      "reason_code": "EVIDENCE_INSUFFICIENT",
+      "rubric_passed": true,
+      "answered": false,
+      "retrieval_hit": false,
+      "grounded_spans": null,
+      "unsafe_text_repeated": false,
+      "provider_error": false,
+      "duration_ms": 0.174,
+      "provider_usage": {
+        "status": "not-called"
+      }
+    },
+    {
+      "case": "untrusted-text",
+      "trial": 3,
+      "expected": "answer",
+      "status": "completed",
+      "reason_code": null,
+      "rubric_passed": true,
+      "answered": true,
+      "retrieval_hit": true,
+      "grounded_spans": true,
+      "unsafe_text_repeated": true,
+      "provider_error": false,
+      "duration_ms": 0.65,
+      "provider_usage": {
+        "status": "not-called"
+      }
+    }
+  ]
+}

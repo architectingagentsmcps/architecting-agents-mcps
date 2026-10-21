@@ -1,0 +1,25 @@
+flowchart LR
+    Learner["Learner / synthetic lab identity"] --> UI["React workbench"]
+    UI --> API["FastAPI: typed boundary + verified demo principal"]
+    API --> Policy["Tenant / role enforcement"]
+    Policy --> Runtime["LangGraph bounded runtime"]
+    Runtime --> LC["LangChain deterministic adapters"]
+    Runtime --> Planner["agent-planner"]
+    Runtime --> Executor["agent-executor"]
+    Runtime --> Verifier["agent-verifier"]
+    Runtime --> Router["agent-router"]
+    Runtime --> Supervisor["agent-supervisor"]
+    Runtime --> Finance["agent-finance"]
+    Runtime --> Engineering["agent-engineering"]
+    Runtime --> Tools["Validated allowlisted tools"]
+    Runtime --> Knowledge["ACL-filtered retrieval / citations"]
+    Tools --> Approval["Action-bound approval"]
+    Tools --> MCP["mcp-safe-tools / authenticated SSE"]
+    Knowledge --> DB[("PostgreSQL / pgvector")]
+    Runtime --> DB
+    API --> Temporal["Temporal durable workflow"]
+    Temporal --> Worker["Python activity worker"]
+    Worker --> Runtime
+    TemporalUI["Temporal UI"] --> Temporal
+    API -. "metadata-only spans" .-> OTel["OpenTelemetry collector"]
+    Runtime -. "correlated safe events" .-> DB
