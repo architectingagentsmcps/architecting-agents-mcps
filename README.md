@@ -11,7 +11,7 @@ required. The educational UI explains which algorithms actually run.
 
 ## Book-matched reader delivery
 
-For the book's `book-2026.10.24.5` reader delivery, start with the complete
+For the book's `book-2026.10.24.6` reader delivery, start with the complete
 companion ZIP supplied through the same authorized channel as the book.
 Open its root `START-HERE.html`: it includes the opening labs, this Workbench,
 and all 24 standalone Study Coach projects. GitHub invitations are **not**
@@ -41,6 +41,13 @@ private valid configuration; it never falls back after failure. No live-provider
 qualification is implied by the scripted or mock-HTTP tests.
 
 ### Advanced transfer exercises
+
+[Consistent Azure opt-in](docs/azure-mode.md) documents `--no-mock` for every
+existing chapter proposer, the opening lab, Workbench native tools, provider
+evaluation and extraction experiments. These optional front doors reuse existing
+adapters and keep the original deterministic commands and retained evidence
+unchanged. The flag authorizes potentially paid model calls, not real business
+effects or removal of approval/sandbox boundaries.
 
 [Measured native-provider evaluation](docs/learning-provider-evaluation.md)
 adds exact task-answer checks, two prompt versions, request/deadline budgets,
