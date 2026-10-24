@@ -11,7 +11,7 @@ required. The educational UI explains which algorithms actually run.
 
 ## Book-matched reader delivery
 
-For the book's `book-2026.10.24.4` reader delivery, start with the complete
+For the book's `book-2026.10.24.5` reader delivery, start with the complete
 companion ZIP supplied through the same authorized channel as the book.
 Open its root `START-HERE.html`: it includes the opening labs, this Workbench,
 and all 24 standalone Study Coach projects. GitHub invitations are **not**
@@ -54,6 +54,8 @@ memory extension with consent-gated Azure embedding/cosine retrieval and a
 model-bound vector cache, Chapter 11's separately pinned advanced MCP lab and Chapter
 22's evaluator launcher. Their own README guides explain setup and boundaries;
 the advanced MCP SDK does not replace this application's pinned SDK.
+In Chapter 7, `python -m pilot.memory_context --no-mock` explicitly selects and
+authorizes actual Azure embedding calls after private configuration.
 
 ## Book-readiness companion
 
