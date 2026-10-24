@@ -11,7 +11,7 @@ required. The educational UI explains which algorithms actually run.
 
 ## Book-matched reader delivery
 
-For the book's `book-2026.10.24.2` reader delivery, start with the complete
+For the book's `book-2026.10.24.3` reader delivery, start with the complete
 companion ZIP supplied through the same authorized channel as the book.
 Open its root `START-HERE.html`: it includes the opening labs, this Workbench,
 and all 24 standalone Study Coach projects. GitHub invitations are **not**
@@ -39,6 +39,20 @@ separate in-memory database. The MCP path starts an actual local subprocess.
 The separate native Azure path requires `--provider azure --allow-provider` and
 private valid configuration; it never falls back after failure. No live-provider
 qualification is implied by the scripted or mock-HTTP tests.
+
+### Advanced transfer exercises
+
+[Measured native-provider evaluation](docs/learning-provider-evaluation.md)
+adds exact task-answer checks, two prompt versions, request/deadline budgets,
+latency/usage reporting and an explicitly opt-in live run. From `backend`, run
+`python -m app.provider_evaluation` for the no-network fixture rehearsal.
+Live execution needs `--provider azure --allow-provider` and approved private
+configuration; missing usage or prices are not reported as zero.
+
+The complete companion ZIP also includes Chapter 7's bounded episodic/semantic
+memory extension, Chapter 11's separately pinned advanced MCP lab and Chapter
+22's evaluator launcher. Their own README guides explain setup and boundaries;
+the advanced MCP SDK does not replace this application's pinned SDK.
 
 ## Book-readiness companion
 

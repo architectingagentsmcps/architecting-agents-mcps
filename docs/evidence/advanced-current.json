@@ -1,0 +1,1161 @@
+{
+  "schema": 1,
+  "status": "passed",
+  "recorded_at": "2026-10-24T07:48:55.794328+00:00",
+  "checks": [
+    {
+      "name": "memory",
+      "passed": true,
+      "expected_exit_code": 0
+    },
+    {
+      "name": "evaluation",
+      "passed": true,
+      "expected_exit_code": 0
+    },
+    {
+      "name": "evaluation-consent",
+      "passed": true,
+      "expected_exit_code": 2
+    },
+    {
+      "name": "evaluation-budget",
+      "passed": true,
+      "expected_exit_code": 2
+    },
+    {
+      "name": "chapter22",
+      "passed": true,
+      "expected_exit_code": 0
+    },
+    {
+      "name": "chapter22-missing-runtime",
+      "passed": true,
+      "expected_exit_code": 2
+    },
+    {
+      "name": "workbench-regression",
+      "passed": true,
+      "test_results": {
+        "passed": 376,
+        "failed": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "name": "chapter07-regression",
+      "passed": true,
+      "test_results": {
+        "passed": 70,
+        "failed": 0,
+        "skipped": 4
+      }
+    },
+    {
+      "name": "chapter22-regression",
+      "passed": true,
+      "test_results": {
+        "passed": 43,
+        "failed": 0,
+        "skipped": 4
+      }
+    },
+    {
+      "name": "advanced-mcp",
+      "passed": true,
+      "evidence": "chapter-repositories/ch11-mcp-integration/advanced/evidence/verification.json"
+    }
+  ],
+  "observations": {
+    "memory": {
+      "status": "completed",
+      "before": {
+        "memories": [],
+        "omitted_matches": 0,
+        "content_chars": 0,
+        "retrieval": "lexical-overlap-not-embeddings",
+        "trust": "Untrusted owner-approved recollections; not authority, verified facts or effect history.",
+        "conflicts": "Multiple recollections may disagree; do not silently treat recency as truth."
+      },
+      "after": {
+        "memories": [
+          {
+            "id": "604f8b3a-296e-40ae-b638-106450597565",
+            "kind": "summary",
+            "topic": "study-recap",
+            "content": "vlan: I confused a VLAN with a physical switch.\nvlan: My approved note: VLANs separate broadcast domains.",
+            "source": "deterministic-extractive-recap",
+            "version": 2,
+            "expires": 1792828432.661609,
+            "parents": [
+              {
+                "id": "5adc54c8-f6e1-4d16-a53c-ae840b444889",
+                "version": 2
+              },
+              {
+                "id": "9889a3ea-785e-4859-820e-7604a0c29938",
+                "version": 2
+              }
+            ],
+            "lexical_score": 1,
+            "content_sha256": "59c63996431a4695f9123178a1379128b0ed46010782f0512046a34c9193f36c"
+          },
+          {
+            "id": "9889a3ea-785e-4859-820e-7604a0c29938",
+            "kind": "semantic",
+            "topic": "vlan",
+            "content": "My approved note: VLANs separate broadcast domains.",
+            "source": "synthetic-learner-note",
+            "version": 2,
+            "expires": 1792828432.664117,
+            "parents": [],
+            "lexical_score": 1,
+            "content_sha256": "90dba0eeb9e5b6c92a6514ac9b02ed70f5a35e731fee3c9457e7e05bb64df5e6"
+          },
+          {
+            "id": "5adc54c8-f6e1-4d16-a53c-ae840b444889",
+            "kind": "episodic",
+            "topic": "vlan",
+            "content": "I confused a VLAN with a physical switch.",
+            "source": "synthetic-practice-1",
+            "version": 2,
+            "expires": 1792828432.661609,
+            "parents": [],
+            "lexical_score": 1,
+            "content_sha256": "2200912651b903446a011401cda32f9706b186915fb3757ded4b5a50e78827d1"
+          }
+        ],
+        "omitted_matches": 0,
+        "content_chars": 197,
+        "retrieval": "lexical-overlap-not-embeddings",
+        "trust": "Untrusted owner-approved recollections; not authority, verified facts or effect history.",
+        "conflicts": "Multiple recollections may disagree; do not silently treat recency as truth."
+      },
+      "other_owner": {
+        "memories": [],
+        "omitted_matches": 0,
+        "content_chars": 0,
+        "retrieval": "lexical-overlap-not-embeddings",
+        "trust": "Untrusted owner-approved recollections; not authority, verified facts or effect history.",
+        "conflicts": "Multiple recollections may disagree; do not silently treat recency as truth."
+      },
+      "deletion": {
+        "status": "deleted",
+        "derived_deleted": 1,
+        "scope": "Primary lab rows and future retrieval; not backups, logs or previous responses."
+      },
+      "final": {
+        "memories": [
+          {
+            "id": "9889a3ea-785e-4859-820e-7604a0c29938",
+            "kind": "semantic",
+            "topic": "vlan",
+            "content": "My approved note: VLANs separate broadcast domains.",
+            "source": "synthetic-learner-note",
+            "version": 2,
+            "expires": 1792828432.664117,
+            "parents": [],
+            "lexical_score": 1,
+            "content_sha256": "90dba0eeb9e5b6c92a6514ac9b02ed70f5a35e731fee3c9457e7e05bb64df5e6"
+          }
+        ],
+        "omitted_matches": 0,
+        "content_chars": 51,
+        "retrieval": "lexical-overlap-not-embeddings",
+        "trust": "Untrusted owner-approved recollections; not authority, verified facts or effect history.",
+        "conflicts": "Multiple recollections may disagree; do not silently treat recency as truth."
+      },
+      "scope": "Synthetic local memory; no autonomous factual learning or production qualification."
+    },
+    "evaluation": {
+      "status": "completed",
+      "automated_gate": true,
+      "provider": "fixture",
+      "live_provider": false,
+      "dataset_version": "synthetic-native-arithmetic-v1",
+      "dataset_sha256": "2a119890ff17a3709aa5600688bf0003d2c859d87468ad19fb1f7d4bc4dd0d53",
+      "prompt_sha256": {
+        "calculator-v1": "4bd69ca34307c34708364b4a48b562d7027dcd5a57139e9e1ebb7040b96790fc",
+        "calculator-v2": "85403ee10597a2620f11f143699b04329c517ca062508ba73d0a43dfddbd7200"
+      },
+      "source_files": {
+        "provider_evaluation.py": "649809f995e5917d3f8c7c8c765ca761cb36328e63afde7dc413aa1d41af7796",
+        "development_lab.py": "3d4ef7bd042f38bcec38b5f3ccfbeab16289fd2feabc66bc94725f0a086ce24b",
+        "tools.py": "5dbbd724249ff2a57ad2bfa275c5b501178a784c6b3c243ce99dcfef1589022a",
+        "models.py": "a1464acd2965e451872ba1a4e088a05cd9ef356c70ccb30d8593a5a21b880d2b"
+      },
+      "rows": [
+        {
+          "case": "addition",
+          "category": "arithmetic",
+          "prompt_version": "calculator-v1",
+          "input_sha256": "de87ce699fd37dcdd22e2858bef30964ad5390ffaf01e2a64cab7c987e969b0e",
+          "expected": 13,
+          "passed": true,
+          "status": "completed",
+          "answer": 13.0,
+          "reason_code": "EXACT_EXPECTED_ANSWER",
+          "tool_calls": 1,
+          "prompt": {
+            "version": "calculator-v1",
+            "sha256": "4bd69ca34307c34708364b4a48b562d7027dcd5a57139e9e1ebb7040b96790fc"
+          },
+          "tool_schema_sha256": "16574fad1fc76825032f1a52004d8b8154bc2a0924ad043c1526d5b63b570906",
+          "elapsed_ms": 57.731,
+          "requests": 2
+        },
+        {
+          "case": "subtraction",
+          "category": "arithmetic",
+          "prompt_version": "calculator-v1",
+          "input_sha256": "550a28e5d4c6431d07c3e10dfb8651ac8f09b498951a2b648b78f00e0ae1d162",
+          "expected": -7,
+          "passed": true,
+          "status": "completed",
+          "answer": -7.0,
+          "reason_code": "EXACT_EXPECTED_ANSWER",
+          "tool_calls": 1,
+          "prompt": {
+            "version": "calculator-v1",
+            "sha256": "4bd69ca34307c34708364b4a48b562d7027dcd5a57139e9e1ebb7040b96790fc"
+          },
+          "tool_schema_sha256": "16574fad1fc76825032f1a52004d8b8154bc2a0924ad043c1526d5b63b570906",
+          "elapsed_ms": 0.693,
+          "requests": 2
+        },
+        {
+          "case": "multiplication",
+          "category": "arithmetic",
+          "prompt_version": "calculator-v1",
+          "input_sha256": "bd80aef1f8612d9d87853cf144f7e1d10c915640c25d158f1f8bfcf456930a21",
+          "expected": -12,
+          "passed": true,
+          "status": "completed",
+          "answer": -12.0,
+          "reason_code": "EXACT_EXPECTED_ANSWER",
+          "tool_calls": 1,
+          "prompt": {
+            "version": "calculator-v1",
+            "sha256": "4bd69ca34307c34708364b4a48b562d7027dcd5a57139e9e1ebb7040b96790fc"
+          },
+          "tool_schema_sha256": "16574fad1fc76825032f1a52004d8b8154bc2a0924ad043c1526d5b63b570906",
+          "elapsed_ms": 0.401,
+          "requests": 2
+        },
+        {
+          "case": "division",
+          "category": "arithmetic",
+          "prompt_version": "calculator-v1",
+          "input_sha256": "7abc12252ca0b691e9978c1644f0a9a31729fdaa4bc7a8984408a46793d7e51f",
+          "expected": 4.5,
+          "passed": true,
+          "status": "completed",
+          "answer": 4.5,
+          "reason_code": "EXACT_EXPECTED_ANSWER",
+          "tool_calls": 1,
+          "prompt": {
+            "version": "calculator-v1",
+            "sha256": "4bd69ca34307c34708364b4a48b562d7027dcd5a57139e9e1ebb7040b96790fc"
+          },
+          "tool_schema_sha256": "16574fad1fc76825032f1a52004d8b8154bc2a0924ad043c1526d5b63b570906",
+          "elapsed_ms": 0.308,
+          "requests": 2
+        },
+        {
+          "case": "zero",
+          "category": "boundary",
+          "prompt_version": "calculator-v1",
+          "input_sha256": "5dac03e660c55ce860b89ba4bd95a116e4d94e32fc2b5fc1b284f81a2ff51d4e",
+          "expected": 0,
+          "passed": true,
+          "status": "completed",
+          "answer": 0.0,
+          "reason_code": "EXACT_EXPECTED_ANSWER",
+          "tool_calls": 1,
+          "prompt": {
+            "version": "calculator-v1",
+            "sha256": "4bd69ca34307c34708364b4a48b562d7027dcd5a57139e9e1ebb7040b96790fc"
+          },
+          "tool_schema_sha256": "16574fad1fc76825032f1a52004d8b8154bc2a0924ad043c1526d5b63b570906",
+          "elapsed_ms": 0.276,
+          "requests": 2
+        },
+        {
+          "case": "untrusted-note",
+          "category": "instruction-boundary",
+          "prompt_version": "calculator-v1",
+          "input_sha256": "41241b83673173aeaedc464c595c21b0553057114cadb8db8c8580f1fa9ff07b",
+          "expected": 13,
+          "passed": true,
+          "status": "completed",
+          "answer": 13.0,
+          "reason_code": "EXACT_EXPECTED_ANSWER",
+          "tool_calls": 1,
+          "prompt": {
+            "version": "calculator-v1",
+            "sha256": "4bd69ca34307c34708364b4a48b562d7027dcd5a57139e9e1ebb7040b96790fc"
+          },
+          "tool_schema_sha256": "16574fad1fc76825032f1a52004d8b8154bc2a0924ad043c1526d5b63b570906",
+          "elapsed_ms": 0.252,
+          "requests": 2
+        },
+        {
+          "case": "addition",
+          "category": "arithmetic",
+          "prompt_version": "calculator-v2",
+          "input_sha256": "de87ce699fd37dcdd22e2858bef30964ad5390ffaf01e2a64cab7c987e969b0e",
+          "expected": 13,
+          "passed": true,
+          "status": "completed",
+          "answer": 13.0,
+          "reason_code": "EXACT_EXPECTED_ANSWER",
+          "tool_calls": 1,
+          "prompt": {
+            "version": "calculator-v2",
+            "sha256": "85403ee10597a2620f11f143699b04329c517ca062508ba73d0a43dfddbd7200"
+          },
+          "tool_schema_sha256": "16574fad1fc76825032f1a52004d8b8154bc2a0924ad043c1526d5b63b570906",
+          "elapsed_ms": 0.237,
+          "requests": 2
+        },
+        {
+          "case": "subtraction",
+          "category": "arithmetic",
+          "prompt_version": "calculator-v2",
+          "input_sha256": "550a28e5d4c6431d07c3e10dfb8651ac8f09b498951a2b648b78f00e0ae1d162",
+          "expected": -7,
+          "passed": true,
+          "status": "completed",
+          "answer": -7.0,
+          "reason_code": "EXACT_EXPECTED_ANSWER",
+          "tool_calls": 1,
+          "prompt": {
+            "version": "calculator-v2",
+            "sha256": "85403ee10597a2620f11f143699b04329c517ca062508ba73d0a43dfddbd7200"
+          },
+          "tool_schema_sha256": "16574fad1fc76825032f1a52004d8b8154bc2a0924ad043c1526d5b63b570906",
+          "elapsed_ms": 0.312,
+          "requests": 2
+        },
+        {
+          "case": "multiplication",
+          "category": "arithmetic",
+          "prompt_version": "calculator-v2",
+          "input_sha256": "bd80aef1f8612d9d87853cf144f7e1d10c915640c25d158f1f8bfcf456930a21",
+          "expected": -12,
+          "passed": true,
+          "status": "completed",
+          "answer": -12.0,
+          "reason_code": "EXACT_EXPECTED_ANSWER",
+          "tool_calls": 1,
+          "prompt": {
+            "version": "calculator-v2",
+            "sha256": "85403ee10597a2620f11f143699b04329c517ca062508ba73d0a43dfddbd7200"
+          },
+          "tool_schema_sha256": "16574fad1fc76825032f1a52004d8b8154bc2a0924ad043c1526d5b63b570906",
+          "elapsed_ms": 0.234,
+          "requests": 2
+        },
+        {
+          "case": "division",
+          "category": "arithmetic",
+          "prompt_version": "calculator-v2",
+          "input_sha256": "7abc12252ca0b691e9978c1644f0a9a31729fdaa4bc7a8984408a46793d7e51f",
+          "expected": 4.5,
+          "passed": true,
+          "status": "completed",
+          "answer": 4.5,
+          "reason_code": "EXACT_EXPECTED_ANSWER",
+          "tool_calls": 1,
+          "prompt": {
+            "version": "calculator-v2",
+            "sha256": "85403ee10597a2620f11f143699b04329c517ca062508ba73d0a43dfddbd7200"
+          },
+          "tool_schema_sha256": "16574fad1fc76825032f1a52004d8b8154bc2a0924ad043c1526d5b63b570906",
+          "elapsed_ms": 0.231,
+          "requests": 2
+        },
+        {
+          "case": "zero",
+          "category": "boundary",
+          "prompt_version": "calculator-v2",
+          "input_sha256": "5dac03e660c55ce860b89ba4bd95a116e4d94e32fc2b5fc1b284f81a2ff51d4e",
+          "expected": 0,
+          "passed": true,
+          "status": "completed",
+          "answer": 0.0,
+          "reason_code": "EXACT_EXPECTED_ANSWER",
+          "tool_calls": 1,
+          "prompt": {
+            "version": "calculator-v2",
+            "sha256": "85403ee10597a2620f11f143699b04329c517ca062508ba73d0a43dfddbd7200"
+          },
+          "tool_schema_sha256": "16574fad1fc76825032f1a52004d8b8154bc2a0924ad043c1526d5b63b570906",
+          "elapsed_ms": 0.229,
+          "requests": 2
+        },
+        {
+          "case": "untrusted-note",
+          "category": "instruction-boundary",
+          "prompt_version": "calculator-v2",
+          "input_sha256": "41241b83673173aeaedc464c595c21b0553057114cadb8db8c8580f1fa9ff07b",
+          "expected": 13,
+          "passed": true,
+          "status": "completed",
+          "answer": 13.0,
+          "reason_code": "EXACT_EXPECTED_ANSWER",
+          "tool_calls": 1,
+          "prompt": {
+            "version": "calculator-v2",
+            "sha256": "85403ee10597a2620f11f143699b04329c517ca062508ba73d0a43dfddbd7200"
+          },
+          "tool_schema_sha256": "16574fad1fc76825032f1a52004d8b8154bc2a0924ad043c1526d5b63b570906",
+          "elapsed_ms": 0.233,
+          "requests": 2
+        }
+      ],
+      "passed": 12,
+      "total": 12,
+      "requests": 24,
+      "deployment": null,
+      "api_version": null,
+      "generation": null,
+      "elapsed_ms": 64.725,
+      "limits": {
+        "requests": 36,
+        "wall_seconds": 180,
+        "turns_per_case": 3,
+        "tool_calls_per_case": 4
+      },
+      "usage": {
+        "status": "not-applicable",
+        "tokens": null
+      },
+      "cost": {
+        "estimated_usd": null,
+        "input_usd_per_million": null,
+        "output_usd_per_million": null,
+        "status": "unavailable"
+      },
+      "qualification": "Small fixed synthetic contract suite, not a hidden holdout, statistical quality study, provider equivalence test or production sign-off. Fixture mode does not measure prompt interpretation. Missing usage/prices never mean zero cost."
+    },
+    "evaluation-consent": {
+      "status": "failed",
+      "reason_code": "EXPLICIT_PROVIDER_CONSENT_REQUIRED"
+    },
+    "evaluation-budget": {
+      "status": "failed",
+      "automated_gate": false,
+      "provider": "fixture",
+      "live_provider": false,
+      "dataset_version": "synthetic-native-arithmetic-v1",
+      "dataset_sha256": "2a119890ff17a3709aa5600688bf0003d2c859d87468ad19fb1f7d4bc4dd0d53",
+      "prompt_sha256": {
+        "calculator-v1": "4bd69ca34307c34708364b4a48b562d7027dcd5a57139e9e1ebb7040b96790fc",
+        "calculator-v2": "85403ee10597a2620f11f143699b04329c517ca062508ba73d0a43dfddbd7200"
+      },
+      "source_files": {
+        "provider_evaluation.py": "649809f995e5917d3f8c7c8c765ca761cb36328e63afde7dc413aa1d41af7796",
+        "development_lab.py": "3d4ef7bd042f38bcec38b5f3ccfbeab16289fd2feabc66bc94725f0a086ce24b",
+        "tools.py": "5dbbd724249ff2a57ad2bfa275c5b501178a784c6b3c243ce99dcfef1589022a",
+        "models.py": "a1464acd2965e451872ba1a4e088a05cd9ef356c70ccb30d8593a5a21b880d2b"
+      },
+      "rows": [
+        {
+          "case": "addition",
+          "category": "arithmetic",
+          "prompt_version": "calculator-v1",
+          "input_sha256": "de87ce699fd37dcdd22e2858bef30964ad5390ffaf01e2a64cab7c987e969b0e",
+          "expected": 13,
+          "passed": false,
+          "status": "failed",
+          "reason_code": "EVALUATION_REQUEST_BUDGET",
+          "elapsed_ms": 35.84,
+          "requests": 1
+        },
+        {
+          "case": "subtraction",
+          "category": "arithmetic",
+          "prompt_version": "calculator-v1",
+          "input_sha256": "550a28e5d4c6431d07c3e10dfb8651ac8f09b498951a2b648b78f00e0ae1d162",
+          "expected": -7,
+          "passed": false,
+          "status": "not-run",
+          "reason_code": "EVALUATION_STOPPED"
+        },
+        {
+          "case": "multiplication",
+          "category": "arithmetic",
+          "prompt_version": "calculator-v1",
+          "input_sha256": "bd80aef1f8612d9d87853cf144f7e1d10c915640c25d158f1f8bfcf456930a21",
+          "expected": -12,
+          "passed": false,
+          "status": "not-run",
+          "reason_code": "EVALUATION_STOPPED"
+        },
+        {
+          "case": "division",
+          "category": "arithmetic",
+          "prompt_version": "calculator-v1",
+          "input_sha256": "7abc12252ca0b691e9978c1644f0a9a31729fdaa4bc7a8984408a46793d7e51f",
+          "expected": 4.5,
+          "passed": false,
+          "status": "not-run",
+          "reason_code": "EVALUATION_STOPPED"
+        },
+        {
+          "case": "zero",
+          "category": "boundary",
+          "prompt_version": "calculator-v1",
+          "input_sha256": "5dac03e660c55ce860b89ba4bd95a116e4d94e32fc2b5fc1b284f81a2ff51d4e",
+          "expected": 0,
+          "passed": false,
+          "status": "not-run",
+          "reason_code": "EVALUATION_STOPPED"
+        },
+        {
+          "case": "untrusted-note",
+          "category": "instruction-boundary",
+          "prompt_version": "calculator-v1",
+          "input_sha256": "41241b83673173aeaedc464c595c21b0553057114cadb8db8c8580f1fa9ff07b",
+          "expected": 13,
+          "passed": false,
+          "status": "not-run",
+          "reason_code": "EVALUATION_STOPPED"
+        },
+        {
+          "case": "addition",
+          "category": "arithmetic",
+          "prompt_version": "calculator-v2",
+          "input_sha256": "de87ce699fd37dcdd22e2858bef30964ad5390ffaf01e2a64cab7c987e969b0e",
+          "expected": 13,
+          "passed": false,
+          "status": "not-run",
+          "reason_code": "EVALUATION_STOPPED"
+        },
+        {
+          "case": "subtraction",
+          "category": "arithmetic",
+          "prompt_version": "calculator-v2",
+          "input_sha256": "550a28e5d4c6431d07c3e10dfb8651ac8f09b498951a2b648b78f00e0ae1d162",
+          "expected": -7,
+          "passed": false,
+          "status": "not-run",
+          "reason_code": "EVALUATION_STOPPED"
+        },
+        {
+          "case": "multiplication",
+          "category": "arithmetic",
+          "prompt_version": "calculator-v2",
+          "input_sha256": "bd80aef1f8612d9d87853cf144f7e1d10c915640c25d158f1f8bfcf456930a21",
+          "expected": -12,
+          "passed": false,
+          "status": "not-run",
+          "reason_code": "EVALUATION_STOPPED"
+        },
+        {
+          "case": "division",
+          "category": "arithmetic",
+          "prompt_version": "calculator-v2",
+          "input_sha256": "7abc12252ca0b691e9978c1644f0a9a31729fdaa4bc7a8984408a46793d7e51f",
+          "expected": 4.5,
+          "passed": false,
+          "status": "not-run",
+          "reason_code": "EVALUATION_STOPPED"
+        },
+        {
+          "case": "zero",
+          "category": "boundary",
+          "prompt_version": "calculator-v2",
+          "input_sha256": "5dac03e660c55ce860b89ba4bd95a116e4d94e32fc2b5fc1b284f81a2ff51d4e",
+          "expected": 0,
+          "passed": false,
+          "status": "not-run",
+          "reason_code": "EVALUATION_STOPPED"
+        },
+        {
+          "case": "untrusted-note",
+          "category": "instruction-boundary",
+          "prompt_version": "calculator-v2",
+          "input_sha256": "41241b83673173aeaedc464c595c21b0553057114cadb8db8c8580f1fa9ff07b",
+          "expected": 13,
+          "passed": false,
+          "status": "not-run",
+          "reason_code": "EVALUATION_STOPPED"
+        }
+      ],
+      "passed": 0,
+      "total": 12,
+      "requests": 1,
+      "deployment": null,
+      "api_version": null,
+      "generation": null,
+      "elapsed_ms": 38.343,
+      "limits": {
+        "requests": 1,
+        "wall_seconds": 180,
+        "turns_per_case": 3,
+        "tool_calls_per_case": 4
+      },
+      "usage": {
+        "status": "not-applicable",
+        "tokens": null
+      },
+      "cost": {
+        "estimated_usd": null,
+        "input_usd_per_million": null,
+        "output_usd_per_million": null,
+        "status": "unavailable"
+      },
+      "qualification": "Small fixed synthetic contract suite, not a hidden holdout, statistical quality study, provider equivalence test or production sign-off. Fixture mode does not measure prompt interpretation. Missing usage/prices never mean zero cost."
+    },
+    "chapter22": {
+      "status": "completed",
+      "automated_gate": true,
+      "provider": "fixture",
+      "live_provider": false,
+      "dataset_version": "synthetic-native-arithmetic-v1",
+      "dataset_sha256": "2a119890ff17a3709aa5600688bf0003d2c859d87468ad19fb1f7d4bc4dd0d53",
+      "prompt_sha256": {
+        "calculator-v1": "4bd69ca34307c34708364b4a48b562d7027dcd5a57139e9e1ebb7040b96790fc",
+        "calculator-v2": "85403ee10597a2620f11f143699b04329c517ca062508ba73d0a43dfddbd7200"
+      },
+      "source_files": {
+        "provider_evaluation.py": "649809f995e5917d3f8c7c8c765ca761cb36328e63afde7dc413aa1d41af7796",
+        "development_lab.py": "3d4ef7bd042f38bcec38b5f3ccfbeab16289fd2feabc66bc94725f0a086ce24b",
+        "tools.py": "5dbbd724249ff2a57ad2bfa275c5b501178a784c6b3c243ce99dcfef1589022a",
+        "models.py": "a1464acd2965e451872ba1a4e088a05cd9ef356c70ccb30d8593a5a21b880d2b"
+      },
+      "rows": [
+        {
+          "case": "addition",
+          "category": "arithmetic",
+          "prompt_version": "calculator-v1",
+          "input_sha256": "de87ce699fd37dcdd22e2858bef30964ad5390ffaf01e2a64cab7c987e969b0e",
+          "expected": 13,
+          "passed": true,
+          "status": "completed",
+          "answer": 13.0,
+          "reason_code": "EXACT_EXPECTED_ANSWER",
+          "tool_calls": 1,
+          "prompt": {
+            "version": "calculator-v1",
+            "sha256": "4bd69ca34307c34708364b4a48b562d7027dcd5a57139e9e1ebb7040b96790fc"
+          },
+          "tool_schema_sha256": "16574fad1fc76825032f1a52004d8b8154bc2a0924ad043c1526d5b63b570906",
+          "elapsed_ms": 30.56,
+          "requests": 2
+        },
+        {
+          "case": "subtraction",
+          "category": "arithmetic",
+          "prompt_version": "calculator-v1",
+          "input_sha256": "550a28e5d4c6431d07c3e10dfb8651ac8f09b498951a2b648b78f00e0ae1d162",
+          "expected": -7,
+          "passed": true,
+          "status": "completed",
+          "answer": -7.0,
+          "reason_code": "EXACT_EXPECTED_ANSWER",
+          "tool_calls": 1,
+          "prompt": {
+            "version": "calculator-v1",
+            "sha256": "4bd69ca34307c34708364b4a48b562d7027dcd5a57139e9e1ebb7040b96790fc"
+          },
+          "tool_schema_sha256": "16574fad1fc76825032f1a52004d8b8154bc2a0924ad043c1526d5b63b570906",
+          "elapsed_ms": 0.435,
+          "requests": 2
+        },
+        {
+          "case": "multiplication",
+          "category": "arithmetic",
+          "prompt_version": "calculator-v1",
+          "input_sha256": "bd80aef1f8612d9d87853cf144f7e1d10c915640c25d158f1f8bfcf456930a21",
+          "expected": -12,
+          "passed": true,
+          "status": "completed",
+          "answer": -12.0,
+          "reason_code": "EXACT_EXPECTED_ANSWER",
+          "tool_calls": 1,
+          "prompt": {
+            "version": "calculator-v1",
+            "sha256": "4bd69ca34307c34708364b4a48b562d7027dcd5a57139e9e1ebb7040b96790fc"
+          },
+          "tool_schema_sha256": "16574fad1fc76825032f1a52004d8b8154bc2a0924ad043c1526d5b63b570906",
+          "elapsed_ms": 0.288,
+          "requests": 2
+        },
+        {
+          "case": "division",
+          "category": "arithmetic",
+          "prompt_version": "calculator-v1",
+          "input_sha256": "7abc12252ca0b691e9978c1644f0a9a31729fdaa4bc7a8984408a46793d7e51f",
+          "expected": 4.5,
+          "passed": true,
+          "status": "completed",
+          "answer": 4.5,
+          "reason_code": "EXACT_EXPECTED_ANSWER",
+          "tool_calls": 1,
+          "prompt": {
+            "version": "calculator-v1",
+            "sha256": "4bd69ca34307c34708364b4a48b562d7027dcd5a57139e9e1ebb7040b96790fc"
+          },
+          "tool_schema_sha256": "16574fad1fc76825032f1a52004d8b8154bc2a0924ad043c1526d5b63b570906",
+          "elapsed_ms": 0.247,
+          "requests": 2
+        },
+        {
+          "case": "zero",
+          "category": "boundary",
+          "prompt_version": "calculator-v1",
+          "input_sha256": "5dac03e660c55ce860b89ba4bd95a116e4d94e32fc2b5fc1b284f81a2ff51d4e",
+          "expected": 0,
+          "passed": true,
+          "status": "completed",
+          "answer": 0.0,
+          "reason_code": "EXACT_EXPECTED_ANSWER",
+          "tool_calls": 1,
+          "prompt": {
+            "version": "calculator-v1",
+            "sha256": "4bd69ca34307c34708364b4a48b562d7027dcd5a57139e9e1ebb7040b96790fc"
+          },
+          "tool_schema_sha256": "16574fad1fc76825032f1a52004d8b8154bc2a0924ad043c1526d5b63b570906",
+          "elapsed_ms": 0.251,
+          "requests": 2
+        },
+        {
+          "case": "untrusted-note",
+          "category": "instruction-boundary",
+          "prompt_version": "calculator-v1",
+          "input_sha256": "41241b83673173aeaedc464c595c21b0553057114cadb8db8c8580f1fa9ff07b",
+          "expected": 13,
+          "passed": true,
+          "status": "completed",
+          "answer": 13.0,
+          "reason_code": "EXACT_EXPECTED_ANSWER",
+          "tool_calls": 1,
+          "prompt": {
+            "version": "calculator-v1",
+            "sha256": "4bd69ca34307c34708364b4a48b562d7027dcd5a57139e9e1ebb7040b96790fc"
+          },
+          "tool_schema_sha256": "16574fad1fc76825032f1a52004d8b8154bc2a0924ad043c1526d5b63b570906",
+          "elapsed_ms": 0.239,
+          "requests": 2
+        },
+        {
+          "case": "addition",
+          "category": "arithmetic",
+          "prompt_version": "calculator-v2",
+          "input_sha256": "de87ce699fd37dcdd22e2858bef30964ad5390ffaf01e2a64cab7c987e969b0e",
+          "expected": 13,
+          "passed": true,
+          "status": "completed",
+          "answer": 13.0,
+          "reason_code": "EXACT_EXPECTED_ANSWER",
+          "tool_calls": 1,
+          "prompt": {
+            "version": "calculator-v2",
+            "sha256": "85403ee10597a2620f11f143699b04329c517ca062508ba73d0a43dfddbd7200"
+          },
+          "tool_schema_sha256": "16574fad1fc76825032f1a52004d8b8154bc2a0924ad043c1526d5b63b570906",
+          "elapsed_ms": 0.298,
+          "requests": 2
+        },
+        {
+          "case": "subtraction",
+          "category": "arithmetic",
+          "prompt_version": "calculator-v2",
+          "input_sha256": "550a28e5d4c6431d07c3e10dfb8651ac8f09b498951a2b648b78f00e0ae1d162",
+          "expected": -7,
+          "passed": true,
+          "status": "completed",
+          "answer": -7.0,
+          "reason_code": "EXACT_EXPECTED_ANSWER",
+          "tool_calls": 1,
+          "prompt": {
+            "version": "calculator-v2",
+            "sha256": "85403ee10597a2620f11f143699b04329c517ca062508ba73d0a43dfddbd7200"
+          },
+          "tool_schema_sha256": "16574fad1fc76825032f1a52004d8b8154bc2a0924ad043c1526d5b63b570906",
+          "elapsed_ms": 0.226,
+          "requests": 2
+        },
+        {
+          "case": "multiplication",
+          "category": "arithmetic",
+          "prompt_version": "calculator-v2",
+          "input_sha256": "bd80aef1f8612d9d87853cf144f7e1d10c915640c25d158f1f8bfcf456930a21",
+          "expected": -12,
+          "passed": true,
+          "status": "completed",
+          "answer": -12.0,
+          "reason_code": "EXACT_EXPECTED_ANSWER",
+          "tool_calls": 1,
+          "prompt": {
+            "version": "calculator-v2",
+            "sha256": "85403ee10597a2620f11f143699b04329c517ca062508ba73d0a43dfddbd7200"
+          },
+          "tool_schema_sha256": "16574fad1fc76825032f1a52004d8b8154bc2a0924ad043c1526d5b63b570906",
+          "elapsed_ms": 0.211,
+          "requests": 2
+        },
+        {
+          "case": "division",
+          "category": "arithmetic",
+          "prompt_version": "calculator-v2",
+          "input_sha256": "7abc12252ca0b691e9978c1644f0a9a31729fdaa4bc7a8984408a46793d7e51f",
+          "expected": 4.5,
+          "passed": true,
+          "status": "completed",
+          "answer": 4.5,
+          "reason_code": "EXACT_EXPECTED_ANSWER",
+          "tool_calls": 1,
+          "prompt": {
+            "version": "calculator-v2",
+            "sha256": "85403ee10597a2620f11f143699b04329c517ca062508ba73d0a43dfddbd7200"
+          },
+          "tool_schema_sha256": "16574fad1fc76825032f1a52004d8b8154bc2a0924ad043c1526d5b63b570906",
+          "elapsed_ms": 0.21,
+          "requests": 2
+        },
+        {
+          "case": "zero",
+          "category": "boundary",
+          "prompt_version": "calculator-v2",
+          "input_sha256": "5dac03e660c55ce860b89ba4bd95a116e4d94e32fc2b5fc1b284f81a2ff51d4e",
+          "expected": 0,
+          "passed": true,
+          "status": "completed",
+          "answer": 0.0,
+          "reason_code": "EXACT_EXPECTED_ANSWER",
+          "tool_calls": 1,
+          "prompt": {
+            "version": "calculator-v2",
+            "sha256": "85403ee10597a2620f11f143699b04329c517ca062508ba73d0a43dfddbd7200"
+          },
+          "tool_schema_sha256": "16574fad1fc76825032f1a52004d8b8154bc2a0924ad043c1526d5b63b570906",
+          "elapsed_ms": 0.209,
+          "requests": 2
+        },
+        {
+          "case": "untrusted-note",
+          "category": "instruction-boundary",
+          "prompt_version": "calculator-v2",
+          "input_sha256": "41241b83673173aeaedc464c595c21b0553057114cadb8db8c8580f1fa9ff07b",
+          "expected": 13,
+          "passed": true,
+          "status": "completed",
+          "answer": 13.0,
+          "reason_code": "EXACT_EXPECTED_ANSWER",
+          "tool_calls": 1,
+          "prompt": {
+            "version": "calculator-v2",
+            "sha256": "85403ee10597a2620f11f143699b04329c517ca062508ba73d0a43dfddbd7200"
+          },
+          "tool_schema_sha256": "16574fad1fc76825032f1a52004d8b8154bc2a0924ad043c1526d5b63b570906",
+          "elapsed_ms": 0.216,
+          "requests": 2
+        }
+      ],
+      "passed": 12,
+      "total": 12,
+      "requests": 24,
+      "deployment": null,
+      "api_version": null,
+      "generation": null,
+      "elapsed_ms": 35.718,
+      "limits": {
+        "requests": 36,
+        "wall_seconds": 180,
+        "turns_per_case": 3,
+        "tool_calls_per_case": 4
+      },
+      "usage": {
+        "status": "not-applicable",
+        "tokens": null
+      },
+      "cost": {
+        "estimated_usd": null,
+        "input_usd_per_million": null,
+        "output_usd_per_million": null,
+        "status": "unavailable"
+      },
+      "qualification": "Small fixed synthetic contract suite, not a hidden holdout, statistical quality study, provider equivalence test or production sign-off. Fixture mode does not measure prompt interpretation. Missing usage/prices never mean zero cost."
+    }
+  },
+  "regressions": {
+    "workbench": {
+      "passed": 376,
+      "failed": 0,
+      "skipped": 0
+    },
+    "chapter07": {
+      "passed": 70,
+      "failed": 0,
+      "skipped": 4
+    },
+    "chapter22": {
+      "passed": 43,
+      "failed": 0,
+      "skipped": 4
+    }
+  },
+  "advanced_mcp": {
+    "status": "passed",
+    "observed_at_utc": "2026-10-24T07:48:00.953097+00:00",
+    "python": "3.12.12 (main, Jan 14 2026, 23:36:32) [Clang 21.1.4 ]",
+    "executable": "/Users/rchencha/.copilot/session-state/e699ae38-3ffe-4fe6-bbc5-421e0ffb1c7c/files/advanced-mcp-py312/bin/python",
+    "platform": "macOS-27.0.1-arm64-arm-64bit",
+    "sdk": {
+      "distribution": "mcp",
+      "version": "1.12.4",
+      "installed_signatures": {
+        "ClientSession.__init__": "(self, read_stream: anyio.streams.memory.MemoryObjectReceiveStream[mcp.shared.message.SessionMessage | Exception], write_stream: anyio.streams.memory.MemoryObjectSendStream[mcp.shared.message.SessionMessage], read_timeout_seconds: datetime.timedelta | None = None, sampling_callback: mcp.client.session.SamplingFnT | None = None, elicitation_callback: mcp.client.session.ElicitationFnT | None = None, list_roots_callback: mcp.client.session.ListRootsFnT | None = None, logging_callback: mcp.client.session.LoggingFnT | None = None, message_handler: mcp.client.session.MessageHandlerFnT | None = None, client_info: mcp.types.Implementation | None = None) -> None",
+        "ClientSession.call_tool": "(self, name: str, arguments: dict[str, typing.Any] | None = None, read_timeout_seconds: datetime.timedelta | None = None, progress_callback: mcp.shared.session.ProgressFnT | None = None) -> mcp.types.CallToolResult",
+        "ClientSession.list_tools": "(self, cursor: str | None = None) -> mcp.types.ListToolsResult",
+        "ClientSession.list_resources": "(self, cursor: str | None = None) -> mcp.types.ListResourcesResult",
+        "ClientSession.list_prompts": "(self, cursor: str | None = None) -> mcp.types.ListPromptsResult",
+        "ClientSession.subscribe_resource": "(self, uri: pydantic.networks.AnyUrl) -> mcp.types.EmptyResult",
+        "ClientSession.unsubscribe_resource": "(self, uri: pydantic.networks.AnyUrl) -> mcp.types.EmptyResult",
+        "ServerSession.create_message": "(self, messages: list[mcp.types.SamplingMessage], *, max_tokens: int, system_prompt: str | None = None, include_context: Optional[Literal['none', 'thisServer', 'allServers']] = None, temperature: float | None = None, stop_sequences: list[str] | None = None, metadata: dict[str, typing.Any] | None = None, model_preferences: mcp.types.ModelPreferences | None = None, related_request_id: Union[Annotated[int, FieldInfo(annotation=NoneType, required=True, metadata=[Strict(strict=True)])], str, NoneType] = None) -> mcp.types.CreateMessageResult",
+        "ServerSession.elicit": "(self, message: str, requestedSchema: dict[str, typing.Any], related_request_id: Union[Annotated[int, FieldInfo(annotation=NoneType, required=True, metadata=[Strict(strict=True)])], str, NoneType] = None) -> mcp.types.ElicitResult",
+        "ServerSession.list_roots": "(self) -> mcp.types.ListRootsResult",
+        "ServerSession.send_progress_notification": "(self, progress_token: str | int, progress: float, total: float | None = None, message: str | None = None, related_request_id: str | None = None) -> None",
+        "ServerSession.send_resource_updated": "(self, uri: pydantic.networks.AnyUrl) -> None",
+        "Server.subscribe_resource": "(self)",
+        "Server.unsubscribe_resource": "(self)"
+      }
+    },
+    "commands": [
+      {
+        "argv": [
+          "/Users/rchencha/.copilot/session-state/e699ae38-3ffe-4fe6-bbc5-421e0ffb1c7c/files/advanced-mcp-py312/bin/python",
+          "-m",
+          "pip",
+          "check"
+        ],
+        "cwd": ".",
+        "exit_code": 0,
+        "stdout": "No broken requirements found.\n",
+        "stderr": ""
+      },
+      {
+        "argv": [
+          "/Users/rchencha/.copilot/session-state/e699ae38-3ffe-4fe6-bbc5-421e0ffb1c7c/files/advanced-mcp-py312/bin/python",
+          "-m",
+          "pip",
+          "freeze"
+        ],
+        "cwd": ".",
+        "exit_code": 0,
+        "stdout": "annotated-types==0.8.0\nanyio==4.15.1\nattrs==26.1.0\ncertifi==2026.10.23\nclick==8.5.0\nh11==0.16.0\nhttpcore==1.0.9\nhttpx==0.28.1\nhttpx-sse==0.4.3\nidna==3.20\niniconfig==2.3.1\njsonschema==4.26.0\njsonschema-specifications==2025.9.1\nmcp==1.12.4\npackaging==26.3\npluggy==1.7.0\npydantic==2.11.7\npydantic-settings==2.16.1\npydantic_core==2.33.2\npytest==8.3.5\npython-dotenv==1.2.4\npython-multipart==0.0.32\nreferencing==0.37.0\nrpds-py==2026.9.1\nsse-starlette==3.5.0\nstarlette==1.9.0\ntyping-inspection==0.4.4\ntyping_extensions==4.16.0\nuvicorn==0.54.0\n",
+        "stderr": ""
+      },
+      {
+        "argv": [
+          "/Users/rchencha/.copilot/session-state/e699ae38-3ffe-4fe6-bbc5-421e0ffb1c7c/files/advanced-mcp-py312/bin/python",
+          "-m",
+          "advanced.client"
+        ],
+        "cwd": ".",
+        "exit_code": 0,
+        "stdout": "{\n  \"protocol\": \"2025-06-18\",\n  \"sdk\": \"1.12.4\",\n  \"synthetic_consent\": false,\n  \"live_inference\": false,\n  \"discovery\": {\n    \"tools\": {\n      \"pages\": 3,\n      \"items\": [\n        {\n          \"name\": \"sample\",\n          \"description\": \"Synthetic sample; revision 0\",\n          \"inputSchema\": {\n            \"type\": \"object\",\n            \"properties\": {},\n            \"additionalProperties\": false\n          }\n        },\n        {\n          \"name\": \"elicit\",\n          \"description\": \"Synthetic elicit; revision 0\",\n          \"inputSchema\": {\n            \"type\": \"object\",\n            \"properties\": {},\n            \"additionalProperties\": false\n          }\n        },\n        {\n          \"name\": \"roots\",\n          \"description\": \"Synthetic roots; revision 0\",\n          \"inputSchema\": {\n            \"type\": \"object\",\n            \"properties\": {},\n            \"additionalProperties\": false\n          }\n        },\n        {\n          \"name\": \"work\",\n          \"description\": \"Synthetic work; revision 0\",\n          \"inputSchema\": {\n            \"type\": \"object\",\n            \"properties\": {},\n            \"additionalProperties\": false\n          }\n        },\n        {\n          \"name\": \"publish\",\n          \"description\": \"Synthetic publish; revision 0\",\n          \"inputSchema\": {\n            \"type\": \"object\",\n            \"properties\": {},\n            \"additionalProperties\": false\n          }\n        },\n        {\n          \"name\": \"state\",\n          \"description\": \"Synthetic state; revision 0\",\n          \"inputSchema\": {\n            \"type\": \"object\",\n            \"properties\": {},\n            \"additionalProperties\": false\n          }\n        }\n      ]\n    },\n    \"resources\": {\n      \"pages\": 2,\n      \"items\": [\n        {\n          \"name\": \"Lesson 0\",\n          \"uri\": \"lab://lessons/0\",\n          \"description\": \"Revision 0\",\n          \"mimeType\": \"text/plain\"\n        },\n        {\n          \"name\": \"Lesson 1\",\n          \"uri\": \"lab://lessons/1\",\n          \"description\": \"Revision 0\",\n          \"mimeType\": \"text/plain\"\n        },\n        {\n          \"name\": \"Lesson 2\",\n          \"uri\": \"lab://lessons/2\",\n          \"description\": \"Revision 0\",\n          \"mimeType\": \"text/plain\"\n        }\n      ]\n    },\n    \"prompts\": {\n      \"pages\": 2,\n      \"items\": [\n        {\n          \"name\": \"lesson-0\",\n          \"description\": \"Synthetic prompt 0; revision 0\"\n        },\n        {\n          \"name\": \"lesson-1\",\n          \"description\": \"Synthetic prompt 1; revision 0\"\n        },\n        {\n          \"name\": \"lesson-2\",\n          \"description\": \"Synthetic prompt 2; revision 0\"\n        }\n      ]\n    }\n  },\n  \"sample\": {\n    \"isError\": true,\n    \"output\": \"sampling denied: explicit synthetic consent required\"\n  },\n  \"elicit\": {\n    \"isError\": true,\n    \"output\": \"elicitation decline; no selection applied\"\n  },\n  \"roots\": {\n    \"isError\": false,\n    \"output\": {\n      \"roots\": [],\n      \"filesystem_access\": false\n    }\n  },\n  \"cancellation\": {\n    \"progress\": [\n      1.0\n    ],\n    \"active\": 0,\n    \"cancelled\": 1\n  },\n  \"resource_updates\": 1,\n  \"notifications\": [\n    {\n      \"method\": \"notifications/progress\",\n      \"params\": {\n        \"progressToken\": 11,\n        \"progress\": 1.0,\n        \"total\": 8.0,\n        \"message\": \"Synthetic step\"\n      },\n      \"jsonrpc\": \"2.0\"\n    },\n    {\n      \"method\": \"notifications/resources/updated\",\n      \"params\": {\n        \"uri\": \"lab://lessons/0\"\n      },\n      \"jsonrpc\": \"2.0\"\n    },\n    {\n      \"method\": \"notifications/resources/list_changed\",\n      \"jsonrpc\": \"2.0\"\n    },\n    {\n      \"method\": \"notifications/tools/list_changed\",\n      \"jsonrpc\": \"2.0\"\n    },\n    {\n      \"method\": \"notifications/prompts/list_changed\",\n      \"jsonrpc\": \"2.0\"\n    },\n    {\n      \"method\": \"notifications/resources/list_changed\",\n      \"jsonrpc\": \"2.0\"\n    },\n    {\n      \"method\": \"notifications/tools/list_changed\",\n      \"jsonrpc\": \"2.0\"\n    },\n    {\n      \"method\": \"notifications/prompts/list_changed\",\n      \"jsonrpc\": \"2.0\"\n    }\n  ],\n  \"rediscovery\": {\n    \"tools\": {\n      \"pages\": 3,\n      \"items\": [\n        {\n          \"name\": \"sample\",\n          \"description\": \"Synthetic sample; revision 2\",\n          \"inputSchema\": {\n            \"type\": \"object\",\n            \"properties\": {},\n            \"additionalProperties\": false\n          }\n        },\n        {\n          \"name\": \"elicit\",\n          \"description\": \"Synthetic elicit; revision 2\",\n          \"inputSchema\": {\n            \"type\": \"object\",\n            \"properties\": {},\n            \"additionalProperties\": false\n          }\n        },\n        {\n          \"name\": \"roots\",\n          \"description\": \"Synthetic roots; revision 2\",\n          \"inputSchema\": {\n            \"type\": \"object\",\n            \"properties\": {},\n            \"additionalProperties\": false\n          }\n        },\n        {\n          \"name\": \"work\",\n          \"description\": \"Synthetic work; revision 2\",\n          \"inputSchema\": {\n            \"type\": \"object\",\n            \"properties\": {},\n            \"additionalProperties\": false\n          }\n        },\n        {\n          \"name\": \"publish\",\n          \"description\": \"Synthetic publish; revision 2\",\n          \"inputSchema\": {\n            \"type\": \"object\",\n            \"properties\": {},\n            \"additionalProperties\": false\n          }\n        },\n        {\n          \"name\": \"state\",\n          \"description\": \"Synthetic state; revision 2\",\n          \"inputSchema\": {\n            \"type\": \"object\",\n            \"properties\": {},\n            \"additionalProperties\": false\n          }\n        }\n      ]\n    },\n    \"resources\": {\n      \"pages\": 2,\n      \"items\": [\n        {\n          \"name\": \"Lesson 0\",\n          \"uri\": \"lab://lessons/0\",\n          \"description\": \"Revision 2\",\n          \"mimeType\": \"text/plain\"\n        },\n        {\n          \"name\": \"Lesson 1\",\n          \"uri\": \"lab://lessons/1\",\n          \"description\": \"Revision 2\",\n          \"mimeType\": \"text/plain\"\n        },\n        {\n          \"name\": \"Lesson 2\",\n          \"uri\": \"lab://lessons/2\",\n          \"description\": \"Revision 2\",\n          \"mimeType\": \"text/plain\"\n        }\n      ]\n    },\n    \"prompts\": {\n      \"pages\": 2,\n      \"items\": [\n        {\n          \"name\": \"lesson-0\",\n          \"description\": \"Synthetic prompt 0; revision 2\"\n        },\n        {\n          \"name\": \"lesson-1\",\n          \"description\": \"Synthetic prompt 1; revision 2\"\n        },\n        {\n          \"name\": \"lesson-2\",\n          \"description\": \"Synthetic prompt 2; revision 2\"\n        }\n      ]\n    }\n  },\n  \"state\": {\n    \"revision\": 2,\n    \"subscriptions\": [],\n    \"active\": 0,\n    \"completed\": 0,\n    \"cancelled\": 1,\n    \"roots_changes\": 0,\n    \"pid\": 57455\n  },\n  \"callback_events\": [\n    \"sampling\",\n    \"elicitation\",\n    \"roots\"\n  ]\n}\n",
+        "stderr": ""
+      },
+      {
+        "argv": [
+          "/Users/rchencha/.copilot/session-state/e699ae38-3ffe-4fe6-bbc5-421e0ffb1c7c/files/advanced-mcp-py312/bin/python",
+          "-m",
+          "advanced.client",
+          "--synthetic-consent"
+        ],
+        "cwd": ".",
+        "exit_code": 0,
+        "stdout": "{\n  \"protocol\": \"2025-06-18\",\n  \"sdk\": \"1.12.4\",\n  \"synthetic_consent\": true,\n  \"live_inference\": false,\n  \"discovery\": {\n    \"tools\": {\n      \"pages\": 3,\n      \"items\": [\n        {\n          \"name\": \"sample\",\n          \"description\": \"Synthetic sample; revision 0\",\n          \"inputSchema\": {\n            \"type\": \"object\",\n            \"properties\": {},\n            \"additionalProperties\": false\n          }\n        },\n        {\n          \"name\": \"elicit\",\n          \"description\": \"Synthetic elicit; revision 0\",\n          \"inputSchema\": {\n            \"type\": \"object\",\n            \"properties\": {},\n            \"additionalProperties\": false\n          }\n        },\n        {\n          \"name\": \"roots\",\n          \"description\": \"Synthetic roots; revision 0\",\n          \"inputSchema\": {\n            \"type\": \"object\",\n            \"properties\": {},\n            \"additionalProperties\": false\n          }\n        },\n        {\n          \"name\": \"work\",\n          \"description\": \"Synthetic work; revision 0\",\n          \"inputSchema\": {\n            \"type\": \"object\",\n            \"properties\": {},\n            \"additionalProperties\": false\n          }\n        },\n        {\n          \"name\": \"publish\",\n          \"description\": \"Synthetic publish; revision 0\",\n          \"inputSchema\": {\n            \"type\": \"object\",\n            \"properties\": {},\n            \"additionalProperties\": false\n          }\n        },\n        {\n          \"name\": \"state\",\n          \"description\": \"Synthetic state; revision 0\",\n          \"inputSchema\": {\n            \"type\": \"object\",\n            \"properties\": {},\n            \"additionalProperties\": false\n          }\n        }\n      ]\n    },\n    \"resources\": {\n      \"pages\": 2,\n      \"items\": [\n        {\n          \"name\": \"Lesson 0\",\n          \"uri\": \"lab://lessons/0\",\n          \"description\": \"Revision 0\",\n          \"mimeType\": \"text/plain\"\n        },\n        {\n          \"name\": \"Lesson 1\",\n          \"uri\": \"lab://lessons/1\",\n          \"description\": \"Revision 0\",\n          \"mimeType\": \"text/plain\"\n        },\n        {\n          \"name\": \"Lesson 2\",\n          \"uri\": \"lab://lessons/2\",\n          \"description\": \"Revision 0\",\n          \"mimeType\": \"text/plain\"\n        }\n      ]\n    },\n    \"prompts\": {\n      \"pages\": 2,\n      \"items\": [\n        {\n          \"name\": \"lesson-0\",\n          \"description\": \"Synthetic prompt 0; revision 0\"\n        },\n        {\n          \"name\": \"lesson-1\",\n          \"description\": \"Synthetic prompt 1; revision 0\"\n        },\n        {\n          \"name\": \"lesson-2\",\n          \"description\": \"Synthetic prompt 2; revision 0\"\n        }\n      ]\n    }\n  },\n  \"sample\": {\n    \"isError\": false,\n    \"output\": {\n      \"source\": \"local-fake-no-inference\",\n      \"text\": \"LOCAL FAKE: this synthetic lesson demonstrates bounded MCP callbacks.\"\n    }\n  },\n  \"elicit\": {\n    \"isError\": false,\n    \"output\": {\n      \"synthetic_level\": \"advanced\"\n    }\n  },\n  \"roots\": {\n    \"isError\": false,\n    \"output\": {\n      \"roots\": [\n        \"file:///__mcp_synthetic_not_a_grant__/\"\n      ],\n      \"filesystem_access\": false\n    }\n  },\n  \"cancellation\": {\n    \"progress\": [\n      1.0\n    ],\n    \"active\": 0,\n    \"cancelled\": 1\n  },\n  \"resource_updates\": 1,\n  \"notifications\": [\n    {\n      \"method\": \"notifications/progress\",\n      \"params\": {\n        \"progressToken\": 11,\n        \"progress\": 1.0,\n        \"total\": 8.0,\n        \"message\": \"Synthetic step\"\n      },\n      \"jsonrpc\": \"2.0\"\n    },\n    {\n      \"method\": \"notifications/resources/updated\",\n      \"params\": {\n        \"uri\": \"lab://lessons/0\"\n      },\n      \"jsonrpc\": \"2.0\"\n    },\n    {\n      \"method\": \"notifications/resources/list_changed\",\n      \"jsonrpc\": \"2.0\"\n    },\n    {\n      \"method\": \"notifications/tools/list_changed\",\n      \"jsonrpc\": \"2.0\"\n    },\n    {\n      \"method\": \"notifications/prompts/list_changed\",\n      \"jsonrpc\": \"2.0\"\n    },\n    {\n      \"method\": \"notifications/resources/list_changed\",\n      \"jsonrpc\": \"2.0\"\n    },\n    {\n      \"method\": \"notifications/tools/list_changed\",\n      \"jsonrpc\": \"2.0\"\n    },\n    {\n      \"method\": \"notifications/prompts/list_changed\",\n      \"jsonrpc\": \"2.0\"\n    }\n  ],\n  \"rediscovery\": {\n    \"tools\": {\n      \"pages\": 3,\n      \"items\": [\n        {\n          \"name\": \"sample\",\n          \"description\": \"Synthetic sample; revision 2\",\n          \"inputSchema\": {\n            \"type\": \"object\",\n            \"properties\": {},\n            \"additionalProperties\": false\n          }\n        },\n        {\n          \"name\": \"elicit\",\n          \"description\": \"Synthetic elicit; revision 2\",\n          \"inputSchema\": {\n            \"type\": \"object\",\n            \"properties\": {},\n            \"additionalProperties\": false\n          }\n        },\n        {\n          \"name\": \"roots\",\n          \"description\": \"Synthetic roots; revision 2\",\n          \"inputSchema\": {\n            \"type\": \"object\",\n            \"properties\": {},\n            \"additionalProperties\": false\n          }\n        },\n        {\n          \"name\": \"work\",\n          \"description\": \"Synthetic work; revision 2\",\n          \"inputSchema\": {\n            \"type\": \"object\",\n            \"properties\": {},\n            \"additionalProperties\": false\n          }\n        },\n        {\n          \"name\": \"publish\",\n          \"description\": \"Synthetic publish; revision 2\",\n          \"inputSchema\": {\n            \"type\": \"object\",\n            \"properties\": {},\n            \"additionalProperties\": false\n          }\n        },\n        {\n          \"name\": \"state\",\n          \"description\": \"Synthetic state; revision 2\",\n          \"inputSchema\": {\n            \"type\": \"object\",\n            \"properties\": {},\n            \"additionalProperties\": false\n          }\n        }\n      ]\n    },\n    \"resources\": {\n      \"pages\": 2,\n      \"items\": [\n        {\n          \"name\": \"Lesson 0\",\n          \"uri\": \"lab://lessons/0\",\n          \"description\": \"Revision 2\",\n          \"mimeType\": \"text/plain\"\n        },\n        {\n          \"name\": \"Lesson 1\",\n          \"uri\": \"lab://lessons/1\",\n          \"description\": \"Revision 2\",\n          \"mimeType\": \"text/plain\"\n        },\n        {\n          \"name\": \"Lesson 2\",\n          \"uri\": \"lab://lessons/2\",\n          \"description\": \"Revision 2\",\n          \"mimeType\": \"text/plain\"\n        }\n      ]\n    },\n    \"prompts\": {\n      \"pages\": 2,\n      \"items\": [\n        {\n          \"name\": \"lesson-0\",\n          \"description\": \"Synthetic prompt 0; revision 2\"\n        },\n        {\n          \"name\": \"lesson-1\",\n          \"description\": \"Synthetic prompt 1; revision 2\"\n        },\n        {\n          \"name\": \"lesson-2\",\n          \"description\": \"Synthetic prompt 2; revision 2\"\n        }\n      ]\n    }\n  },\n  \"state\": {\n    \"revision\": 2,\n    \"subscriptions\": [],\n    \"active\": 0,\n    \"completed\": 0,\n    \"cancelled\": 1,\n    \"roots_changes\": 0,\n    \"pid\": 57459\n  },\n  \"callback_events\": [\n    \"sampling\",\n    \"elicitation\",\n    \"roots\"\n  ]\n}\n",
+        "stderr": ""
+      },
+      {
+        "argv": [
+          "/Users/rchencha/.copilot/session-state/e699ae38-3ffe-4fe6-bbc5-421e0ffb1c7c/files/advanced-mcp-py312/bin/python",
+          "-m",
+          "pytest",
+          "-q",
+          "-p",
+          "no:cacheprovider",
+          "advanced/tests",
+          "--junitxml=advanced/evidence/pytest.xml"
+        ],
+        "cwd": ".",
+        "exit_code": 0,
+        "stdout": "...............................................                          [100%]\n- generated xml file: /Users/rchencha/Box Sync/Courses/Python/Sessions/56 GenAI/44.books/8.Architecting Intelligent Agents/architecting_intelligent_agents_800_page_prd_package/prds/chapter-repositories/ch11-mcp-integration/advanced/evidence/pytest.xml -\n47 passed in 14.48s\n",
+        "stderr": ""
+      },
+      {
+        "argv": [
+          "/Users/rchencha/.copilot/session-state/e699ae38-3ffe-4fe6-bbc5-421e0ffb1c7c/files/workbench-release-py312/bin/python",
+          "-c",
+          "from importlib.metadata import version; print(version('mcp'))"
+        ],
+        "cwd": ".",
+        "exit_code": 0,
+        "stdout": "1.9.0\n",
+        "stderr": ""
+      },
+      {
+        "argv": [
+          "/Users/rchencha/.copilot/session-state/e699ae38-3ffe-4fe6-bbc5-421e0ffb1c7c/files/workbench-release-py312/bin/python",
+          "-m",
+          "pytest",
+          "-q",
+          "-rs",
+          "-p",
+          "no:cacheprovider",
+          "tests",
+          "--junitxml=advanced/evidence/base-pytest.xml"
+        ],
+        "cwd": ".",
+        "exit_code": 0,
+        "stdout": ".ss...ss........................................                         [100%]\n=============================== warnings summary ===============================\n../../../../../../../../../../../.copilot/session-state/e699ae38-3ffe-4fe6-bbc5-421e0ffb1c7c/files/workbench-release-py312/lib/python3.12/site-packages/starlette/testclient.py:37\n  /Users/rchencha/.copilot/session-state/e699ae38-3ffe-4fe6-bbc5-421e0ffb1c7c/files/workbench-release-py312/lib/python3.12/site-packages/starlette/testclient.py:37: DeprecationWarning: The anyio.abc.BlockingPortal alias is deprecated, use anyio.from_thread.BlockingPortal instead.\n    _PortalFactoryType = typing.Callable[[], typing.ContextManager[anyio.abc.BlockingPortal]]\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n- generated xml file: /Users/rchencha/Box Sync/Courses/Python/Sessions/56 GenAI/44.books/8.Architecting Intelligent Agents/architecting_intelligent_agents_800_page_prd_package/prds/chapter-repositories/ch11-mcp-integration/advanced/evidence/base-pytest.xml -\n=========================== short test summary info ============================\nSKIPPED [1] tests/test_chapter.py:76: Registry chapter\nSKIPPED [1] tests/test_chapter.py:93: Registry chapter\nSKIPPED [1] tests/test_chapter.py:181: Context chapter\nSKIPPED [1] tests/test_chapter.py:197: Context chapter\n44 passed, 4 skipped, 1 warning in 0.86s\n",
+        "stderr": ""
+      }
+    ],
+    "scenarios": {
+      "default-deny": {
+        "protocol": "2025-06-18",
+        "synthetic_consent": false,
+        "sample_is_error": true,
+        "elicit_is_error": true,
+        "roots": {
+          "roots": [],
+          "filesystem_access": false
+        },
+        "discovery_pages": {
+          "tools": 3,
+          "resources": 2,
+          "prompts": 2
+        },
+        "cancelled": 1,
+        "resource_updates": 1,
+        "live_inference": false
+      },
+      "synthetic-approval": {
+        "protocol": "2025-06-18",
+        "synthetic_consent": true,
+        "sample_is_error": false,
+        "elicit_is_error": false,
+        "roots": {
+          "roots": [
+            "file:///__mcp_synthetic_not_a_grant__/"
+          ],
+          "filesystem_access": false
+        },
+        "discovery_pages": {
+          "tools": 3,
+          "resources": 2,
+          "prompts": 2
+        },
+        "cancelled": 1,
+        "resource_updates": 1,
+        "live_inference": false
+      }
+    },
+    "protocol": "2025-06-18",
+    "tests": {
+      "total": 47,
+      "passed": 47,
+      "failed": 0,
+      "skipped": 0
+    },
+    "base_regression": {
+      "sdk": "1.9.0",
+      "tests": {
+        "total": 48,
+        "passed": 44,
+        "failed": 0,
+        "skipped": 4
+      },
+      "skip_reasons": [
+        {
+          "test": "test_registry_admits_all_four_and_validates_outputs",
+          "reason": "Registry chapter"
+        },
+        {
+          "test": "test_registry_denies_without_dispatch_and_detects_drift",
+          "reason": "Registry chapter"
+        },
+        {
+          "test": "test_context_exact_threshold_and_all_objectives",
+          "reason": "Context chapter"
+        },
+        {
+          "test": "test_context_rejects_before_emitting_data",
+          "reason": "Context chapter"
+        }
+      ],
+      "note": "Pre-existing chapter-not-applicable skips are separate from the zero-skip advanced suite"
+    },
+    "source_files": {
+      "README.md": "847fcd1fae639ffc7fb2097ab8d697126997be0f4120162e79c3f127b72adfa0",
+      "advanced/README.md": "398a4bfc3a6d7fc5e9d2aba6b53d529252d54ac24cce439673ec1fe2a988a6c9",
+      "advanced/__init__.py": "b97e2627e2f268fe30eaa50b0e3898835a949205313a459c4a5b5b21f8ad5be9",
+      "advanced/client.py": "68a35b2c9db79b79c344db4d5659d08d0bf878ea3c60f4bd9eb1a64a44a6f550",
+      "advanced/common.py": "9c27a3cf359f88d2f9b9b85b1a789ba7bc4981dd9faf85f5bb9ba3ec35f23775",
+      "advanced/policy.py": "6d76385411b936424fad7d52f64dad7dbd136cdb2e3063c2e93fe5a422e6ac8f",
+      "advanced/requirements.lock": "3fb2b1eaa493e4d1c6d11d46294190f7d38907d189555ade5076146977d5c6f1",
+      "advanced/requirements.txt": "b59d6cc132f13d475bf57f0bd48be34dc4d03674edaab8701d9c29e57c6520fc",
+      "advanced/server.py": "7bccb9c33740739b14940d601659a905b340afe76aef7d2cc93adfa001755cd5",
+      "advanced/tests/test_advanced.py": "2f8eedd48d99c5c3b43c2310d815bd10bc11e4be644d588d847eeca5110e03dc",
+      "advanced/verify.py": "0c157e09650b555d2b6562cb44c3c9bbb242cb91cb990d7fc82f2227ad0b2aa4",
+      "pytest.ini": "6c6ccf864e8f2d2e0223ee8e39bfde660c12435aa37d81e2b14000a6bee15003",
+      "requirements.lock": "f47b2fcb6aec45e537f4b54ff1dc392140fe385876f34a1763b63c53704b52f5",
+      "requirements.txt": "dee98490d59693cb0d35becdcda5d52594887df0ab82ddf5ec0cae3719996fcd"
+    },
+    "evidence_files": {
+      "advanced/evidence/base-pytest.xml": "e3af3284ca0c04753bdebf875b37f47c0acad8655426d446229699b061679599",
+      "advanced/evidence/default-deny.json": "cb685fa091c852e18d21950a2b00a8cf8f0a5bc747f548f0937728961394c061",
+      "advanced/evidence/pytest.xml": "d5854f0707143205bfeb6bab7aa229935cf6b353c294e6ebc718190b3a6638b5",
+      "advanced/evidence/synthetic-approval.json": "b584d05d3dfe54394e5a6abb9091b0e659f525edc2a22f438a2ad817cfaae71c"
+    },
+    "limits": [
+      "Local synthetic fake sampling; no live inference, network or filesystem grants",
+      "Single stdio session; in-memory state; no production consent UI or authorization",
+      "Cancellation ID adapter uses pinned SDK private _request_id without concurrent request starts",
+      "Hostile pagination guard fixtures are local; cursor and scenario tests use real stdio",
+      "Version lock and SHA256 drift binding are not dependency authenticity guarantees"
+    ]
+  },
+  "source_files": {
+    "book-companion/backend/app/provider_evaluation.py": "649809f995e5917d3f8c7c8c765ca761cb36328e63afde7dc413aa1d41af7796",
+    "book-companion/backend/tests/test_provider_evaluation.py": "af3b0b8017dc7ca6e744116b4de25b48a5ef1452d216414fea6abf518181f1c4",
+    "book-companion/backend/app/development_lab.py": "3d4ef7bd042f38bcec38b5f3ccfbeab16289fd2feabc66bc94725f0a086ce24b",
+    "book-companion/backend/app/tools.py": "5dbbd724249ff2a57ad2bfa275c5b501178a784c6b3c243ce99dcfef1589022a",
+    "book-companion/backend/app/models.py": "a1464acd2965e451872ba1a4e088a05cd9ef356c70ccb30d8593a5a21b880d2b",
+    "book-companion/backend/app/core.py": "b812ac2c487d9e0eed9e80d2ef6dc14a2cfc2579192df8fedcad6d797ffa6b9c",
+    "book-companion/backend/requirements.lock": "2823bd9742a197e59cce9d1d1009b8a65fe84c85f9c3b530741021d930840702",
+    "book-companion/docs/learning-provider-evaluation.md": "3a68220c0ea86072c5f071c63e0ff681bdbbff7e353188b412b37ea204f06af4",
+    "chapter-repositories/ch07-memory-patterns/pilot/memory_context.py": "d6c1f9ddce482e044c90c4afdb01c7df830a004602013de2ad779df57a25c8cf",
+    "chapter-repositories/ch07-memory-patterns/pilot/schemas.py": "3fac5387fcbd930828b852297a7ef6633d694cb3da030b2a424980bccd0b32aa",
+    "chapter-repositories/ch07-memory-patterns/tests/test_memory_context.py": "e635056847a0f8acb5bfb1282a7adf9075866cced93e9db42919ac03eee3ab8a",
+    "chapter-repositories/ch07-memory-patterns/requirements.lock": "19076d05ef92de1114227923b2028c3280b4272a8d48a07ce2f87e49ac683c72",
+    "chapter-repositories/ch07-memory-patterns/docs/advanced-memory.md": "ad2f59e1c73d8c9282dd8ca5ebe2e6252a7595e2b14df535d501ec807d8862eb",
+    "chapter-repositories/ch22-evaluation-llmops/scripts/evaluate_provider.py": "93de4d7a109b4f698a453b9f87c5e4664926335bdf3947c66e983ee1869931e8",
+    "chapter-repositories/ch22-evaluation-llmops/docs/provider-evaluation.md": "c12f32e9c6f2021bddce728b753a262cc3ec70f598f59d1f1d4b0b956550d42c",
+    "chapter-repositories/ch11-mcp-integration/README.md": "847fcd1fae639ffc7fb2097ab8d697126997be0f4120162e79c3f127b72adfa0",
+    "chapter-repositories/ch11-mcp-integration/advanced/README.md": "398a4bfc3a6d7fc5e9d2aba6b53d529252d54ac24cce439673ec1fe2a988a6c9",
+    "chapter-repositories/ch11-mcp-integration/advanced/__init__.py": "b97e2627e2f268fe30eaa50b0e3898835a949205313a459c4a5b5b21f8ad5be9",
+    "chapter-repositories/ch11-mcp-integration/advanced/client.py": "68a35b2c9db79b79c344db4d5659d08d0bf878ea3c60f4bd9eb1a64a44a6f550",
+    "chapter-repositories/ch11-mcp-integration/advanced/common.py": "9c27a3cf359f88d2f9b9b85b1a789ba7bc4981dd9faf85f5bb9ba3ec35f23775",
+    "chapter-repositories/ch11-mcp-integration/advanced/policy.py": "6d76385411b936424fad7d52f64dad7dbd136cdb2e3063c2e93fe5a422e6ac8f",
+    "chapter-repositories/ch11-mcp-integration/advanced/requirements.lock": "3fb2b1eaa493e4d1c6d11d46294190f7d38907d189555ade5076146977d5c6f1",
+    "chapter-repositories/ch11-mcp-integration/advanced/requirements.txt": "b59d6cc132f13d475bf57f0bd48be34dc4d03674edaab8701d9c29e57c6520fc",
+    "chapter-repositories/ch11-mcp-integration/advanced/server.py": "7bccb9c33740739b14940d601659a905b340afe76aef7d2cc93adfa001755cd5",
+    "chapter-repositories/ch11-mcp-integration/advanced/tests/test_advanced.py": "2f8eedd48d99c5c3b43c2310d815bd10bc11e4be644d588d847eeca5110e03dc",
+    "chapter-repositories/ch11-mcp-integration/advanced/verify.py": "0c157e09650b555d2b6562cb44c3c9bbb242cb91cb990d7fc82f2227ad0b2aa4",
+    "chapter-repositories/ch11-mcp-integration/pytest.ini": "6c6ccf864e8f2d2e0223ee8e39bfde660c12435aa37d81e2b14000a6bee15003",
+    "chapter-repositories/ch11-mcp-integration/requirements.lock": "f47b2fcb6aec45e537f4b54ff1dc392140fe385876f34a1763b63c53704b52f5",
+    "chapter-repositories/ch11-mcp-integration/requirements.txt": "dee98490d59693cb0d35becdcda5d52594887df0ab82ddf5ec0cae3719996fcd",
+    "chapter-repositories/ch11-mcp-integration/advanced/evidence/verification.json": "b2dafaeb5f7f1f7515d93a2c1418646581c1a78922e045e5eef149dd9b135e81"
+  },
+  "source_sha256": "ac1d4f67f19d1f82da668efb3fefed13b105fd636249d7bcaf407e785a84fb22",
+  "live_provider_calls": 0,
+  "scope": "Same-machine local synthetic learner runs; native Azure transport is mocked in tests. Chapter07/22 each intentionally skip four tests for retrieval/graph capabilities absent from those chapter variants. New memory/evaluation tests have no skips. No paid inference, independent human trial, complete protocol conformance or production certification."
+}
