@@ -11,7 +11,7 @@ required. The educational UI explains which algorithms actually run.
 
 ## Book-matched reader delivery
 
-For the book's `book-2026.10.24.1` reader delivery, start with the complete
+For the book's `book-2026.10.24.2` reader delivery, start with the complete
 companion ZIP supplied through the same authorized channel as the book.
 Open its root `START-HERE.html`: it includes the opening labs, this Workbench,
 and all 24 standalone Study Coach projects. GitHub invitations are **not**
@@ -22,6 +22,23 @@ Use [the reader-release guide](docs/reader-release.md) for verification, source
 locations and optional GitHub access. The ZIP manifest records exact source
 commits and the matching EPUB checksum. Keep its verified original and work in
 a separate exercise copy; a moving `main` branch is not the frozen book delivery.
+
+## Four runnable agent-development labs
+
+The book's Chapters 3, 7, 11 and 12 now include connected Workbench labs for:
+
+- [Versioned prompts, roles, examples and evaluation](docs/learning-prompts.md).
+- [Provider-native tool calls and bounded dispatch](docs/learning-native-tools.md).
+- [Owner-approved memory flowing into model context](docs/learning-memory-context.md).
+- [Real MCP tools, resources, prompts and capability/version inspection](docs/learning-mcp-capabilities.md).
+
+Install `backend/requirements.lock` into a Python 3.12+ virtual environment, enter
+`backend`, then run `python -m app.development_lab prompts`, `tools`, `memory`
+or `mcp` with that interpreter. These default paths use no model key and a
+separate in-memory database. The MCP path starts an actual local subprocess.
+The separate native Azure path requires `--provider azure --allow-provider` and
+private valid configuration; it never falls back after failure. No live-provider
+qualification is implied by the scripted or mock-HTTP tests.
 
 ## Book-readiness companion
 

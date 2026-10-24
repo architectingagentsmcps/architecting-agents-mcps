@@ -1,0 +1,325 @@
+{
+  "schema": 1,
+  "status": "passed",
+  "recorded_at": "2026-10-24T06:43:09.492862+00:00",
+  "checks": [
+    {
+      "name": "prompts",
+      "passed": true,
+      "exit_code": 0,
+      "status": "completed",
+      "reason_code": null
+    },
+    {
+      "name": "tools",
+      "passed": true,
+      "exit_code": 0,
+      "status": "completed",
+      "reason_code": null
+    },
+    {
+      "name": "multiple",
+      "passed": true,
+      "exit_code": 0,
+      "status": "completed",
+      "reason_code": null
+    },
+    {
+      "name": "malformed",
+      "passed": true,
+      "exit_code": 2,
+      "status": "failed",
+      "reason_code": "MODEL_OUTPUT_INVALID"
+    },
+    {
+      "name": "denied",
+      "passed": true,
+      "exit_code": 2,
+      "status": "failed",
+      "reason_code": "UNAUTHORIZED"
+    },
+    {
+      "name": "consent",
+      "passed": true,
+      "exit_code": 2,
+      "status": "failed",
+      "reason_code": "EXPLICIT_PROVIDER_CONSENT_REQUIRED"
+    },
+    {
+      "name": "memory",
+      "passed": true,
+      "exit_code": 0,
+      "status": "completed",
+      "reason_code": null
+    },
+    {
+      "name": "mcp",
+      "passed": true,
+      "exit_code": 0,
+      "status": "completed",
+      "reason_code": null
+    }
+  ],
+  "observations": {
+    "prompts": {
+      "status": "completed",
+      "versions": [
+        {
+          "status": "completed",
+          "answer": 13.0,
+          "prompt": {
+            "version": "calculator-v1",
+            "sha256": "4bd69ca34307c34708364b4a48b562d7027dcd5a57139e9e1ebb7040b96790fc"
+          },
+          "presentation": {
+            "style": "detailed",
+            "text": "The admitted calculation returned 13."
+          },
+          "model_turns": 2,
+          "tool_calls": 1,
+          "trace": [
+            {
+              "turn": 1,
+              "tool": "calculate",
+              "call_id": "calculation-1",
+              "status": "completed",
+              "value": 13.0
+            }
+          ],
+          "input_sha256": "de87ce699fd37dcdd22e2858bef30964ad5390ffaf01e2a64cab7c987e969b0e",
+          "tool_schema_sha256": "16574fad1fc76825032f1a52004d8b8154bc2a0924ad043c1526d5b63b570906",
+          "limits": {
+            "model_turns": 3,
+            "tool_calls": 4
+          },
+          "verification": "Final answer matches last admitted tool result; question interpretation is not proven."
+        },
+        {
+          "status": "completed",
+          "answer": 13.0,
+          "prompt": {
+            "version": "calculator-v2",
+            "sha256": "85403ee10597a2620f11f143699b04329c517ca062508ba73d0a43dfddbd7200"
+          },
+          "presentation": {
+            "style": "detailed",
+            "text": "The admitted calculation returned 13."
+          },
+          "model_turns": 2,
+          "tool_calls": 1,
+          "trace": [
+            {
+              "turn": 1,
+              "tool": "calculate",
+              "call_id": "calculation-1",
+              "status": "completed",
+              "value": 13.0
+            }
+          ],
+          "input_sha256": "de87ce699fd37dcdd22e2858bef30964ad5390ffaf01e2a64cab7c987e969b0e",
+          "tool_schema_sha256": "16574fad1fc76825032f1a52004d8b8154bc2a0924ad043c1526d5b63b570906",
+          "limits": {
+            "model_turns": 3,
+            "tool_calls": 4
+          },
+          "verification": "Final answer matches last admitted tool result; question interpretation is not proven."
+        }
+      ],
+      "scope": "Scripted contract comparison, not measured prompt/model quality."
+    },
+    "tools": {
+      "status": "completed",
+      "answer": 13.0,
+      "prompt": {
+        "version": "calculator-v2",
+        "sha256": "85403ee10597a2620f11f143699b04329c517ca062508ba73d0a43dfddbd7200"
+      },
+      "presentation": {
+        "style": "detailed",
+        "text": "The admitted calculation returned 13."
+      },
+      "model_turns": 2,
+      "tool_calls": 1,
+      "trace": [
+        {
+          "turn": 1,
+          "tool": "calculate",
+          "call_id": "calculation-1",
+          "status": "completed",
+          "value": 13.0
+        }
+      ],
+      "input_sha256": "de87ce699fd37dcdd22e2858bef30964ad5390ffaf01e2a64cab7c987e969b0e",
+      "tool_schema_sha256": "16574fad1fc76825032f1a52004d8b8154bc2a0924ad043c1526d5b63b570906",
+      "limits": {
+        "model_turns": 3,
+        "tool_calls": 4
+      },
+      "verification": "Final answer matches last admitted tool result; question interpretation is not proven.",
+      "provider": "scripted",
+      "usage": {
+        "status": "not-applicable"
+      }
+    },
+    "multiple": {
+      "status": "completed",
+      "answer": 26.0,
+      "prompt": {
+        "version": "calculator-v2",
+        "sha256": "85403ee10597a2620f11f143699b04329c517ca062508ba73d0a43dfddbd7200"
+      },
+      "presentation": {
+        "style": "detailed",
+        "text": "The admitted calculation returned 26."
+      },
+      "model_turns": 2,
+      "tool_calls": 2,
+      "trace": [
+        {
+          "turn": 1,
+          "tool": "calculate",
+          "call_id": "calculation-1",
+          "status": "completed",
+          "value": 13.0
+        },
+        {
+          "turn": 1,
+          "tool": "calculate",
+          "call_id": "calculation-2",
+          "status": "completed",
+          "value": 26.0
+        }
+      ],
+      "input_sha256": "5bea8bdb0a51e75355e205e3aa44d635074e4eb9202156dcb36ee7088b5cee4d",
+      "tool_schema_sha256": "16574fad1fc76825032f1a52004d8b8154bc2a0924ad043c1526d5b63b570906",
+      "limits": {
+        "model_turns": 3,
+        "tool_calls": 4
+      },
+      "verification": "Final answer matches last admitted tool result; question interpretation is not proven.",
+      "provider": "scripted",
+      "usage": {
+        "status": "not-applicable"
+      }
+    },
+    "malformed": {
+      "status": "failed",
+      "reason_code": "MODEL_OUTPUT_INVALID"
+    },
+    "denied": {
+      "status": "failed",
+      "reason_code": "UNAUTHORIZED"
+    },
+    "consent": {
+      "status": "failed",
+      "reason_code": "EXPLICIT_PROVIDER_CONSENT_REQUIRED"
+    },
+    "memory": {
+      "status": "completed",
+      "before_approval": {
+        "output_style": "detailed",
+        "memory": [],
+        "trust": "presentation-data-only; never permissions, facts or effect history"
+      },
+      "after_approval": {
+        "output_style": "concise",
+        "memory": [
+          {
+            "id": "7c7c514c2c3c4146b4ea740982c79891",
+            "version": 2,
+            "source_reference": "synthetic-user-request",
+            "expires_at": 1792824488.311054,
+            "purpose": "answer-presentation"
+          }
+        ],
+        "trust": "presentation-data-only; never permissions, facts or effect history"
+      },
+      "prompt_presentation": "concise",
+      "prompt": {
+        "version": "calculator-v2",
+        "sha256": "85403ee10597a2620f11f143699b04329c517ca062508ba73d0a43dfddbd7200"
+      },
+      "answer": 13.0,
+      "other_principal": {
+        "output_style": "detailed",
+        "memory": [],
+        "trust": "presentation-data-only; never permissions, facts or effect history"
+      },
+      "presentation": {
+        "style": "concise",
+        "text": "13"
+      },
+      "deletion": {
+        "status": "deleted",
+        "id": "7c7c514c2c3c4146b4ea740982c79891",
+        "scope": "Primary record and future lab context reads; not backups or prior responses."
+      },
+      "after_deletion": {
+        "output_style": "detailed",
+        "memory": [],
+        "trust": "presentation-data-only; never permissions, facts or effect history"
+      },
+      "limitations": "Synthetic preference only; no free-form memory ranking, summarization or backup erasure."
+    },
+    "mcp": {
+      "status": "completed",
+      "sdk_version": "1.9.0",
+      "protocol_version": "2025-03-26",
+      "transport": "stdio",
+      "server_capabilities": {
+        "experimental": {},
+        "prompts": {
+          "listChanged": false
+        },
+        "resources": {
+          "subscribe": false,
+          "listChanged": false
+        },
+        "tools": {
+          "listChanged": false
+        }
+      },
+      "tools": [
+        "add",
+        "word_count"
+      ],
+      "resources": [
+        "learning://agent-contract"
+      ],
+      "prompts": [
+        "review_contract"
+      ],
+      "result": 13,
+      "unknown_tool_rejected": true,
+      "invalid_arguments_rejected": true,
+      "limitations": "No sampling, elicitation, roots, progress, subscriptions or network authorization demonstrated."
+    }
+  },
+  "backend_tests": {
+    "passed": 360,
+    "failed": 0,
+    "skipped": 0
+  },
+  "frontend": "TypeScript/Vite build, generated-book check and four generated-book tests passed.",
+  "source_files": {
+    "backend/app/development_lab.py": "3d4ef7bd042f38bcec38b5f3ccfbeab16289fd2feabc66bc94725f0a086ce24b",
+    "backend/app/learning_memory.py": "3f4611126816b8ae0ee942780b62e8a937d85fb6a9f447ba1212c03a471e2af1",
+    "backend/app/mcps/development.py": "7a81231095bda1020de9c56392251e628a1cec6a6dcfb2f23586a5166da874f4",
+    "backend/tests/test_development_lab.py": "6cd9a0854abd64ae1048d1b6f6bc7ee6f9d1f00da57b63b46f5a291217aef902",
+    "backend/tests/test_learning_memory.py": "1ec9bc4a0ac1859c336b2c9e87872fa8b94536b893b728b798051598a0cc6175",
+    "backend/tests/test_development_mcp.py": "68f7c358ef7f7b299e7bd1329fdab577239284335ed4169d1d3efcf77b8a0ce0",
+    "docs/learning-prompts.md": "453f783a73eeb2b4612064881ef943e8838e24c72ad2e304fc52a8368605d9ef",
+    "docs/learning-native-tools.md": "88490e8ecf3f9006796c668c7568b89194c203baec2045f7f8b8219b33636c80",
+    "docs/learning-memory-context.md": "e82901f34eef2f5bf60c5083c7dfc0bb734734cab2f0c3442857abb55c9f889b",
+    "docs/learning-mcp-capabilities.md": "1909ca70824ecff54ceb96835fed004e8848e809244c071f270cfe976884942b",
+    "backend/requirements.txt": "b91ccd1d081b8449e404548f9bb90e3b58b6153aa692ec545933f1ef551745fa",
+    "backend/requirements.lock": "2823bd9742a197e59cce9d1d1009b8a65fe84c85f9c3b530741021d930840702",
+    "backend/app/core.py": "b812ac2c487d9e0eed9e80d2ef6dc14a2cfc2579192df8fedcad6d797ffa6b9c",
+    "backend/app/tools.py": "5dbbd724249ff2a57ad2bfa275c5b501178a784c6b3c243ce99dcfef1589022a",
+    "backend/app/models.py": "a1464acd2965e451872ba1a4e088a05cd9ef356c70ccb30d8593a5a21b880d2b",
+    "backend/app/schemas.py": "10db8b86534eeba6592e7c0beff2f2396e79cef4033294c18f2aa68ff11ebad6",
+    "backend/app/mcps/safe_tools.py": "8b793c855b90790e3576ce9467c30ddde071b6bcc50d06b1c4a4e9153046d64d"
+  },
+  "source_sha256": "eda9807fe671b6ee2710c537e8c0a4cd21f94144a2f801de76128e23f8fb9397",
+  "scope": "Same-machine literal CLI commands, real stdio MCP and full backend tests. Native Azure wire tests are mocked; no paid/live-provider call, production claim or independent learner trial."
+}
