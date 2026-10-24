@@ -1,23 +1,23 @@
 {
-  "recorded_at": "2026-10-20T16:32:04.479Z",
-  "run_id": "88dbfaf67c07429996e1a02f3bf00c7e",
+  "recorded_at": "2026-10-22T08:43:27.850Z",
+  "run_id": "0e7a560caf89475e982be66e7e9ff3e5",
   "status": "passed",
   "checks_passed": 24,
   "record_count": 18,
   "chunk_count": 4,
-  "fingerprint": "768bc8f7bd4d1f736c846c2c178597f148f64b3df32fbf967432926b456437f5",
+  "fingerprint": "24c808e9b0919c056db385d56b31c62f378dfba13c3ab499e0215c88467e6c71",
   "cleanup_passed": true,
-  "dump_seconds": 0.25477145899640163,
-  "restore_seconds": 0.20355108300282154,
+  "dump_seconds": 0.26827300000877585,
+  "restore_seconds": 0.2714666250103619,
   "load": {
     "requests": 40,
     "successes": 40,
     "concurrency": 2,
-    "p50_ms": 13.783249996777158,
-    "p95_ms": 26.238167003612034,
-    "max_ms": 51.11308299819939,
-    "duration_seconds": 0.32678950000263285,
-    "latency_threshold_ms": 2000,
-    "latency_gate": "passed"
+    "p50_ms": 14.822084005572833,
+    "p95_ms": 32.52750000683591,
+    "max_ms": 57.17570899287239,
+    "duration_seconds": 0.35235587500210386,
+    "latency_threshold_ms": null,
+    "latency_gate": "not-evaluated"
   }
 }

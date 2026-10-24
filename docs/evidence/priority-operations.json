@@ -1,0 +1,291 @@
+{
+  "schema_version": 1,
+  "run_id": "0e7a560caf89475e982be66e7e9ff3e5",
+  "recorded_at": "2026-10-22T08:43:27.850720+00:00",
+  "scope": "new synthetic databases on the separate learning-stack PostgreSQL service",
+  "status": "passed",
+  "checks": [
+    {
+      "check": "Source includes real pgvector chunks",
+      "passed": true
+    },
+    {
+      "check": "All records, chunks, versions, expiry, provenance, and vectors match before behavior probes",
+      "passed": true
+    },
+    {
+      "check": "Reader sees only the two public source versions",
+      "passed": true
+    },
+    {
+      "check": "Restored chunks match exact original source offsets",
+      "passed": true
+    },
+    {
+      "check": "Restored chunks match exact original source offsets",
+      "passed": true
+    },
+    {
+      "check": "Chunks were actually restored",
+      "passed": true
+    },
+    {
+      "check": "Latest restored version supplies a grounded answer",
+      "passed": true
+    },
+    {
+      "check": "ACL boundary survives restore",
+      "passed": true
+    },
+    {
+      "check": "Tenant boundary survives restore",
+      "passed": true
+    },
+    {
+      "check": "Graph edge retains its source provenance",
+      "passed": true
+    },
+    {
+      "check": "Restored graph is traversable through the authorized API",
+      "passed": true
+    },
+    {
+      "check": "Active memory survives restore",
+      "passed": true
+    },
+    {
+      "check": "Expired memory remains excluded",
+      "passed": true
+    },
+    {
+      "check": "Deleted memory is not resurrected",
+      "passed": true
+    },
+    {
+      "check": "Expiry record exists but is not visible",
+      "passed": true
+    },
+    {
+      "check": "Deleted record is absent from storage",
+      "passed": true
+    },
+    {
+      "check": "Restored CAS version rejects a stale overwrite",
+      "passed": true
+    },
+    {
+      "check": "Consumed approval is retained",
+      "passed": true
+    },
+    {
+      "check": "Approved effect is not duplicated after restore",
+      "passed": true
+    },
+    {
+      "check": "Denied post-restore write creates no effect",
+      "passed": true
+    },
+    {
+      "check": "Restored behavior checks all passed",
+      "passed": true
+    },
+    {
+      "check": "Every HTTP sample satisfies the latest-source answer contract",
+      "passed": true
+    },
+    {
+      "check": "Caller-selected latency gate did not fail",
+      "passed": true
+    },
+    {
+      "check": "Rehearsal source inputs were unchanged during the measurement",
+      "passed": true
+    }
+  ],
+  "timings_seconds": {
+    "logical_dump": 0.26827300000877585,
+    "logical_restore": 0.2714666250103619,
+    "total_including_cleanup": 25.674728624988347
+  },
+  "limitations": [
+    "Logical PostgreSQL dump/restore of a tiny synthetic dataset, not a backup of workbench.",
+    "Not production RTO/RPO, disaster recovery, point-in-time recovery, or schema-migration certification.",
+    "Does not exercise real identity, Azure, Temporal history, object storage, or external side effects.",
+    "Application behavior probes intentionally create audit/events only after the copy fingerprint comparison."
+  ],
+  "source_hashes": {
+    "backend/app/__init__.py": "b1da0838ee082806d338e62dbf0eaa7d4ece32c6e5a519c790378fa9fa70edf0",
+    "backend/app/agents/__init__.py": "a66d64cf6e3ae417711c8c4f2c9fd7e6b5aeb65b0ba4b690893c53d54530d07f",
+    "backend/app/agents/client.py": "8e1d3ffc3938c550a37848ec1d0c1ed84385b41941aedf2f04ac26e2275a1b8f",
+    "backend/app/agents/contracts.py": "0bb31df044bd66b361ebedd777b9abb8f3cb6a338bdb6209d57df4a9caa94541",
+    "backend/app/agents/engineering.py": "20a707baacb6fef38354c4d4fd86a6231a9c30dbfea12e513114d6531fed354a",
+    "backend/app/agents/executor.py": "f0e910d6032c9d78712f1d7d61db47e266d16e82c0b01a77615a4a6df3aca6e4",
+    "backend/app/agents/finance.py": "66290fe6446551b1c33d6d0b4d9ec532c1108d1a6d5639eef7d7ef316a233b1f",
+    "backend/app/agents/planner.py": "24e6c1a911c7070f931d9936b81b7ed3736d520b7f6b9d3cc24d77e3ae1411a5",
+    "backend/app/agents/router.py": "a419800580888baefee8a7dff521b77f653e6c5eb4f4ca2a78c6226925dc2a65",
+    "backend/app/agents/server.py": "3087d0bc0be8088fd2d90cd6f137a52e696983995e6c82b057891ac3790dae0c",
+    "backend/app/agents/supervisor.py": "e97b9927dfdc01eb9edd0acd17d5c1e77223c1390abde0419e7a1d83bb0f1972",
+    "backend/app/agents/verifier.py": "5147e566224e23a0daea3b3ca9ab31bc76b62d8ae805d8474b0504faf993f243",
+    "backend/app/answer_policy.py": "72f2feda2b131d846c7c80d3a7361f622f0ff71e08cc4283031f1d2d4b969cd3",
+    "backend/app/chapters.py": "460c82c38d01b322a01119a400eb05fbeb57dbfb5d0bad5213515de723592067",
+    "backend/app/core.py": "b812ac2c487d9e0eed9e80d2ef6dc14a2cfc2579192df8fedcad6d797ffa6b9c",
+    "backend/app/diagnostics.py": "397c757e00d572bb6e31b8b99c00e0791e5677e63ba86fb7709391194f151bdf",
+    "backend/app/experiments.py": "ee61d66c3b4d8b36bc777ce2b5fe708b3bc5ab19d569ed89fd89f6ac76a98e94",
+    "backend/app/integrations.py": "d06cc6f1a7dd3085ec57df2aa5b07ec9ce1aa33ab68745bad912c3a255276baf",
+    "backend/app/knowledge.py": "1f1f0e8244d183b9eb5a0b7dc7beeb9fe7258e020e353471067667e645d3c027",
+    "backend/app/main.py": "e18756d41eb2ab752078075733708c7c8b8031dd3a97f3791e0a8aeba4d41594",
+    "backend/app/mcp_server.py": "ee14b24b06c92f790f0ef36aad2cc695a60634bb6e13540127ba80af79563664",
+    "backend/app/mcps/__init__.py": "262d7f16b84a42047dfc2eebd202b68680ca90c96ea3fa3125e312d21df0992d",
+    "backend/app/mcps/safe_tools.py": "8b793c855b90790e3576ce9467c30ddde071b6bcc50d06b1c4a4e9153046d64d",
+    "backend/app/models.py": "a1464acd2965e451872ba1a4e088a05cd9ef356c70ccb30d8593a5a21b880d2b",
+    "backend/app/recovery_probe.py": "2127d20eb187aeeea310777a2ef28eff5ef2925db9480d4a4e1cfd48753db1e7",
+    "backend/app/runtime.py": "c94de468a546e95b1f1d85fff5013cecb1128d42fc4c0533094a195e86dc6943",
+    "backend/app/schemas.py": "10db8b86534eeba6592e7c0beff2f2396e79cef4033294c18f2aa68ff11ebad6",
+    "backend/app/tools.py": "5dbbd724249ff2a57ad2bfa275c5b501178a784c6b3c243ce99dcfef1589022a",
+    "backend/app/worker.py": "b7cc3f4d9128738d7654f4f140fb4768973653dd1ad3be7b8e6044e08af7b8c1",
+    "backend/app/workflows.py": "aa5f754ae1bbd1b5958b04b78f3f55e4a9d0c76a929c782c2dd3c43a543f08d9",
+    "backend/Dockerfile": "2a9d2140632a4776205f2d20f2ab915bf5b6f0776f28520021f2e9d0f36a0ab4",
+    "backend/requirements.txt": "b91ccd1d081b8449e404548f9bb90e3b58b6153aa692ec545933f1ef551745fa",
+    "backend/requirements.lock": "2823bd9742a197e59cce9d1d1009b8a65fe84c85f9c3b530741021d930840702",
+    "compose.learning.yaml": "42812e08dddab64ea78981169baecc41400d6f105feb4a678c81cd0a8b05257e",
+    "deployment/init.sql": "9e9b2cfec47519f49ee73cb533c459e22f8ca54fe5ba1cbec59f3d5883fe191c",
+    "scripts/recovery_drill.py": "c84f3bd9513ce1d00bc7abe22befb4c9d2609d879b365763bdf0a2cbd445b9e0",
+    "scripts/load_probe.py": "d52bf7f39c6931041190917ecc73722918dc029c2b01a87be69f8dde14124876"
+  },
+  "learning_postgres_was_running": false,
+  "postgres_version": "16.10 (Debian 16.10-1.pgdg12+1)",
+  "source": {
+    "sha256": "24c808e9b0919c056db385d56b31c62f378dfba13c3ab499e0215c88467e6c71",
+    "record_count": 18,
+    "chunk_count": 4,
+    "record_kinds": {
+      "approval": 1,
+      "audit": 2,
+      "document": 4,
+      "drill_marker": 1,
+      "event": 5,
+      "memory": 2,
+      "publication": 1,
+      "relation": 1,
+      "shared_state": 1
+    },
+    "embedding_dimensions": [
+      64
+    ]
+  },
+  "dump": {
+    "bytes": 6945,
+    "sha256": "8c086ecb138015983b9cd0aeb30719a59929392849a98f1040080bb326101e4e",
+    "retained": false,
+    "format": "PostgreSQL custom"
+  },
+  "restored": {
+    "sha256": "24c808e9b0919c056db385d56b31c62f378dfba13c3ab499e0215c88467e6c71",
+    "record_count": 18,
+    "chunk_count": 4,
+    "record_kinds": {
+      "approval": 1,
+      "audit": 2,
+      "document": 4,
+      "drill_marker": 1,
+      "event": 5,
+      "memory": 2,
+      "publication": 1,
+      "relation": 1,
+      "shared_state": 1
+    },
+    "embedding_dimensions": [
+      64
+    ]
+  },
+  "load": {
+    "schema_version": 1,
+    "recorded_at": "2026-10-22T08:43:51.819723+00:00",
+    "workload": "synthetic-restored-policy-retrieval-v1",
+    "run_id": "0e7a560caf89475e982be66e7e9ff3e5",
+    "scope": "loopback HTTP -> disposable Uvicorn gateway -> synthetic restored PostgreSQL",
+    "model_mode": "deterministic",
+    "request_count": 40,
+    "concurrency": 2,
+    "observed_peak_concurrency": 2,
+    "timeout_seconds": 5,
+    "duration_seconds": 0.35235587500210386,
+    "successful_requests": 40,
+    "errors": {},
+    "contracts_passed": true,
+    "latency_ms": {
+      "samples": 40,
+      "mean": 17.32938434870448,
+      "p50": 14.822084005572833,
+      "p95": 32.52750000683591,
+      "max": 57.17570899287239
+    },
+    "successful_latency_ms": {
+      "samples": 40,
+      "p95": 32.52750000683591
+    },
+    "percentile_method": "nearest-rank: sorted samples[ceil(q * n) - 1]; measured requests include errors",
+    "successful_requests_per_second": 113.52159233831752,
+    "latency_gate": {
+      "max_p95_ms": null,
+      "status": "not-evaluated"
+    },
+    "client": {
+      "python": "3.14.7",
+      "system": "Darwin",
+      "machine": "arm64"
+    },
+    "limitations": [
+      "Small, closed-loop local sample; not a saturation benchmark, production capacity estimate, or SLO certification.",
+      "Excludes gateway startup, preflight, proxies, external agents, Temporal, Azure, and paid provider latency.",
+      "Latency includes local HTTP/JSON/contract validation; no retries or warm-up requests are hidden.",
+      "Any supplied latency threshold is a caller-selected rehearsal gate, not a derived production SLO."
+    ]
+  },
+  "backend_image_id": "sha256:dea4c2b1dcd2431ff1b76c81f2d82b82aa972276fe6abf67079064017fffb017",
+  "cleanup": {
+    "passed": true,
+    "resources": [
+      {
+        "resource": "book-drill-0e7a560caf89475e982be66e7e9ff3e5-gateway",
+        "passed": true,
+        "action": "removed"
+      },
+      {
+        "resource": "book-drill-0e7a560caf89475e982be66e7e9ff3e5-probe-3",
+        "passed": true,
+        "action": "already-removed"
+      },
+      {
+        "resource": "book-drill-0e7a560caf89475e982be66e7e9ff3e5-probe-2",
+        "passed": true,
+        "action": "already-removed"
+      },
+      {
+        "resource": "book-drill-0e7a560caf89475e982be66e7e9ff3e5-probe-1",
+        "passed": true,
+        "action": "already-removed"
+      },
+      {
+        "resource": "book-drill-0e7a560caf89475e982be66e7e9ff3e5-probe-0",
+        "passed": true,
+        "action": "already-removed"
+      },
+      {
+        "resource": "book_drill_0e7a560caf89475e982be66e7e9ff3e5_restore",
+        "passed": true,
+        "action": "dropped"
+      },
+      {
+        "resource": "book_drill_0e7a560caf89475e982be66e7e9ff3e5_source",
+        "passed": true,
+        "action": "dropped"
+      },
+      {
+        "resource": "learning-postgres",
+        "passed": true,
+        "action": "returned-to-stopped"
+      }
+    ]
+  }
+}

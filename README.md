@@ -9,6 +9,20 @@ The default model path is **deterministic and local**, not a hosted LLM and not
 a claim of general intelligence. No model download, API key or paid provider is
 required. The educational UI explains which algorithms actually run.
 
+## Book-matched reader delivery
+
+For the book's `book-2026.10.24.1` reader delivery, start with the complete
+companion ZIP supplied through the same authorized channel as the book.
+Open its root `START-HERE.html`: it includes the opening labs, this Workbench,
+and all 24 standalone Study Coach projects. GitHub invitations are **not**
+required to execute those bundled sources. Initial Docker/package installation
+still requires internet access.
+
+Use [the reader-release guide](docs/reader-release.md) for verification, source
+locations and optional GitHub access. The ZIP manifest records exact source
+commits and the matching EPUB checksum. Keep its verified original and work in
+a separate exercise copy; a moving `main` branch is not the frozen book delivery.
+
 ## Book-readiness companion
 
 The [book package](docs/book/index.md) contains authored learning contracts for
@@ -106,6 +120,10 @@ rather than interpreting an empty workflow list as a successful workflow.
 See [operations and troubleshooting](docs/operations.md).
 
 ## Model mode: deterministic or Azure OpenAI
+
+The book-matched release uses a **closed, fail-closed answer policy** in both modes. It returns only the demo's recognized ownership, dependency, numeric availability/budget, and expense-policy facts, with task-matching exact source spans. Matching words alone do not establish support. Unsupported prose/questions return `partial` with `ANSWER_POLICY_REJECTED`; rejected Azure quotes never trigger a deterministic fallback. This intentionally narrows earlier general passage copying. It is not general semantic understanding or comprehensive prompt-injection protection.
+
+The rule set is in `backend/app/answer_policy.py`. The versioned twelve-case experiment uses exact expected answers and critical negative cases; any failed row blocks its release gate. The earlier thirty-trial report remains historical, including its adverse repetitions. These corrections are part of the committed book-matched source release; the old screenshot/evidence baseline remains a separate historical revision.
 
 The server-side `MODEL_MODE` flag defaults to `deterministic`. To use an actual
 Azure OpenAI **chat deployment**, set the following in your local `.env`

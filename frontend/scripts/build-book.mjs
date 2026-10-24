@@ -21,7 +21,7 @@ assert.equal(new Set(guides.map((g) => g.exercise)).size, 24);
 assert.equal(release.dataset, (await json('backend/app/experiment_cases.json')).version);
 const generated = new Map();
 const checksums = new Map();
-const operations = await json('docs/evidence/book-operations.json');
+const operations = await json('docs/evidence/priority-operations.json');
 assert.equal(operations.schema_version, 1);
 assert.equal(operations.status, 'passed', 'Operational rehearsal failed; inspect its report before publishing');
 assert.equal(operations.cleanup.passed, true);
@@ -96,7 +96,7 @@ for (const guide of guides) {
   const figure = (kind) => renderFigure(root, document, c, guide, images, kind);
   const links = (files) => files.map((f) => `[${f}](../../${f})`).join(', ');
   const selected = ['implementation', 'happy', 'budget'].map((kind) => images[kind]);
-  const guideText = `# Chapter ${c.number}: ${c.title}\n\nCompanion ${release.version}. Editorial learning contract, not an assertion of production readiness.\n\n` +
+  const guideText = `# Chapter ${c.number}: ${c.title}\n\nCompanion ${release.version}. Local uncommitted publication-fixes candidate; not an assertion of production readiness. Retained screenshot counters describe the baseline, not the corrected failed-run phase ledger. See [current answer-policy scope](../../README.md#model-mode-deterministic-or-azure-openai).\n\n` +
     `Figures captured ${figures.captured_at} from the deterministic companion with synthetic data. [Chapter screenshot atlas](../screenshots/${dirname(images.overview.file)}/index.md). Stable figure IDs are not final print numbering.\n\n` +
     `## Prerequisites and learning outcomes\n\nPrerequisites: ${c.dependencies}.\n\n- ${c.outcome}\n- ${c.objective}\n- Demonstrate the milestone and explain the trade-off against the simpler baseline.\n\n` +
     `## Incident and mental model\n\n${c.incident}\n\nPredict the failed assumption before running the lab. Draw the components: ${c.components.join(' -> ')}.\n\n` +
@@ -144,7 +144,7 @@ for (const file of [
   'backend/tests/test_experiments.py', 'backend/requirements.lock',
   'compose.yaml', 'compose.learning.yaml', 'scripts/doctor.py', 'scripts/test_doctor.py',
   'backend/tests/test_recovery_probe.py', 'scripts/test_recovery_drill.py', 'scripts/test_load_probe.py',
-  'docs/evidence/book-operations.json', 'docs/book/operations.md', 'docs/book/editorial.md',
+  'docs/evidence/priority-operations.json', 'docs/book/operations.md', 'docs/book/editorial.md',
   'docs/screenshots/manifest.json',
   'frontend/scripts/build-book.test.mjs',
   'frontend/scripts/book-figures.mjs', 'frontend/scripts/book-figures.test.mjs',

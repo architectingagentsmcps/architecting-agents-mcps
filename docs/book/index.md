@@ -1,6 +1,6 @@
 # Book readiness package
 
-Companion **1.1.0-book-preview.1** — editorial preview; not a production release.
+Companion **1.1.0-book-preview.priority-fixes.1** — editorial preview; not a production release.
 
 - [Quickstart and clean-machine handoff](quickstart.md)
 - [Chapter/code/test/figure matrix](traceability.md)

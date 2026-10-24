@@ -81,7 +81,7 @@ def seed(client, session_factory, run_id):
         documents.append(request(client, "POST", "/api/documents", "admin", {
             "source_id": source_id, "title": "Synthetic recovery expense policy",
             "version": version, "acl": ["reader"],
-            "content": f"Synthetic recovery expense policy has expense_limit={limit}. Receipts are required.",
+            "content": f"The expense policy has expense_limit={limit} USD. The expense policy requires receipts.",
         }, expected=201))
     private = request(client, "POST", "/api/documents", "admin", {
         "source_id": f"private-{run_id}", "title": "Synthetic private policy",
@@ -157,7 +157,7 @@ def verify(client, session_factory, manifest):
                   detail["content"][c["start"]:c["end"]] == c["text"] and c["document_id"] == document_id
                   for c in detail["chunks"]))
     check("Chunks were actually restored", chunk_count >= 2)
-    answer = request(client, "POST", "/api/retrieve", body={"query": "synthetic recovery expense policy"})
+    answer = request(client, "POST", "/api/retrieve", body={"query": "expense policy"})
     check("Latest restored version supplies a grounded answer",
           answer["status"] == "completed" and "expense_limit=500" in answer["answer"]
           and bool(answer["citations"]) and all(

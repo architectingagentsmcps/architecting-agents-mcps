@@ -1,6 +1,6 @@
 # Chapter 22: Evaluation, Quality Gates, and LLMOps
 
-Companion 1.1.0-book-preview.1. Editorial learning contract, not an assertion of production readiness.
+Companion 1.1.0-book-preview.priority-fixes.1. Local uncommitted publication-fixes candidate; not an assertion of production readiness. Retained screenshot counters describe the baseline, not the corrected failed-run phase ledger. See [current answer-policy scope](../../README.md#model-mode-deterministic-or-azure-openai).
 
 Figures captured 2026-10-20T17:21:21.456Z from the deterministic companion with synthetic data. [Chapter screenshot atlas](../screenshots/chapters/ch22-evaluation-and-llmops/index.md). Stable figure IDs are not final print numbering.
 

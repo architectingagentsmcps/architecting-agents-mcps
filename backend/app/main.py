@@ -9,6 +9,9 @@ from fastapi import FastAPI, HTTPException, Query, Request
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 from sqlalchemy import select, text
+from sqlalchemy.exc import IntegrityError
+from temporalio.common import WorkflowIDReusePolicy
+from temporalio.service import RPCError, RPCStatusCode
 
 from .chapters import chapter_catalog
 from .core import (Database, Identity, MANIFEST, Record, SessionLocal, audit, db, digest, engine, event, fail,
@@ -23,6 +26,7 @@ from .schemas import (Chapter, ContextRequest, DocumentCreate, DocumentOut, Enve
 from .tools import MCP_SCHEMAS, catalog, invoke
 from .agents.contracts import ROLES
 from .models import model_metadata
+from .diagnostics import diagnostic
 
 
 @asynccontextmanager
@@ -59,7 +63,11 @@ async def request_size(request: Request, call_next):
             if len(data) > 150000:
                 return JSONResponse(status_code=413, content={"reason_code": "INVALID_INPUT"})
         request._body = bytes(data)
-    return await call_next(request)
+    try:
+        return await call_next(request)
+    except Exception as exc:
+        diagnostic(exc, operation="http_request", trace_id=trace_identifier())
+        raise
 
 
 try:
@@ -92,7 +100,8 @@ def ready():
             connection.execute(text("SELECT 1"))
         return {"status": "ready", "database": "connected",
                 "temporal": "checked-on-demand; not required for offline labs"}
-    except Exception:
+    except Exception as exc:
+        diagnostic(exc, operation="readiness", trace_id=trace_identifier())
         fail("DEPENDENCY_UNAVAILABLE", 503)
 
 
@@ -307,39 +316,83 @@ def workflows(p: Identity, session: Database):
 
 @app.post("/api/workflows", response_model=ObjectOut, status_code=201)
 async def start_workflow(body: WorkflowCreate, p: Identity, session: Database):
+    id = (digest({"operation": "workflow-start-v1", "principal": p.id, "tenant": p.tenant,
+                  "key": body.idempotency_key})[:32] if body.idempotency_key else identifier())
+    prior = session.get(Record, id)
+    if prior is not None:
+        return await retry_workflow(prior, body, p, session)
+    # A connection failure precedes dispatch, so no uncertain operation is created.
     client = await temporal_client()
-    id = identifier()
-    record = put(session, p, "workflow", {"status": "queued", "workflow_id": id,
-        "task_queue": os.getenv("TEMPORAL_TASK_QUEUE", "intelligence-workbench"),
-        "objective": body.objective, "principal_role": p.role, "max_steps": 8,
-        "workflow_version": "capstone-v1", "trace_id": trace_identifier()}, id=id)
-    session.commit()
+    try:
+        record = put(session, p, "workflow", {"status": "needs_reconciliation", "workflow_id": id,
+            "reason_code": "OUTCOME_UNKNOWN",
+            "task_queue": os.getenv("TEMPORAL_TASK_QUEUE", "intelligence-workbench"),
+            "objective": body.objective, "principal_role": p.role, "max_steps": 8,
+            "workflow_version": "capstone-v1", "trace_id": trace_identifier()}, id=id)
+        session.commit()
+    except IntegrityError:
+        session.rollback()
+        return await retry_workflow(get(session, p, "workflow", id), body, p, session)
     try:
         await asyncio.wait_for(client.start_workflow(IntelligenceWorkflow.run,
             {"workflow_record_id": id},
-            id=id, task_queue=os.getenv("TEMPORAL_TASK_QUEUE", "intelligence-workbench")), timeout=5)
-    except Exception:
+            id=id, task_queue=record.data["task_queue"],
+            id_reuse_policy=WorkflowIDReusePolicy.REJECT_DUPLICATE), timeout=5)
+    except Exception as exc:
+        diagnostic(exc, operation="workflow_start", run_id=id, trace_id=record.data["trace_id"])
+        # Only explicit server rejections prove the start was not accepted.
+        rejected = isinstance(exc, RPCError) and exc.status in {
+            RPCStatusCode.INVALID_ARGUMENT, RPCStatusCode.PERMISSION_DENIED,
+            RPCStatusCode.UNAUTHENTICATED, RPCStatusCode.FAILED_PRECONDITION,
+            RPCStatusCode.UNIMPLEMENTED,
+        }
+        if not rejected:
+            return await reconcile_workflow(record, session, client)
+        session.refresh(record)
         record.data = {**record.data, "status": "failed", "reason_code": "DEPENDENCY_UNAVAILABLE"}
         session.commit()
-        fail("DEPENDENCY_UNAVAILABLE", 503)
+        return serialize(record)
     session.refresh(record)
+    if record.data["status"] == "needs_reconciliation":
+        record.data = {**record.data, "status": "queued", "reason_code": None}
+        session.commit()
+    return serialize(record)
+
+
+async def retry_workflow(record, body, p, session):
+    if (record.kind != "workflow" or record.owner != p.id or record.tenant != p.tenant
+            or record.data["objective"] != body.objective):
+        fail("CONFLICT", 409)
+    if record.data["status"] == "needs_reconciliation":
+        return await reconcile_workflow(record, session)
+    return serialize(record)
+
+
+async def reconcile_workflow(record, session, client=None):
+    try:
+        client = client or await temporal_client()
+        handle = client.get_workflow_handle(record.id)
+        description = await asyncio.wait_for(handle.describe(), 5)
+        status = description.status.name.lower()
+        output = await asyncio.wait_for(handle.result(), 2) if status == "completed" else None
+    except Exception as exc:
+        diagnostic(exc, operation="workflow_reconcile", run_id=record.id,
+                   trace_id=record.data.get("trace_id"))
+        # NOT_FOUND is not proof of rejection: a timed-out start can still arrive.
+        session.refresh(record)
+        return serialize(record)
+    session.refresh(record)
+    record.data = {**record.data, "status": status, "result": output, "reason_code": None}
+    session.commit()
     return serialize(record)
 
 
 @app.get("/api/workflows/{id}", response_model=ObjectOut)
 async def workflow_status(id: str, p: Identity, session: Database):
     record = get(session, p, "workflow", id)
-    client = await temporal_client()
-    try:
-        handle = client.get_workflow_handle(id)
-        description = await asyncio.wait_for(handle.describe(), 5)
-        status = description.status.name.lower()
-        output = await asyncio.wait_for(handle.result(), 2) if status == "completed" else None
-    except Exception:
-        fail("DEPENDENCY_UNAVAILABLE", 503)
-    record.data = {**record.data, "status": status, "result": output}
-    session.commit()
-    return serialize(record)
+    if record.data["status"] == "failed" and record.data.get("reason_code") == "DEPENDENCY_UNAVAILABLE":
+        return serialize(record)
+    return await reconcile_workflow(record, session)
 
 
 @app.post("/api/graph/relations", response_model=ObjectOut, status_code=201)

@@ -131,6 +131,7 @@ class MCPInvoke(ToolInvoke):
 
 class WorkflowCreate(StrictModel):
     objective: str = Field(min_length=1, max_length=4000)
+    idempotency_key: str | None = Field(default=None, min_length=1, max_length=160)
 
 
 class StateUpdate(StrictModel):

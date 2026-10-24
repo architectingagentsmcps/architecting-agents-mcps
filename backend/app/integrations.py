@@ -11,7 +11,8 @@ from mcp.client.sse import sse_client
 from temporalio import activity
 from temporalio.client import Client
 
-from .core import fail
+from .core import fail, trace_identifier
+from .diagnostics import diagnostic
 from .workflows import IntelligenceWorkflow
 
 
@@ -67,6 +68,7 @@ async def mcp_invoke(name, arguments):
         from fastapi import HTTPException
         if isinstance(exc, HTTPException):
             raise
+        diagnostic(exc, operation="mcp_invoke", trace_id=trace_identifier())
         fail("DEPENDENCY_UNAVAILABLE", 503)
 
 
@@ -82,7 +84,8 @@ async def mcp_discover():
                         for tool in response.tools if tool.name in {"word_count", "add"}]
     except TimeoutError:
         fail("DEPENDENCY_TIMEOUT", 504)
-    except Exception:
+    except Exception as exc:
+        diagnostic(exc, operation="mcp_discover", trace_id=trace_identifier())
         fail("DEPENDENCY_UNAVAILABLE", 503)
 
 
@@ -114,5 +117,6 @@ async def temporal_client():
         return await asyncio.wait_for(Client.connect(
             os.getenv("TEMPORAL_ADDRESS", "localhost:7233"),
             namespace=os.getenv("TEMPORAL_NAMESPACE", "default")), timeout=3)
-    except Exception:
+    except Exception as exc:
+        diagnostic(exc, operation="temporal_connect", trace_id=trace_identifier())
         fail("DEPENDENCY_UNAVAILABLE", 503)

@@ -126,13 +126,38 @@ existing record.
 curl -sS http://localhost:8000/api/workflows \
   -H 'Authorization: Bearer demo-reader' \
   -H 'Content-Type: application/json' \
-  -d '{"objective":"What is the expense policy?"}'
+  -d '{"objective":"What is the expense policy?","idempotency_key":"expense-review-001"}'
 ```
 
 Use the returned identifier in `GET /api/workflows/{id}` and Temporal UI.
 Starting, running, completing and failing are different observable states.
-When Temporal is unavailable, the API must report the dependency problem
-rather than synthesizing a workflow ID and a false successful history.
+The optional `idempotency_key` binds tenant, principal and objective to one
+workflow ID. Reusing it with a different objective returns `409 CONFLICT`.
+Without a key each POST is a new operation (backward compatibility).
+A connection failure before dispatch returns `503 DEPENDENCY_UNAVAILABLE`
+without creating a record. Once dispatch might have happened, the record is
+persisted first: a timeout/transport error returns the workflow record with
+`needs_reconciliation` / `OUTCOME_UNKNOWN`, not a definite failure. POST retries
+with the same key and GET status query Temporal; they never redispatch an
+uncertain start, even if describe returns NOT_FOUND. An explicit server rejection
+returns a persisted `failed` record. POST responses remain HTTP 201; inspect the
+record status, not just HTTP success. A successful describe updates the status;
+a failed describe preserves the last persisted state. Resolve prolonged unknown
+starts against Temporal history operationally; do not invent a new key to retry.
+The UI retains its key while mounted and the objective is unchanged; API clients
+must persist keys across process/page restarts.
+
+### Lab phase accounting and safe diagnostics
+
+`steps` counts admitted graph phases, including a phase that fails during its
+body. Completed phases retain the original `{phase, status: "completed"}` action
+shape. A failed admission adds a failed action with `admitted: false` and a reason
+code; it does not consume a step. Admitted failures have status `failed`.
+Phase metadata survives savepoint rollback, while graph side effects roll back
+and `result` is null. Completed phases describe execution, not committed effects.
+Unexpected errors emit metadata-only diagnostics with exception type, stack
+locations (no source lines/locals), operation and run/trace correlation. Exception
+messages, payloads and credentials are never rendered by this diagnostic logger.
 
 ## Semantics
 

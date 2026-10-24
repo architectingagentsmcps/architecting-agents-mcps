@@ -40,8 +40,13 @@ def test_two_phase_failure_computes_but_rolls_back_tool_event(client, monkeypatc
     assert envelope["status"] == "failed"
     assert envelope["reason_code"] == "BUDGET_EXHAUSTED"
     assert envelope["result"] is None
-    assert envelope["steps"] == 0
-    assert envelope["actions"] == []
+    assert envelope["steps"] == 2
+    assert envelope["actions"] == [
+        {"phase": "plan", "status": "completed"},
+        {"phase": "execute", "status": "completed"},
+        {"phase": "verify", "status": "failed", "admitted": False,
+         "reason_code": "BUDGET_EXHAUSTED"},
+    ]
     assert trace_events(client, envelope) == ["run.terminal"]
     assert client.get(f"/api/runs/{envelope['run_id']}").json() == envelope
 

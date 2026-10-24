@@ -6,6 +6,7 @@ import pytest
 from fastapi.testclient import TestClient
 
 from app import models
+from app.answer_policy import accepted_spans
 from app.main import app
 from conftest import document
 
@@ -41,6 +42,13 @@ def mock_provider(monkeypatch, handler):
 def completion(claims, **message):
     return httpx.Response(200, json={"choices": [{"finish_reason": "stop",
         "message": {"content": json.dumps({"claims": claims}), **message}}]})
+
+
+def supported_completion(request):
+    data = json.loads(json.loads(request.content)["messages"][1]["content"])
+    chunk = data["evidence"][0]
+    start, end = accepted_spans(data["question"], chunk["text"])[0]
+    return completion([{"chunk_id": chunk["chunk_id"], "quote": chunk["text"][start:end]}])
 
 
 def test_default_is_offline_and_safe_metadata(client, monkeypatch):
@@ -262,8 +270,7 @@ def test_azure_lab_failure_preserves_canonical_envelope(azure_client, monkeypatc
 
 def test_azure_successful_lab_and_fixture_evaluation(azure_client, monkeypatch):
     def handler(request):
-        evidence = json.loads(json.loads(request.content)["messages"][1]["content"])["evidence"]
-        return completion([{"chunk_id": evidence[0]["chunk_id"], "quote": evidence[0]["text"]}])
+        return supported_completion(request)
     mock_provider(monkeypatch, handler)
     result = azure_client.post("/api/labs/15/run", json={"objective": "Atlas"}).json()
     assert result["status"] == "completed", result

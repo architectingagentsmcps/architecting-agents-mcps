@@ -1,7 +1,7 @@
 {
-  "version": "1.1.0-book-preview.1",
+  "version": "1.1.0-book-preview.priority-fixes.1",
   "status": "editorial preview; not a production release",
-  "dataset": "book-grounding-v1",
+  "dataset": "book-grounding-v2",
   "gates": [
     {"name": "Chapter learning contracts", "evidence": "24 authored guides; validated by npm run book:check", "status": "automated-check"},
     {"name": "Software regression and integration", "evidence": "Run backend tests, HTTP acceptance, and book preflight for the current environment", "status": "requires-current-evidence"},

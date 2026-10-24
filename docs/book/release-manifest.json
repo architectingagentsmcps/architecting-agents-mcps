@@ -1,8 +1,8 @@
 {
-  "companion_version": "1.1.0-book-preview.1",
+  "companion_version": "1.1.0-book-preview.priority-fixes.1",
   "status": "editorial preview; not a production release",
   "source_control": "No Git revision is available in this workspace; verify source hashes",
-  "dataset": "book-grounding-v1",
+  "dataset": "book-grounding-v2",
   "files": [
     {
       "file": "backend/app/__init__.py",
@@ -53,6 +53,10 @@
       "sha256": "5147e566224e23a0daea3b3ca9ab31bc76b62d8ae805d8474b0504faf993f243"
     },
     {
+      "file": "backend/app/answer_policy.py",
+      "sha256": "72f2feda2b131d846c7c80d3a7361f622f0ff71e08cc4283031f1d2d4b969cd3"
+    },
+    {
       "file": "backend/app/chapters.py",
       "sha256": "460c82c38d01b322a01119a400eb05fbeb57dbfb5d0bad5213515de723592067"
     },
@@ -61,24 +65,28 @@
       "sha256": "b812ac2c487d9e0eed9e80d2ef6dc14a2cfc2579192df8fedcad6d797ffa6b9c"
     },
     {
+      "file": "backend/app/diagnostics.py",
+      "sha256": "397c757e00d572bb6e31b8b99c00e0791e5677e63ba86fb7709391194f151bdf"
+    },
+    {
       "file": "backend/app/experiment_cases.json",
-      "sha256": "71a9ec179907697c823b8b5112cc8635e845ae9658096c34dcd2be99101cd78d"
+      "sha256": "f3686aacc900af3cb31a80e1de8d26fe5b9b0c6fb7becc5fc09ae7b27b979254"
     },
     {
       "file": "backend/app/experiments.py",
-      "sha256": "a9dd99c472127c8893ddf7f70b14a44b0fd055ae45f95415a88a0dcd745122a9"
+      "sha256": "ee61d66c3b4d8b36bc777ce2b5fe708b3bc5ab19d569ed89fd89f6ac76a98e94"
     },
     {
       "file": "backend/app/integrations.py",
-      "sha256": "e5bf6f28b4b3d5742a02b8044c6a0015004b0241efa906ffbce4292783f2de05"
+      "sha256": "d06cc6f1a7dd3085ec57df2aa5b07ec9ce1aa33ab68745bad912c3a255276baf"
     },
     {
       "file": "backend/app/knowledge.py",
-      "sha256": "00547b1a7ba6e342ff7eb2225d737b58116a9b5e776d9d14a55a8fa075140377"
+      "sha256": "1f1f0e8244d183b9eb5a0b7dc7beeb9fe7258e020e353471067667e645d3c027"
     },
     {
       "file": "backend/app/main.py",
-      "sha256": "c40946afae6709b2d5167b8f096b6842ddf1860eea68f422586b2a9da19a9c0c"
+      "sha256": "e18756d41eb2ab752078075733708c7c8b8031dd3a97f3791e0a8aeba4d41594"
     },
     {
       "file": "backend/app/mcp_server.py",
@@ -94,19 +102,19 @@
     },
     {
       "file": "backend/app/models.py",
-      "sha256": "6bfb0f4d5cd23e4870dad3b951551b74490ccbb09446e5b423c2a20c1fa077d1"
+      "sha256": "a1464acd2965e451872ba1a4e088a05cd9ef356c70ccb30d8593a5a21b880d2b"
     },
     {
       "file": "backend/app/recovery_probe.py",
-      "sha256": "84c0c41e6cf5f3f199abd380ceb6f672732b17708293c837ba85d99adf8c6470"
+      "sha256": "2127d20eb187aeeea310777a2ef28eff5ef2925db9480d4a4e1cfd48753db1e7"
     },
     {
       "file": "backend/app/runtime.py",
-      "sha256": "d7703c54e6ec0780a07d6320ea5e7b297a3f07efa0ec32ff9d996ec791b53451"
+      "sha256": "c94de468a546e95b1f1d85fff5013cecb1128d42fc4c0533094a195e86dc6943"
     },
     {
       "file": "backend/app/schemas.py",
-      "sha256": "d96a4384a5606ec981101a235d93d447c299a6d06ac4e847fc9e3a673fbabc7d"
+      "sha256": "10db8b86534eeba6592e7c0beff2f2396e79cef4033294c18f2aa68ff11ebad6"
     },
     {
       "file": "backend/app/tools.py",
@@ -138,7 +146,7 @@
     },
     {
       "file": "backend/tests/test_boundaries.py",
-      "sha256": "095bf667f55b4a85175a641eeed131f312d5ca99e2c113fa899e680318946cba"
+      "sha256": "6cd2195827d0313f43d80d699016d2b576cd483301f4a947b1a6009d86d7ee24"
     },
     {
       "file": "backend/tests/test_chapters.py",
@@ -146,7 +154,7 @@
     },
     {
       "file": "backend/tests/test_experiments.py",
-      "sha256": "48790c6281000c85c772d8fab092ed49530159ce69866aa5d6ab0e5fa645a18a"
+      "sha256": "68c21bba20bb0979f6e25545216243cb17602b1907e8298c7ed895e46b573ce8"
     },
     {
       "file": "backend/tests/test_integrations.py",
@@ -154,7 +162,7 @@
     },
     {
       "file": "backend/tests/test_models.py",
-      "sha256": "66bd4e20b35618be3851e4374b245fbc433ed2ca446d25697c6264db6f0d7ade"
+      "sha256": "1074db7e877e539f549d47fff635e777b344c4b8306cc18b65ef7c044cdff033"
     },
     {
       "file": "backend/tests/test_recovery_probe.py",
@@ -178,15 +186,15 @@
     },
     {
       "file": "docs/book/operational-summary.json",
-      "sha256": "26972c24e3deaa428262cc0afe14aba3bd85226ba38f911e398fe4ccf2ec330b"
+      "sha256": "1f79c66687492f351827ae67fc00ea45c150e99be270dcbf18d08c8b783131cb"
     },
     {
       "file": "docs/book/operations.md",
       "sha256": "e544cefb40633bedc07f36183aeae6c558c5541499912d2e9522f9ba5918e9f7"
     },
     {
-      "file": "docs/evidence/book-operations.json",
-      "sha256": "c527dcc441a2c6390908eb4c1755fb6841b75d3cebd4a065728230e64dea6245"
+      "file": "docs/evidence/priority-operations.json",
+      "sha256": "60f7b2da69f0607d08f9ff466a776e6af6f706095fb8c61b51e5138a3e0958d0"
     },
     {
       "file": "docs/screenshots/manifest.json",
@@ -210,11 +218,11 @@
     },
     {
       "file": "frontend/scripts/build-book.mjs",
-      "sha256": "3e3f51f77725c4a0cacde436ab29ac55a32c8b3cc371a66b618e9c7a3cd36ad1"
+      "sha256": "68a90882ebaf991c45b014e14f92f2aa37708fe086a859b633d2661f7f54bf45"
     },
     {
       "file": "frontend/scripts/build-book.test.mjs",
-      "sha256": "4283360c86a2cc336d2e0c96dcf4460af0541fbfb8aa45a858c59c31736ccd18"
+      "sha256": "3ae6c8d37d2473f0f59579c58ab8a00ee77c789e9f10c00948792c5c67a5ad88"
     },
     {
       "file": "frontend/scripts/capture-book.mjs",
@@ -234,7 +242,7 @@
     },
     {
       "file": "frontend/src/data/bookRelease.json",
-      "sha256": "2c91ccb63ee6ff99fb31d27ad7b0d49d60541668737ac4183a5e164884a17a76"
+      "sha256": "0f53c539d561db35527c42d42a33fb2ac9775c3c4b857fde1de76e3db44c3e47"
     },
     {
       "file": "frontend/src/data/chapterSpecs.generated.ts",
@@ -250,7 +258,7 @@
     },
     {
       "file": "scripts/load_probe.py",
-      "sha256": "8bf7a9ff450e2a888974044797ef5ebf22a84e890094afc738514675030c6c9c"
+      "sha256": "d52bf7f39c6931041190917ecc73722918dc029c2b01a87be69f8dde14124876"
     },
     {
       "file": "scripts/recovery_drill.py",

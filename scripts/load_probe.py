@@ -146,7 +146,7 @@ def measure(base_url, token, fixture, requests=40, concurrency=2, timeout=5.0, m
         error = None
         try:
             answer = request_json(base_url, token, "/api/retrieve", timeout,
-                                  {"query": "synthetic recovery expense policy"})
+                                  {"query": "expense policy"})
             if not valid_answer(answer, fixture):
                 error = "answer_contract"
         except ProbeFailure as failure:

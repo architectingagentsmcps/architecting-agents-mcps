@@ -11,6 +11,7 @@ from sqlalchemy import delete, select
 
 from .core import Chunk, Record, digest, fail, get, identifier, put, records, serialize, words
 from . import models
+from .answer_policy import accepted_quote, supported_citations
 
 
 class LocalEmbeddings(Embeddings):
@@ -28,7 +29,7 @@ class LocalEmbeddings(Embeddings):
 
 
 EMBEDDINGS = LocalEmbeddings()
-EXTRACTOR = RunnableLambda(lambda payload: " ".join(c["text"] for c in payload[:2]))
+EXTRACTOR = RunnableLambda(lambda payload: " ".join(c["text"] for c in payload))
 
 
 SAMPLE_CORPUS = [
@@ -182,16 +183,25 @@ def retrieve(session, p, query, top_k=5, max_age=86400 * 30, source_ids=None):
         ("EVIDENCE_INSUFFICIENT" if not fresh else None))
     answer, citations = None, []
     if not reason:
+        for c in fresh:
+            source = docs[c["document_id"]].data
+            if (source["content"][c["start"]:c["end"]] != c["text"]
+                    or digest(source["content"]) != c["content_digest"]):
+                fail("EVIDENCE_INVALID", 502)
+    approved = supported_citations(query, fresh) if not reason else []
+    if not reason and not approved:
+        reason = "ANSWER_POLICY_REJECTED"
+    if not reason:
         if models.CONFIG.mode == "azure":
-            # Revalidate original allowed source spans before crossing the provider boundary.
-            for c in fresh:
-                source = docs[c["document_id"]].data
-                if (source["content"][c["start"]:c["end"]] != c["text"]
-                        or digest(source["content"]) != c["content_digest"]):
-                    fail("EVIDENCE_INVALID", 502)
             answer, citations = models.azure_answer(query, fresh)
+            if not all(accepted_quote(query, citation["text"]) for citation in citations):
+                answer, citations, reason = None, [], "ANSWER_POLICY_REJECTED"
         else:
-            answer, citations = EXTRACTOR.invoke(fresh), fresh
+            citations = approved
+            if citations:
+                answer = EXTRACTOR.invoke(citations)
+            else:
+                reason = "ANSWER_POLICY_REJECTED"
     return {"status": "partial" if reason else "completed",
         "answer": answer,
         "citations": citations, "candidates": candidates, "reason_code": reason,

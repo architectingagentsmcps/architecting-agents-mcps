@@ -143,11 +143,12 @@ export function WorkflowsView({ selected }: { selected?: string }) {
   const q = useApiQuery('/api/workflows');
   const ready = useApiQuery('/ready', false);
   const [objective, setObjective] = useState('Reconcile approved expense report and publish summary');
+  const [requestKey, setRequestKey] = useState(() => crypto.randomUUID());
   const [res, run] = useApiMutation();
   const temporal = asRecord(ready.data).temporal;
   const start = async (e: React.FormEvent) => {
     e.preventDefault();
-    const ok = await run('/api/workflows', { method: 'POST', body: { objective } });
+    const ok = await run('/api/workflows', { method: 'POST', body: { objective, idempotency_key: requestKey } });
     if (ok) q.reload();
   };
   const created = asRecord(res.data);
@@ -156,7 +157,7 @@ export function WorkflowsView({ selected }: { selected?: string }) {
       <PageHeader
         eyebrow="Workbench · Chapters 14, 21 & 24"
         title="Durable workflows (Temporal)"
-        lead="Start durable workflows through the backend and inspect them in the real Temporal Web UI. When Temporal is unavailable the backend returns 503 DEPENDENCY_UNAVAILABLE — nothing is simulated."
+        lead="Start durable workflows through the backend and inspect them in the real Temporal Web UI. Unknown start outcomes require reconciliation, not another dispatch. Nothing is simulated."
         actions={<a className="btn btn-ghost" href={TEMPORAL_UI_URL} target="_blank" rel="noreferrer"><ExternalLink size={14} aria-hidden /> Open Temporal UI (:8088)</a>}
       />
       <Card title="Dependency status (GET /ready)">
@@ -167,9 +168,10 @@ export function WorkflowsView({ selected }: { selected?: string }) {
       <div className="grid-2">
         <Card title="Start workflow (POST /api/workflows)" icon={<GitBranch size={18} aria-hidden />}>
           <form className="form-grid" onSubmit={start}>
-            <Field label="Objective" htmlFor="wf-obj"><textarea id="wf-obj" rows={3} required value={objective} onChange={(e) => setObjective(e.target.value)} /></Field>
-            <div><button className="btn btn-primary" disabled={res.pending}>{res.pending ? 'Starting…' : 'Start workflow'}</button></div>
+            <Field label="Objective" htmlFor="wf-obj"><textarea id="wf-obj" rows={3} required disabled={res.pending} value={objective} onChange={(e) => { setObjective(e.target.value); setRequestKey(crypto.randomUUID()); }} /></Field>
+            <div><button className="btn btn-primary" disabled={res.pending}>{res.pending ? 'Starting…' : 'Start / reconcile workflow'}</button></div>
           </form>
+          <p className="small">Retries retain the request key until you edit the objective or leave this page. An unknown outcome is not a failed start; track the returned workflow before starting new work.</p>
           <div aria-live="polite">
             {res.error && <ErrorBox error={res.error} context="workflow start" />}
             {res.data !== null && !res.error && (

@@ -1,6 +1,6 @@
 # Editorial figure shortlist
 
-Companion 1.1.0-book-preview.1. Three candidates per chapter, not a mandate to print all 72 figures. Stable identifiers below are editorial labels, not final book numbering. Human review remains pending.
+Companion 1.1.0-book-preview.priority-fixes.1. Three candidates per chapter, not a mandate to print all 72 figures. Stable identifiers below are editorial labels, not final book numbering. Human review remains pending.
 
 | Candidate ID | Asset | What the figure explains / text alternative | Editorial state |
 |---|---|---|---|

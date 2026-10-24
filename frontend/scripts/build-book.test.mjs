@@ -7,14 +7,14 @@ import { fileURLToPath } from 'node:url';
 import test from 'node:test';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
-const operations = JSON.parse(await readFile(join(root, 'docs/evidence/book-operations.json'), 'utf8'));
+const operations = JSON.parse(await readFile(join(root, 'docs/evidence/priority-operations.json'), 'utf8'));
 
 async function fixture(change, changedSource) {
   const directory = await mkdtemp(join(tmpdir(), 'book-publication-'));
   const paths = new Set([
     'frontend/scripts/build-book.mjs', 'frontend/scripts/book-figures.mjs', 'frontend/src/data/bookGuide.json',
     'frontend/src/data/bookRelease.json', 'frontend/src/data/chapterSpecs.generated.ts',
-    'backend/app/experiment_cases.json', 'docs/evidence/book-operations.json',
+    'backend/app/experiment_cases.json', 'docs/evidence/priority-operations.json',
     ...Object.keys(operations.source_hashes),
   ]);
   try {
@@ -24,7 +24,7 @@ async function fixture(change, changedSource) {
     }
     const report = structuredClone(operations);
     change(report);
-    await writeFile(join(directory, 'docs/evidence/book-operations.json'), JSON.stringify(report));
+    await writeFile(join(directory, 'docs/evidence/priority-operations.json'), JSON.stringify(report));
     if (changedSource) await writeFile(join(directory, changedSource), '# changed after measurement\n');
     return spawnSync(process.execPath, ['frontend/scripts/build-book.mjs'], { cwd: directory, encoding: 'utf8' });
   } finally {

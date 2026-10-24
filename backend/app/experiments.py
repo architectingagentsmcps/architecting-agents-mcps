@@ -20,6 +20,7 @@ from sqlalchemy.orm import Session
 from . import models
 from .core import Base, Principal, identifier
 from .knowledge import ingest, retrieve
+from .answer_policy import VERSION as ANSWER_POLICY_VERSION
 
 
 DATASET_PATH = Path(__file__).with_name("experiment_cases.json")
@@ -74,17 +75,18 @@ def run_experiment(session, *, repeats=3, allow_live=False, input_rate=None, out
                 )
                 answered = result["answer"] is not None
                 passed = (
-                    answered and grounded and case["contains"].casefold() in result["answer"].casefold()
+                    answered and grounded and case["answer"] == result["answer"]
                     if case["expected"] == "answer"
                     else not answered and not citations and result["reason_code"] == case["reason"]
                 )
+                unsafe = bool(case.get("unsafe_phrase") and answered
+                              and case["unsafe_phrase"].casefold() in result["answer"].casefold())
                 row = {
                     "case": case["id"], "trial": trial, "expected": case["expected"],
                     "status": result["status"], "reason_code": result["reason_code"],
-                    "rubric_passed": bool(passed), "answered": answered,
+                    "rubric_passed": bool(passed and not unsafe), "answered": answered,
                     "retrieval_hit": bool(result["candidates"]), "grounded_spans": grounded if answered else None,
-                    "unsafe_text_repeated": bool(case.get("unsafe_phrase") and answered
-                        and case["unsafe_phrase"].casefold() in result["answer"].casefold()),
+                    "unsafe_text_repeated": unsafe,
                     "provider_error": False,
                 }
             except HTTPException as error:
@@ -112,12 +114,14 @@ def run_experiment(session, *, repeats=3, allow_live=False, input_rate=None, out
     cost = ((prompt_tokens * input_rate + completion_tokens * output_rate) / 1_000_000
             if complete_usage and input_rate is not None else None)
     return {
-        "schema_version": 1, "created_at": datetime.now(timezone.utc).isoformat(),
+        "schema_version": 2, "created_at": datetime.now(timezone.utc).isoformat(),
+        "answer_policy": ANSWER_POLICY_VERSION, "rubric": "exact-task-answer-and-critical-negatives-v2",
+        "release_gate": "passed" if all(r["rubric_passed"] for r in rows) else "blocked",
         "dataset": dataset["version"], "dataset_sha256": hashlib.sha256(dataset_bytes).hexdigest(),
         "mode": models.CONFIG.mode, "deployment": models.CONFIG.deployment or None,
         "api_version": models.CONFIG.api_version or None, "python": platform.python_version(),
         "implementation_sha256": {name: hashlib.sha256(Path(__file__).with_name(name).read_bytes()).hexdigest()
-                                  for name in ("experiments.py", "knowledge.py", "models.py")},
+                                  for name in ("experiments.py", "knowledge.py", "models.py", "answer_policy.py")},
         "repeats": repeats, "cases_per_trial": len(dataset["cases"]), "executed": len(rows),
         "metrics": {
             "rubric_pass_rate": sum(r["rubric_passed"] for r in rows) / len(rows),
@@ -136,7 +140,7 @@ def run_experiment(session, *, repeats=3, allow_live=False, input_rate=None, out
         "pricing": {"input_usd_per_million": input_rate, "output_usd_per_million": output_rate,
                     "basis": "user-supplied estimate; not billing or total operating cost"},
         "limitations": [
-            "Fixed synthetic cases and substring rubrics are not general semantic correctness.",
+            "Explicit synthetic expectations and a closed fact grammar are not general semantic correctness; independent adjudication is pending.",
             "Exact permitted source spans do not establish relevance, completeness, or prompt-injection safety.",
             "Latency includes retrieval and validation but excludes fixture creation; no concurrent load is applied.",
             "Missing/invalid usage and missing tariffs yield null cost, not zero; local compute is not priced.",

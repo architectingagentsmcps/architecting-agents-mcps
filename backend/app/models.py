@@ -12,6 +12,7 @@ import httpx
 from pydantic import Field, ValidationError
 
 from .schemas import StrictModel
+from .answer_policy import VERSION as ANSWER_POLICY_VERSION
 
 
 MODEL_DEADLINE: ContextVar[float | None] = ContextVar("model_deadline", default=None)
@@ -79,6 +80,8 @@ def model_metadata():
          "role_services": "deterministic-proposal-only"},
         {"id": "sha256-token-hash-64-v1", "kind": "deterministic-hashed-embedding",
          "dimensions": 64, "network_required": False},
+        {"id": ANSWER_POLICY_VERSION, "kind": "closed-task-answer-acceptance",
+         "network_required": False, "unsupported": "partial/ANSWER_POLICY_REJECTED"},
     ]
 
 
@@ -147,7 +150,8 @@ def azure_answer(query, evidence):
         if choice["finish_reason"] != "stop":
             fail("MODEL_OUTPUT_INVALID", 502)
         message = choice["message"]
-        if message.get("refusal") or message.get("tool_calls") or message.get("function_call"):
+        if (not isinstance(message, dict) or message.get("refusal")
+                or message.get("tool_calls") or message.get("function_call")):
             fail("MODEL_OUTPUT_INVALID", 502)
         answer = ExtractiveAnswer.model_validate_json(message["content"])
     except httpx.TimeoutException:

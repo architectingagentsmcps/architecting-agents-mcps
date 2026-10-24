@@ -25,7 +25,7 @@ def test_tenant_and_acl_filters_before_retrieval(admin):
 
 
 def test_document_chunks_resolve_spans_and_delete_cascades(client):
-    doc = document(client, content="Atlas engineering. " * 80)
+    doc = document(client, content="Atlas owned by Engineering. " * 80)
     assert len(doc["chunks"]) > 1
     for c in doc["chunks"]:
         assert doc["content"][c["start"]:c["end"]] == c["text"]
@@ -162,7 +162,7 @@ def test_graph_provenance_scope_and_budget(client):
 
 
 def test_context_budget_preserves_provenance_and_truncation(client):
-    document(client, content="Atlas engineering reliability data " * 30)
+    document(client, content="Atlas owner is Engineering. " * 30)
     packed = client.post("/api/context", json={"query": "Atlas", "token_budget": 5}).json()
     assert packed["tokens_estimated"] <= 5 and packed["truncated"] is True
     assert packed["omitted"]

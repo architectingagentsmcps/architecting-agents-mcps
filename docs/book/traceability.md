@@ -1,6 +1,6 @@
 # Chapter / code / test / figure traceability
 
-Companion 1.1.0-book-preview.1. Generated from authored learning contracts, PRD-derived metadata, and the captured figure manifest. This inventory is not a current test-run certificate.
+Companion 1.1.0-book-preview.priority-fixes.1. Generated from authored learning contracts, PRD-derived metadata, and the captured figure manifest. This inventory is not a current test-run certificate.
 
 | Chapter | Learning contract | Implementation | Regression surface | Candidate figures |
 |---|---|---|---|---|
