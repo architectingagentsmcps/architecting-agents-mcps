@@ -22,7 +22,7 @@ the normal setup procedure.
 6. For a Study Coach project, use the local chapter directory linked from
    `START-HERE.html`, not this Workbench's gateway or data.
 
-The manifest identifies the Workbench release `book-2026.10.24.3`, its exact
+The manifest identifies the Workbench release `book-2026.10.24.4`, its exact
 commit, every chapter repository snapshot and the bundled EPUB checksum.
 There is no `.git` directory in delivered source snapshots. Do not run
 `git checkout` or `git pull` inside them; retain a verified original and create
@@ -36,7 +36,7 @@ issues, but is not the only way to receive source. Authorized members can clone
 the immutable Workbench book tag:
 
 ```bash
-git clone --branch book-2026.10.24.3 \
+git clone --branch book-2026.10.24.4 \
   https://github.com/architectingagentsmcps/architecting-agents-mcps.git
 cd architecting-agents-mcps
 git rev-parse HEAD

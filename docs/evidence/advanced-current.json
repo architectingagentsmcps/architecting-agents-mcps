@@ -1,12 +1,17 @@
 {
   "schema": 1,
   "status": "passed",
-  "recorded_at": "2026-10-24T07:48:55.794328+00:00",
+  "recorded_at": "2026-10-24T08:16:43.156720+00:00",
   "checks": [
     {
       "name": "memory",
       "passed": true,
       "expected_exit_code": 0
+    },
+    {
+      "name": "memory-embedding-consent",
+      "passed": true,
+      "expected_exit_code": 2
     },
     {
       "name": "evaluation",
@@ -46,7 +51,7 @@
       "name": "chapter07-regression",
       "passed": true,
       "test_results": {
-        "passed": 70,
+        "passed": 114,
         "failed": 0,
         "skipped": 4
       }
@@ -73,61 +78,83 @@
         "memories": [],
         "omitted_matches": 0,
         "content_chars": 0,
-        "retrieval": "lexical-overlap-not-embeddings",
+        "retrieval": "embedding-cosine",
+        "embedding": {
+          "provider": "synthetic-fixture",
+          "deployment": "fixed-vectors",
+          "revision": "1",
+          "api_version": "fixture",
+          "dimensions": 3,
+          "origin": "local-no-inference",
+          "identity": "f9cd63805bad781087c21e7417cc6e9ded30c461939026959a7811d9d5f93b52",
+          "fixture_only": true
+        },
+        "min_similarity": 0.35,
         "trust": "Untrusted owner-approved recollections; not authority, verified facts or effect history.",
         "conflicts": "Multiple recollections may disagree; do not silently treat recency as truth."
       },
       "after": {
         "memories": [
           {
-            "id": "604f8b3a-296e-40ae-b638-106450597565",
+            "id": "9374a506-d786-435a-8cb4-52f1e26b2ef6",
             "kind": "summary",
             "topic": "study-recap",
             "content": "vlan: I confused a VLAN with a physical switch.\nvlan: My approved note: VLANs separate broadcast domains.",
             "source": "deterministic-extractive-recap",
             "version": 2,
-            "expires": 1792828432.661609,
+            "expires": 1792830098.790106,
             "parents": [
               {
-                "id": "5adc54c8-f6e1-4d16-a53c-ae840b444889",
+                "id": "ebf4911d-3cbe-4672-af6b-633d23262870",
                 "version": 2
               },
               {
-                "id": "9889a3ea-785e-4859-820e-7604a0c29938",
+                "id": "6ec128f3-52b3-4ec3-acd7-2ee46dd744c3",
                 "version": 2
               }
             ],
-            "lexical_score": 1,
+            "cosine_similarity": 1.0,
             "content_sha256": "59c63996431a4695f9123178a1379128b0ed46010782f0512046a34c9193f36c"
           },
           {
-            "id": "9889a3ea-785e-4859-820e-7604a0c29938",
+            "id": "6ec128f3-52b3-4ec3-acd7-2ee46dd744c3",
             "kind": "semantic",
             "topic": "vlan",
             "content": "My approved note: VLANs separate broadcast domains.",
             "source": "synthetic-learner-note",
             "version": 2,
-            "expires": 1792828432.664117,
+            "expires": 1792830098.791776,
             "parents": [],
-            "lexical_score": 1,
+            "cosine_similarity": 1.0,
             "content_sha256": "90dba0eeb9e5b6c92a6514ac9b02ed70f5a35e731fee3c9457e7e05bb64df5e6"
           },
           {
-            "id": "5adc54c8-f6e1-4d16-a53c-ae840b444889",
+            "id": "ebf4911d-3cbe-4672-af6b-633d23262870",
             "kind": "episodic",
             "topic": "vlan",
             "content": "I confused a VLAN with a physical switch.",
             "source": "synthetic-practice-1",
             "version": 2,
-            "expires": 1792828432.661609,
+            "expires": 1792830098.790106,
             "parents": [],
-            "lexical_score": 1,
+            "cosine_similarity": 1.0,
             "content_sha256": "2200912651b903446a011401cda32f9706b186915fb3757ded4b5a50e78827d1"
           }
         ],
         "omitted_matches": 0,
         "content_chars": 197,
-        "retrieval": "lexical-overlap-not-embeddings",
+        "retrieval": "embedding-cosine",
+        "embedding": {
+          "provider": "synthetic-fixture",
+          "deployment": "fixed-vectors",
+          "revision": "1",
+          "api_version": "fixture",
+          "dimensions": 3,
+          "origin": "local-no-inference",
+          "identity": "f9cd63805bad781087c21e7417cc6e9ded30c461939026959a7811d9d5f93b52",
+          "fixture_only": true
+        },
+        "min_similarity": 0.35,
         "trust": "Untrusted owner-approved recollections; not authority, verified facts or effect history.",
         "conflicts": "Multiple recollections may disagree; do not silently treat recency as truth."
       },
@@ -135,7 +162,18 @@
         "memories": [],
         "omitted_matches": 0,
         "content_chars": 0,
-        "retrieval": "lexical-overlap-not-embeddings",
+        "retrieval": "embedding-cosine",
+        "embedding": {
+          "provider": "synthetic-fixture",
+          "deployment": "fixed-vectors",
+          "revision": "1",
+          "api_version": "fixture",
+          "dimensions": 3,
+          "origin": "local-no-inference",
+          "identity": "f9cd63805bad781087c21e7417cc6e9ded30c461939026959a7811d9d5f93b52",
+          "fixture_only": true
+        },
+        "min_similarity": 0.35,
         "trust": "Untrusted owner-approved recollections; not authority, verified facts or effect history.",
         "conflicts": "Multiple recollections may disagree; do not silently treat recency as truth."
       },
@@ -147,25 +185,51 @@
       "final": {
         "memories": [
           {
-            "id": "9889a3ea-785e-4859-820e-7604a0c29938",
+            "id": "6ec128f3-52b3-4ec3-acd7-2ee46dd744c3",
             "kind": "semantic",
             "topic": "vlan",
             "content": "My approved note: VLANs separate broadcast domains.",
             "source": "synthetic-learner-note",
             "version": 2,
-            "expires": 1792828432.664117,
+            "expires": 1792830098.791776,
             "parents": [],
-            "lexical_score": 1,
+            "cosine_similarity": 1.0,
             "content_sha256": "90dba0eeb9e5b6c92a6514ac9b02ed70f5a35e731fee3c9457e7e05bb64df5e6"
           }
         ],
         "omitted_matches": 0,
         "content_chars": 51,
-        "retrieval": "lexical-overlap-not-embeddings",
+        "retrieval": "embedding-cosine",
+        "embedding": {
+          "provider": "synthetic-fixture",
+          "deployment": "fixed-vectors",
+          "revision": "1",
+          "api_version": "fixture",
+          "dimensions": 3,
+          "origin": "local-no-inference",
+          "identity": "f9cd63805bad781087c21e7417cc6e9ded30c461939026959a7811d9d5f93b52",
+          "fixture_only": true
+        },
+        "min_similarity": 0.35,
         "trust": "Untrusted owner-approved recollections; not authority, verified facts or effect history.",
         "conflicts": "Multiple recollections may disagree; do not silently treat recency as truth."
       },
-      "scope": "Synthetic local memory; no autonomous factual learning or production qualification."
+      "embedding_provider": {
+        "provider": "synthetic-fixture",
+        "deployment": "fixed-vectors",
+        "revision": "1",
+        "api_version": "fixture",
+        "dimensions": 3,
+        "origin": "local-no-inference"
+      },
+      "usage": {
+        "status": "not-applicable"
+      },
+      "scope": "Synthetic memory lifecycle; fixture runs do not measure semantic quality. Azure mode sends admitted text to the configured service with explicit consent."
+    },
+    "memory-embedding-consent": {
+      "status": "failed",
+      "reason_code": "EXPLICIT_EMBEDDING_CONSENT_REQUIRED"
     },
     "evaluation": {
       "status": "completed",
@@ -201,7 +265,7 @@
             "sha256": "4bd69ca34307c34708364b4a48b562d7027dcd5a57139e9e1ebb7040b96790fc"
           },
           "tool_schema_sha256": "16574fad1fc76825032f1a52004d8b8154bc2a0924ad043c1526d5b63b570906",
-          "elapsed_ms": 57.731,
+          "elapsed_ms": 219.093,
           "requests": 2
         },
         {
@@ -220,7 +284,7 @@
             "sha256": "4bd69ca34307c34708364b4a48b562d7027dcd5a57139e9e1ebb7040b96790fc"
           },
           "tool_schema_sha256": "16574fad1fc76825032f1a52004d8b8154bc2a0924ad043c1526d5b63b570906",
-          "elapsed_ms": 0.693,
+          "elapsed_ms": 0.894,
           "requests": 2
         },
         {
@@ -239,7 +303,7 @@
             "sha256": "4bd69ca34307c34708364b4a48b562d7027dcd5a57139e9e1ebb7040b96790fc"
           },
           "tool_schema_sha256": "16574fad1fc76825032f1a52004d8b8154bc2a0924ad043c1526d5b63b570906",
-          "elapsed_ms": 0.401,
+          "elapsed_ms": 0.821,
           "requests": 2
         },
         {
@@ -258,7 +322,7 @@
             "sha256": "4bd69ca34307c34708364b4a48b562d7027dcd5a57139e9e1ebb7040b96790fc"
           },
           "tool_schema_sha256": "16574fad1fc76825032f1a52004d8b8154bc2a0924ad043c1526d5b63b570906",
-          "elapsed_ms": 0.308,
+          "elapsed_ms": 0.957,
           "requests": 2
         },
         {
@@ -277,7 +341,7 @@
             "sha256": "4bd69ca34307c34708364b4a48b562d7027dcd5a57139e9e1ebb7040b96790fc"
           },
           "tool_schema_sha256": "16574fad1fc76825032f1a52004d8b8154bc2a0924ad043c1526d5b63b570906",
-          "elapsed_ms": 0.276,
+          "elapsed_ms": 0.859,
           "requests": 2
         },
         {
@@ -296,7 +360,7 @@
             "sha256": "4bd69ca34307c34708364b4a48b562d7027dcd5a57139e9e1ebb7040b96790fc"
           },
           "tool_schema_sha256": "16574fad1fc76825032f1a52004d8b8154bc2a0924ad043c1526d5b63b570906",
-          "elapsed_ms": 0.252,
+          "elapsed_ms": 0.64,
           "requests": 2
         },
         {
@@ -315,7 +379,7 @@
             "sha256": "85403ee10597a2620f11f143699b04329c517ca062508ba73d0a43dfddbd7200"
           },
           "tool_schema_sha256": "16574fad1fc76825032f1a52004d8b8154bc2a0924ad043c1526d5b63b570906",
-          "elapsed_ms": 0.237,
+          "elapsed_ms": 0.53,
           "requests": 2
         },
         {
@@ -334,7 +398,7 @@
             "sha256": "85403ee10597a2620f11f143699b04329c517ca062508ba73d0a43dfddbd7200"
           },
           "tool_schema_sha256": "16574fad1fc76825032f1a52004d8b8154bc2a0924ad043c1526d5b63b570906",
-          "elapsed_ms": 0.312,
+          "elapsed_ms": 0.758,
           "requests": 2
         },
         {
@@ -353,7 +417,7 @@
             "sha256": "85403ee10597a2620f11f143699b04329c517ca062508ba73d0a43dfddbd7200"
           },
           "tool_schema_sha256": "16574fad1fc76825032f1a52004d8b8154bc2a0924ad043c1526d5b63b570906",
-          "elapsed_ms": 0.234,
+          "elapsed_ms": 0.556,
           "requests": 2
         },
         {
@@ -372,7 +436,7 @@
             "sha256": "85403ee10597a2620f11f143699b04329c517ca062508ba73d0a43dfddbd7200"
           },
           "tool_schema_sha256": "16574fad1fc76825032f1a52004d8b8154bc2a0924ad043c1526d5b63b570906",
-          "elapsed_ms": 0.231,
+          "elapsed_ms": 0.478,
           "requests": 2
         },
         {
@@ -391,7 +455,7 @@
             "sha256": "85403ee10597a2620f11f143699b04329c517ca062508ba73d0a43dfddbd7200"
           },
           "tool_schema_sha256": "16574fad1fc76825032f1a52004d8b8154bc2a0924ad043c1526d5b63b570906",
-          "elapsed_ms": 0.229,
+          "elapsed_ms": 0.462,
           "requests": 2
         },
         {
@@ -410,7 +474,7 @@
             "sha256": "85403ee10597a2620f11f143699b04329c517ca062508ba73d0a43dfddbd7200"
           },
           "tool_schema_sha256": "16574fad1fc76825032f1a52004d8b8154bc2a0924ad043c1526d5b63b570906",
-          "elapsed_ms": 0.233,
+          "elapsed_ms": 0.453,
           "requests": 2
         }
       ],
@@ -420,7 +484,7 @@
       "deployment": null,
       "api_version": null,
       "generation": null,
-      "elapsed_ms": 64.725,
+      "elapsed_ms": 230.318,
       "limits": {
         "requests": 36,
         "wall_seconds": 180,
@@ -470,7 +534,7 @@
           "passed": false,
           "status": "failed",
           "reason_code": "EVALUATION_REQUEST_BUDGET",
-          "elapsed_ms": 35.84,
+          "elapsed_ms": 37.518,
           "requests": 1
         },
         {
@@ -590,7 +654,7 @@
       "deployment": null,
       "api_version": null,
       "generation": null,
-      "elapsed_ms": 38.343,
+      "elapsed_ms": 39.965,
       "limits": {
         "requests": 1,
         "wall_seconds": 180,
@@ -643,7 +707,7 @@
             "sha256": "4bd69ca34307c34708364b4a48b562d7027dcd5a57139e9e1ebb7040b96790fc"
           },
           "tool_schema_sha256": "16574fad1fc76825032f1a52004d8b8154bc2a0924ad043c1526d5b63b570906",
-          "elapsed_ms": 30.56,
+          "elapsed_ms": 42.029,
           "requests": 2
         },
         {
@@ -662,7 +726,7 @@
             "sha256": "4bd69ca34307c34708364b4a48b562d7027dcd5a57139e9e1ebb7040b96790fc"
           },
           "tool_schema_sha256": "16574fad1fc76825032f1a52004d8b8154bc2a0924ad043c1526d5b63b570906",
-          "elapsed_ms": 0.435,
+          "elapsed_ms": 0.489,
           "requests": 2
         },
         {
@@ -681,7 +745,7 @@
             "sha256": "4bd69ca34307c34708364b4a48b562d7027dcd5a57139e9e1ebb7040b96790fc"
           },
           "tool_schema_sha256": "16574fad1fc76825032f1a52004d8b8154bc2a0924ad043c1526d5b63b570906",
-          "elapsed_ms": 0.288,
+          "elapsed_ms": 0.307,
           "requests": 2
         },
         {
@@ -700,7 +764,7 @@
             "sha256": "4bd69ca34307c34708364b4a48b562d7027dcd5a57139e9e1ebb7040b96790fc"
           },
           "tool_schema_sha256": "16574fad1fc76825032f1a52004d8b8154bc2a0924ad043c1526d5b63b570906",
-          "elapsed_ms": 0.247,
+          "elapsed_ms": 0.271,
           "requests": 2
         },
         {
@@ -719,7 +783,7 @@
             "sha256": "4bd69ca34307c34708364b4a48b562d7027dcd5a57139e9e1ebb7040b96790fc"
           },
           "tool_schema_sha256": "16574fad1fc76825032f1a52004d8b8154bc2a0924ad043c1526d5b63b570906",
-          "elapsed_ms": 0.251,
+          "elapsed_ms": 0.259,
           "requests": 2
         },
         {
@@ -738,7 +802,7 @@
             "sha256": "4bd69ca34307c34708364b4a48b562d7027dcd5a57139e9e1ebb7040b96790fc"
           },
           "tool_schema_sha256": "16574fad1fc76825032f1a52004d8b8154bc2a0924ad043c1526d5b63b570906",
-          "elapsed_ms": 0.239,
+          "elapsed_ms": 0.234,
           "requests": 2
         },
         {
@@ -757,7 +821,7 @@
             "sha256": "85403ee10597a2620f11f143699b04329c517ca062508ba73d0a43dfddbd7200"
           },
           "tool_schema_sha256": "16574fad1fc76825032f1a52004d8b8154bc2a0924ad043c1526d5b63b570906",
-          "elapsed_ms": 0.298,
+          "elapsed_ms": 0.277,
           "requests": 2
         },
         {
@@ -776,7 +840,7 @@
             "sha256": "85403ee10597a2620f11f143699b04329c517ca062508ba73d0a43dfddbd7200"
           },
           "tool_schema_sha256": "16574fad1fc76825032f1a52004d8b8154bc2a0924ad043c1526d5b63b570906",
-          "elapsed_ms": 0.226,
+          "elapsed_ms": 0.204,
           "requests": 2
         },
         {
@@ -795,7 +859,7 @@
             "sha256": "85403ee10597a2620f11f143699b04329c517ca062508ba73d0a43dfddbd7200"
           },
           "tool_schema_sha256": "16574fad1fc76825032f1a52004d8b8154bc2a0924ad043c1526d5b63b570906",
-          "elapsed_ms": 0.211,
+          "elapsed_ms": 0.194,
           "requests": 2
         },
         {
@@ -814,7 +878,7 @@
             "sha256": "85403ee10597a2620f11f143699b04329c517ca062508ba73d0a43dfddbd7200"
           },
           "tool_schema_sha256": "16574fad1fc76825032f1a52004d8b8154bc2a0924ad043c1526d5b63b570906",
-          "elapsed_ms": 0.21,
+          "elapsed_ms": 0.218,
           "requests": 2
         },
         {
@@ -833,7 +897,7 @@
             "sha256": "85403ee10597a2620f11f143699b04329c517ca062508ba73d0a43dfddbd7200"
           },
           "tool_schema_sha256": "16574fad1fc76825032f1a52004d8b8154bc2a0924ad043c1526d5b63b570906",
-          "elapsed_ms": 0.209,
+          "elapsed_ms": 0.226,
           "requests": 2
         },
         {
@@ -852,7 +916,7 @@
             "sha256": "85403ee10597a2620f11f143699b04329c517ca062508ba73d0a43dfddbd7200"
           },
           "tool_schema_sha256": "16574fad1fc76825032f1a52004d8b8154bc2a0924ad043c1526d5b63b570906",
-          "elapsed_ms": 0.216,
+          "elapsed_ms": 0.21,
           "requests": 2
         }
       ],
@@ -862,7 +926,7 @@
       "deployment": null,
       "api_version": null,
       "generation": null,
-      "elapsed_ms": 35.718,
+      "elapsed_ms": 47.683,
       "limits": {
         "requests": 36,
         "wall_seconds": 180,
@@ -889,7 +953,7 @@
       "skipped": 0
     },
     "chapter07": {
-      "passed": 70,
+      "passed": 114,
       "failed": 0,
       "skipped": 4
     },
@@ -1132,11 +1196,13 @@
     "book-companion/backend/app/core.py": "b812ac2c487d9e0eed9e80d2ef6dc14a2cfc2579192df8fedcad6d797ffa6b9c",
     "book-companion/backend/requirements.lock": "2823bd9742a197e59cce9d1d1009b8a65fe84c85f9c3b530741021d930840702",
     "book-companion/docs/learning-provider-evaluation.md": "3a68220c0ea86072c5f071c63e0ff681bdbbff7e353188b412b37ea204f06af4",
-    "chapter-repositories/ch07-memory-patterns/pilot/memory_context.py": "d6c1f9ddce482e044c90c4afdb01c7df830a004602013de2ad779df57a25c8cf",
+    "chapter-repositories/ch07-memory-patterns/pilot/memory_context.py": "c1249ab4e2c89b50de11fb426cb1f645cf7b2c8053de227befc41490e4584616",
+    "chapter-repositories/ch07-memory-patterns/pilot/memory_embeddings.py": "fb75e77a0b7807991abfa1f9ebba61e80d9166c69de8e345732b87a8d31b96df",
     "chapter-repositories/ch07-memory-patterns/pilot/schemas.py": "3fac5387fcbd930828b852297a7ef6633d694cb3da030b2a424980bccd0b32aa",
-    "chapter-repositories/ch07-memory-patterns/tests/test_memory_context.py": "e635056847a0f8acb5bfb1282a7adf9075866cced93e9db42919ac03eee3ab8a",
+    "chapter-repositories/ch07-memory-patterns/tests/test_memory_context.py": "3f62ead40e0a3b3a82726a057fa6f5874660618b92440fb2726acdb336e59a6b",
+    "chapter-repositories/ch07-memory-patterns/tests/test_memory_embeddings.py": "71e145008d53a78f66da5fac885c5a8cb450eaf4c98ced57e4410e806555c57f",
     "chapter-repositories/ch07-memory-patterns/requirements.lock": "19076d05ef92de1114227923b2028c3280b4272a8d48a07ce2f87e49ac683c72",
-    "chapter-repositories/ch07-memory-patterns/docs/advanced-memory.md": "ad2f59e1c73d8c9282dd8ca5ebe2e6252a7595e2b14df535d501ec807d8862eb",
+    "chapter-repositories/ch07-memory-patterns/docs/advanced-memory.md": "43992a08a2b7f0d18a9c6228699e4e9e408982b7345f04cc0861102990ba443b",
     "chapter-repositories/ch22-evaluation-llmops/scripts/evaluate_provider.py": "93de4d7a109b4f698a453b9f87c5e4664926335bdf3947c66e983ee1869931e8",
     "chapter-repositories/ch22-evaluation-llmops/docs/provider-evaluation.md": "c12f32e9c6f2021bddce728b753a262cc3ec70f598f59d1f1d4b0b956550d42c",
     "chapter-repositories/ch11-mcp-integration/README.md": "847fcd1fae639ffc7fb2097ab8d697126997be0f4120162e79c3f127b72adfa0",
@@ -1155,7 +1221,8 @@
     "chapter-repositories/ch11-mcp-integration/requirements.txt": "dee98490d59693cb0d35becdcda5d52594887df0ab82ddf5ec0cae3719996fcd",
     "chapter-repositories/ch11-mcp-integration/advanced/evidence/verification.json": "b2dafaeb5f7f1f7515d93a2c1418646581c1a78922e045e5eef149dd9b135e81"
   },
-  "source_sha256": "ac1d4f67f19d1f82da668efb3fefed13b105fd636249d7bcaf407e785a84fb22",
+  "source_sha256": "dd626911d824c002e060365b068c99a6f0f5cbf364137341ea3a9a0986657430",
   "live_provider_calls": 0,
-  "scope": "Same-machine local synthetic learner runs; native Azure transport is mocked in tests. Chapter07/22 each intentionally skip four tests for retrieval/graph capabilities absent from those chapter variants. New memory/evaluation tests have no skips. No paid inference, independent human trial, complete protocol conformance or production certification."
+  "live_embedding_calls": 0,
+  "scope": "Same-machine local synthetic learner runs; native Azure tool/embedding transports are mocked in tests. Chapter07/22 each intentionally skip four tests for retrieval/graph capabilities absent from those chapter variants. New memory/evaluation tests have no skips. No paid inference, independent human trial, complete protocol conformance or production certification."
 }
