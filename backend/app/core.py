@@ -96,7 +96,17 @@ def principal(authorization: Annotated[str | None, Header()] = None) -> Principa
         tokens[key] = Principal(value["id"], value["tenant"], value["role"])
     if not authorization or not authorization.startswith("Bearer ") or token not in tokens:
         fail("UNAUTHENTICATED", 401)
-    return tokens[token]
+    identity = tokens[token]
+    if os.getenv("REQUEST_RATE_LIMIT_ENABLED", "false").lower() == "true":
+        from .admission import AdmissionUnavailable, request_limiter
+        try:
+            retry_after = request_limiter.admit(identity.tenant)
+        except AdmissionUnavailable:
+            fail("ADMISSION_UNAVAILABLE", 503)
+        if retry_after is not None:
+            raise HTTPException(429, detail={"reason_code": "RATE_LIMITED"},
+                                headers={"Retry-After": str(retry_after)})
+    return identity
 
 
 Identity = Annotated[Principal, Depends(principal)]

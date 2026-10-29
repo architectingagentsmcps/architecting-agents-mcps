@@ -1,5 +1,14 @@
 # Enterprise Intelligence Workbench
 
+## Enterprise Engineering Extension
+
+The optional authenticated-tenant API admission gate and its tests are documented
+in [engineering admission](docs/engineering-admission.md). It is off by default,
+process-local, and separate from authorization, per-run budgets, durable recovery,
+and production provider quotas. Its inclusion does not qualify the companion for
+production. Existing tool, approved-memory, evaluation, and MCP walkthroughs remain
+the owning implementation paths; the manuscript links them into one learning route.
+
 A Python + React learning workbench for the **24 Architecting Intelligent
 Agents chapter PRDs**. One shared application connects the chapter increments:
 bounded execution, typed tools, scoped memory, provenance-aware retrieval,

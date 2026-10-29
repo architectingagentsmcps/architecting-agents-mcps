@@ -50,7 +50,8 @@ app.add_middleware(CORSMiddleware, allow_origins=os.getenv("CORS_ORIGINS", "http
 @app.exception_handler(HTTPException)
 async def http_error(request, exc):
     detail = exc.detail if isinstance(exc.detail, dict) else {"reason_code": "INTERNAL"}
-    return JSONResponse(status_code=exc.status_code, content={**detail, "detail": detail})
+    return JSONResponse(status_code=exc.status_code, content={**detail, "detail": detail},
+                        headers=exc.headers)
 
 
 @app.middleware("http")

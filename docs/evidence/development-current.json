@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "status": "passed",
-  "recorded_at": "2026-10-24T06:43:09.492862+00:00",
+  "recorded_at": "2026-10-29T01:23:13.704184+00:00",
   "checks": [
     {
       "name": "prompts",
@@ -225,10 +225,10 @@
         "output_style": "concise",
         "memory": [
           {
-            "id": "7c7c514c2c3c4146b4ea740982c79891",
+            "id": "aba5d1b08566434084042097bc80cb36",
             "version": 2,
             "source_reference": "synthetic-user-request",
-            "expires_at": 1792824488.311054,
+            "expires_at": 1793237292.746441,
             "purpose": "answer-presentation"
           }
         ],
@@ -251,7 +251,7 @@
       },
       "deletion": {
         "status": "deleted",
-        "id": "7c7c514c2c3c4146b4ea740982c79891",
+        "id": "aba5d1b08566434084042097bc80cb36",
         "scope": "Primary record and future lab context reads; not backups or prior responses."
       },
       "after_deletion": {
@@ -296,7 +296,7 @@
     }
   },
   "backend_tests": {
-    "passed": 360,
+    "passed": 396,
     "failed": 0,
     "skipped": 0
   },
@@ -314,12 +314,15 @@
     "docs/learning-mcp-capabilities.md": "1909ca70824ecff54ceb96835fed004e8848e809244c071f270cfe976884942b",
     "backend/requirements.txt": "b91ccd1d081b8449e404548f9bb90e3b58b6153aa692ec545933f1ef551745fa",
     "backend/requirements.lock": "2823bd9742a197e59cce9d1d1009b8a65fe84c85f9c3b530741021d930840702",
-    "backend/app/core.py": "b812ac2c487d9e0eed9e80d2ef6dc14a2cfc2579192df8fedcad6d797ffa6b9c",
+    "backend/app/core.py": "591b77817d300b2c43fd3fda8c78fa3d357772e6b5a53c51356c450b70d77a93",
     "backend/app/tools.py": "5dbbd724249ff2a57ad2bfa275c5b501178a784c6b3c243ce99dcfef1589022a",
     "backend/app/models.py": "a1464acd2965e451872ba1a4e088a05cd9ef356c70ccb30d8593a5a21b880d2b",
     "backend/app/schemas.py": "10db8b86534eeba6592e7c0beff2f2396e79cef4033294c18f2aa68ff11ebad6",
-    "backend/app/mcps/safe_tools.py": "8b793c855b90790e3576ce9467c30ddde071b6bcc50d06b1c4a4e9153046d64d"
+    "backend/app/mcps/safe_tools.py": "8b793c855b90790e3576ce9467c30ddde071b6bcc50d06b1c4a4e9153046d64d",
+    "backend/app/admission.py": "9a18d159515e31e39c57960dbe3e4326856328a38b839bda37522b6ea9209586",
+    "backend/tests/test_admission.py": "7c184128593e14d87a149277557c4c650d3700f26b9d3317613d6f943fd66b29"
   },
-  "source_sha256": "eda9807fe671b6ee2710c537e8c0a4cd21f94144a2f801de76128e23f8fb9397",
-  "scope": "Same-machine literal CLI commands, real stdio MCP and full backend tests. Native Azure wire tests are mocked; no paid/live-provider call, production claim or independent learner trial."
+  "source_sha256": "7af1a619d65e6a665c7994728bf121eb5c6894d841e0ec3dc60f1a10de075389",
+  "scope": "Actual same-machine CLI cases, real stdio MCP and complete offline backend tests. No paid/live-provider call, production claim or independent learner trial.",
+  "frontend_scope": "Prior frontend observations retained; no frontend change or new browser run."
 }

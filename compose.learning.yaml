@@ -22,6 +22,7 @@ services:
     environment:
       DATABASE_URL: postgresql+psycopg://workbench:${POSTGRES_PASSWORD:-local-lab-only}@postgres:5432/workbench
       MODEL_MODE: deterministic
+      REQUEST_RATE_LIMIT_ENABLED: ${REQUEST_RATE_LIMIT_ENABLED:-false}
       DEMO_READER_TOKEN: ${DEMO_READER_TOKEN:-demo-reader}
       DEMO_ADMIN_TOKEN: ${DEMO_ADMIN_TOKEN:-demo-admin}
     depends_on:
